@@ -2,19 +2,19 @@
   "schema_version": "1.0.0",
   "run": {
     "status": "completed",
-    "started_at": "2026-11-28T08:29:14+00:00",
-    "completed_at": "2026-11-28T08:29:53+00:00",
-    "commit": "327082e4fbd68eb3ac56663eac7ed0026a2cb1b6",
-    "tag": "v0-baseline",
+    "started_at": "2026-11-29T13:33:42+00:00",
+    "completed_at": "2026-11-29T13:35:15+00:00",
+    "commit": "40611fa5a68458069ac075c64d66b96cb29de8cf",
+    "tag": null,
     "application_worktree_clean": false
   },
   "progress": {
-    "total": 4,
-    "completed": 4,
+    "total": 8,
+    "completed": 8,
     "percent": 100.0,
     "counts": {
-      "passed": 3,
-      "failed": 1,
+      "passed": 5,
+      "failed": 3,
       "skipped": 0,
       "error": 0
     }
@@ -112,7 +112,7 @@
           "horizontal_overflow_320px": false
         },
         "performance": {
-          "lcp_ms": 116
+          "lcp_ms": 172
         },
         "environment": {
           "browser": "Chromium",
@@ -120,11 +120,115 @@
           "viewport": "1280x800 then 320x720"
         }
       },
-      "target": "Journey passes; 0 serious/critical axe violations; no overflow at 320px; LCP ≤ 2500ms",
+      "target": "Journey passes; 0 serious/critical axe violations; no overflow at 320px; LCP <= 2500ms",
       "message": "Tests the live frontend container. Protected workflows need a seeded test account and are not covered yet.",
       "family": "Interaction capability / web quality",
       "tool": "Playwright + axe-core",
       "command": "Playwright Chromium against http://frontend"
+    },
+    {
+      "id": "CODE-01",
+      "name": "Taille du code source TypeScript (ISO 5055)",
+      "status": "passed",
+      "value": {
+        "backend": {
+          "files": 78,
+          "lines": 9296
+        },
+        "frontend": {
+          "files": 119,
+          "lines": 12069
+        },
+        "total_files": 197,
+        "total_lines": 21365
+      },
+      "unit": "lignes de code",
+      "target": "~21 300 lignes de code TypeScript (estimation phase Define)",
+      "message": "Mesuré: 21365 lignes de code réparties sur 197 fichiers TypeScript.",
+      "family": "ISO 5055 (Code Size & Architecture)",
+      "tool": "Pathlib line counter",
+      "command": "Line count over backend/src (*.ts) and frontend/src (*.ts, *.tsx)"
+    },
+    {
+      "id": "SE-06",
+      "name": "En-têtes HTTP de sécurité (CSP, nosniff, HSTS)",
+      "status": "failed",
+      "value": {
+        "headers_present": [
+          "X-Powered-By",
+          "Access-Control-Allow-Origin",
+          "Vary",
+          "Access-Control-Allow-Credentials",
+          "Content-Type",
+          "Content-Length",
+          "ETag",
+          "Date",
+          "Connection"
+        ],
+        "nosniff": false,
+        "csp": false
+      },
+      "target": "Présence obligatoire de X-Content-Type-Options et Content-Security-Policy",
+      "message": "Vérifie la mise en place de la protection HTTP (Helmet) sur Express.",
+      "family": "Security (ISO/IEC 25010 confidentiality)",
+      "tool": "HTTP header inspector",
+      "command": "GET http://backend:3000/api/auth/login"
+    },
+    {
+      "id": "SE-21",
+      "name": "Protection des routes privées (Rejet 401)",
+      "status": "passed",
+      "value": {
+        "routes": {
+          "/api/projects": 401,
+          "/api/tasks": 401,
+          "/api/sprints": 401,
+          "/api/meetings": 401,
+          "/api/reports": 401,
+          "/api/dashboard": 401,
+          "/api/validations": 401,
+          "/api/user-stories": 401
+        },
+        "unprotected_count": 0
+      },
+      "target": "100% des routes privées protégées rejettent sans token (401 Unauthorized)",
+      "message": "8/8 routes privées correctement protégées.",
+      "family": "Security (ISO/IEC 25010 authenticity)",
+      "tool": "HTTP route auditor",
+      "command": "GET http://backend:3000/api/* sans en-tête Authorization"
+    },
+    {
+      "id": "DORA-01",
+      "name": "Métriques de processus DevOps (4 indicateurs DORA)",
+      "status": "failed",
+      "value": {
+        "commits_analyzed": 3,
+        "ci_cd_detected": false,
+        "ci_workflow_files": [],
+        "deployment_frequency": {
+          "value": "Manuel / ponctuel (< 1/mois)",
+          "level": "Low"
+        },
+        "lead_time_for_changes": {
+          "value": "86.3h (~3.6 jours)",
+          "hours": 86.3,
+          "level": "High"
+        },
+        "change_failure_rate": {
+          "value": "50%",
+          "level": "Low"
+        },
+        "mean_time_to_recovery": {
+          "value": "> 24h (manuel)",
+          "level": "Low"
+        },
+        "overall_maturity": "Low"
+      },
+      "target": "Maturité globale High ou Elite (atteinte en phase Improve via CI/CD)",
+      "message": "Calcul automatique : 3 commits analysés, Lead Time = 86.3h (~3.6 jours), CI/CD = Non.",
+      "family": "Process quality / DORA",
+      "tool": "Git Log Analyzer & CI Scanner",
+      "command": "git log --reverse --format=%h|%ct et scan de .github/workflows/"
     }
   ]
 }
