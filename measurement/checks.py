@@ -138,7 +138,7 @@ def npm_vulnerabilities(context: MeasurementContext) -> MeasurementResult:
                 "--json",
             ],
             cwd=project_dir,
-            timeout=300,
+            timeout=900,
         )
         try:
             report = json.loads(proc.stdout)

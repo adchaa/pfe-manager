@@ -3,10 +3,12 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "browser-check": "node browser_measurement.mjs"
+    "browser-check": "node browser_measurement.mjs",
+    "interaction-check": "node interaction_measurement.mjs"
   },
   "dependencies": {
     "@axe-core/playwright": "4.14.0",
+    "lighthouse": "13.6.0",
     "playwright": "1.65.0"
   }
 }
