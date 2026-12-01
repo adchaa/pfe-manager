@@ -61,6 +61,8 @@ services:
       PYTHONPATH: /opt/quality-measurement
       MEASUREMENT_FRONTEND_URL: http://frontend
       MEASUREMENT_BACKEND_URL: http://backend:3000
+      MEASUREMENT_TEST_EMAIL: ${MEASUREMENT_TEST_EMAIL:-}
+      MEASUREMENT_TEST_PASSWORD: ${MEASUREMENT_TEST_PASSWORD:-}
       GIT_CONFIG_COUNT: "1"
       GIT_CONFIG_KEY_0: safe.directory
       GIT_CONFIG_VALUE_0: /workspace

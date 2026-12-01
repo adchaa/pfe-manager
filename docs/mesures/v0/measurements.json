@@ -2,19 +2,19 @@
   "schema_version": "1.0.0",
   "run": {
     "status": "completed",
-    "started_at": "2026-11-29T13:33:42+00:00",
-    "completed_at": "2026-11-29T13:35:15+00:00",
-    "commit": "40611fa5a68458069ac075c64d66b96cb29de8cf",
+    "started_at": "2026-12-01T00:30:40+00:00",
+    "completed_at": "2026-12-01T00:34:55+00:00",
+    "commit": "8c5f1c5946a8d8b71e58e2aac235e32fbb33536a",
     "tag": null,
     "application_worktree_clean": false
   },
   "progress": {
-    "total": 8,
-    "completed": 8,
+    "total": 14,
+    "completed": 14,
     "percent": 100.0,
     "counts": {
-      "passed": 5,
-      "failed": 3,
+      "passed": 10,
+      "failed": 4,
       "skipped": 0,
       "error": 0
     }
@@ -112,7 +112,7 @@
           "horizontal_overflow_320px": false
         },
         "performance": {
-          "lcp_ms": 172
+          "lcp_ms": 1764
         },
         "environment": {
           "browser": "Chromium",
@@ -202,7 +202,7 @@
       "name": "Métriques de processus DevOps (4 indicateurs DORA)",
       "status": "failed",
       "value": {
-        "commits_analyzed": 3,
+        "commits_analyzed": 5,
         "ci_cd_detected": false,
         "ci_workflow_files": [],
         "deployment_frequency": {
@@ -210,8 +210,8 @@
           "level": "Low"
         },
         "lead_time_for_changes": {
-          "value": "86.3h (~3.6 jours)",
-          "hours": 86.3,
+          "value": "115.3h (~4.8 jours)",
+          "hours": 115.3,
           "level": "High"
         },
         "change_failure_rate": {
@@ -225,10 +225,666 @@
         "overall_maturity": "Low"
       },
       "target": "Maturité globale High ou Elite (atteinte en phase Improve via CI/CD)",
-      "message": "Calcul automatique : 3 commits analysés, Lead Time = 86.3h (~3.6 jours), CI/CD = Non.",
+      "message": "Calcul automatique : 5 commits analysés, Lead Time = 115.3h (~4.8 jours), CI/CD = Non.",
       "family": "Process quality / DORA",
       "tool": "Git Log Analyzer & CI Scanner",
       "command": "git log --reverse --format=%h|%ct et scan de .github/workflows/"
+    },
+    {
+      "id": "OP-1",
+      "name": "LCP de chaque écran principal",
+      "status": "passed",
+      "value": {
+        "mode": "op1",
+        "authenticated": true,
+        "auth_error": null,
+        "skipped": false,
+        "reason": null,
+        "complete": true,
+        "screen_count": 7,
+        "max_lcp_ms": 424,
+        "screens": [
+          {
+            "name": "login",
+            "path": "/login",
+            "final_path": "/login",
+            "redirected_to_login": false,
+            "lcp_ms": 48,
+            "passed": true
+          },
+          {
+            "name": "signup",
+            "path": "/signup",
+            "final_path": "/signup",
+            "redirected_to_login": false,
+            "lcp_ms": 48,
+            "passed": true
+          },
+          {
+            "name": "dashboard",
+            "path": "/dashboard",
+            "final_path": "/dashboard",
+            "redirected_to_login": false,
+            "lcp_ms": 168,
+            "passed": true
+          },
+          {
+            "name": "projects",
+            "path": "/projects",
+            "final_path": "/projects",
+            "redirected_to_login": false,
+            "lcp_ms": 424,
+            "passed": true
+          },
+          {
+            "name": "reports",
+            "path": "/reports",
+            "final_path": "/reports",
+            "redirected_to_login": false,
+            "lcp_ms": 52,
+            "passed": true
+          },
+          {
+            "name": "sprints",
+            "path": "/sprints",
+            "final_path": "/sprints",
+            "redirected_to_login": false,
+            "lcp_ms": 196,
+            "passed": true
+          },
+          {
+            "name": "meetings",
+            "path": "/meetings",
+            "final_path": "/meetings",
+            "redirected_to_login": false,
+            "lcp_ms": 68,
+            "passed": true
+          }
+        ],
+        "passed": true
+      },
+      "unit": "milliseconds",
+      "target": "LCP ≤ 2500 ms sur chaque écran mesuré",
+      "message": "7 écran(s) mesuré(s), LCP maximum = 424 ms. Source : Interaction_Capability_Measurements.xlsx, feuille Measurements.",
+      "family": "Capacité d’interaction / Operability",
+      "tool": "Playwright + PerformanceObserver",
+      "command": "node measurement/interaction_measurement.mjs --only op1"
+    },
+    {
+      "id": "EP-2",
+      "name": "Champs requis avec erreur inline liée au champ",
+      "status": "passed",
+      "value": {
+        "mode": "ep2",
+        "authenticated": true,
+        "auth_error": null,
+        "skipped": false,
+        "reason": null,
+        "complete": true,
+        "forms": [
+          {
+            "name": "login",
+            "path": "/login",
+            "invalid_fields": 2,
+            "linked_fields": 2,
+            "percent": 100,
+            "fields": [
+              {
+                "name": "email",
+                "tag": "input",
+                "described_by": [
+                  "_r_0_-form-item-description",
+                  "_r_0_-form-item-message"
+                ],
+                "messages": [
+                  "invalid Email"
+                ],
+                "linked": true
+              },
+              {
+                "name": "password",
+                "tag": "input",
+                "described_by": [
+                  "_r_1_-form-item-description",
+                  "_r_1_-form-item-message"
+                ],
+                "messages": [
+                  "The password is required"
+                ],
+                "linked": true
+              }
+            ],
+            "passed": true
+          },
+          {
+            "name": "signup",
+            "path": "/signup",
+            "invalid_fields": 5,
+            "linked_fields": 5,
+            "percent": 100,
+            "fields": [
+              {
+                "name": "firstName",
+                "tag": "input",
+                "described_by": [
+                  "_r_0_-form-item-description",
+                  "_r_0_-form-item-message"
+                ],
+                "messages": [
+                  "The first name is required"
+                ],
+                "linked": true
+              },
+              {
+                "name": "lastName",
+                "tag": "input",
+                "described_by": [
+                  "_r_1_-form-item-description",
+                  "_r_1_-form-item-message"
+                ],
+                "messages": [
+                  "The last name is required"
+                ],
+                "linked": true
+              },
+              {
+                "name": "email",
+                "tag": "input",
+                "described_by": [
+                  "_r_2_-form-item-description",
+                  "_r_2_-form-item-message"
+                ],
+                "messages": [
+                  "invalid Email"
+                ],
+                "linked": true
+              },
+              {
+                "name": "password",
+                "tag": "input",
+                "described_by": [
+                  "_r_4_-form-item-description",
+                  "_r_4_-form-item-message"
+                ],
+                "messages": [
+                  "The password must contain at least 6 characters"
+                ],
+                "linked": true
+              },
+              {
+                "name": "confirmPassword",
+                "tag": "input",
+                "described_by": [
+                  "_r_5_-form-item-description",
+                  "_r_5_-form-item-message"
+                ],
+                "messages": [
+                  "The password must contain at least 6 characters"
+                ],
+                "linked": true
+              }
+            ],
+            "passed": true
+          },
+          {
+            "name": "project",
+            "path": "/projects",
+            "invalid_fields": 4,
+            "linked_fields": 4,
+            "percent": 100,
+            "fields": [
+              {
+                "name": "title",
+                "tag": "input",
+                "described_by": [
+                  "_r_c_-form-item-description",
+                  "_r_c_-form-item-message"
+                ],
+                "messages": [
+                  "The title is required"
+                ],
+                "linked": true
+              },
+              {
+                "name": "description",
+                "tag": "textarea",
+                "described_by": [
+                  "_r_d_-form-item-description",
+                  "_r_d_-form-item-message"
+                ],
+                "messages": [
+                  "The description is required"
+                ],
+                "linked": true
+              },
+              {
+                "name": "academicSupervisor",
+                "tag": "input",
+                "described_by": [
+                  "_r_e_-form-item-description",
+                  "_r_e_-form-item-message"
+                ],
+                "messages": [
+                  "The academic supervisor is required"
+                ],
+                "linked": true
+              },
+              {
+                "name": "companySupervisor",
+                "tag": "input",
+                "described_by": [
+                  "_r_f_-form-item-description",
+                  "_r_f_-form-item-message"
+                ],
+                "messages": [
+                  "The company supervisor is required"
+                ],
+                "linked": true
+              }
+            ],
+            "passed": true
+          },
+          {
+            "name": "sprint",
+            "path": "/sprints",
+            "skipped": true,
+            "reason": "Bouton « New Sprint » introuvable."
+          }
+        ],
+        "attempted_forms": 3,
+        "total_invalid_fields": 11,
+        "total_linked_fields": 11,
+        "percent": 100,
+        "passed": true
+      },
+      "unit": "%",
+      "target": "100 % des champs invalidés avec un message inline lié par aria-describedby",
+      "message": "11/11 champ(s) invalidé(s) avec message lié, sur 3 formulaire(s). Source : Interaction_Capability_Measurements.xlsx, feuille Measurements.",
+      "family": "Capacité d’interaction / User error protection",
+      "tool": "Playwright + react-hook-form",
+      "command": "node measurement/interaction_measurement.mjs --only ep2"
+    },
+    {
+      "id": "IN-1",
+      "name": "Ratio de contraste du texte",
+      "status": "failed",
+      "value": {
+        "mode": "in1",
+        "authenticated": true,
+        "auth_error": null,
+        "skipped": false,
+        "reason": null,
+        "complete": true,
+        "screen_count": 7,
+        "violation_count": 11,
+        "screens": [
+          {
+            "name": "login",
+            "path": "/login",
+            "final_path": "/login",
+            "redirected_to_login": false,
+            "min_contrast_ratio": 4.74,
+            "contrast_checks": 9,
+            "violation_count": 0,
+            "violations": [],
+            "passed": true
+          },
+          {
+            "name": "signup",
+            "path": "/signup",
+            "final_path": "/signup",
+            "redirected_to_login": false,
+            "min_contrast_ratio": 4.74,
+            "contrast_checks": 17,
+            "violation_count": 0,
+            "violations": [],
+            "passed": true
+          },
+          {
+            "name": "dashboard",
+            "path": "/dashboard",
+            "final_path": "/dashboard",
+            "redirected_to_login": false,
+            "min_contrast_ratio": 2.39,
+            "contrast_checks": 31,
+            "violation_count": 6,
+            "violations": [
+              {
+                "target": [
+                  ".bg-blue-50.border-blue-200.text-card-foreground > .p-5[data-slot=\"card-content\"] > .justify-between.items-center.flex > div:nth-child(1) > .text-gray-500.font-medium.text-sm"
+                ],
+                "impact": "serious",
+                "failure_summary": "Fix any of the following:\n  Element has insufficient color contrast of 4.44 (foreground color: #6a7282, background color: #eff6ff, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1"
+              },
+              {
+                "target": [
+                  ".bg-blue-50.border-blue-200.text-card-foreground > .p-5[data-slot=\"card-content\"] > .justify-between.items-center.flex > div:nth-child(1) > .mt-1.text-gray-400.text-xs"
+                ],
+                "impact": "serious",
+                "failure_summary": "Fix any of the following:\n  Element has insufficient color contrast of 2.39 (foreground color: #99a1af, background color: #eff6ff, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
+              },
+              {
+                "target": [
+                  ".bg-green-50.border-green-200.text-card-foreground > .p-5[data-slot=\"card-content\"] > .justify-between.items-center.flex > div:nth-child(1) > .mt-1.text-gray-400.text-xs"
+                ],
+                "impact": "serious",
+                "failure_summary": "Fix any of the following:\n  Element has insufficient color contrast of 2.48 (foreground color: #99a1af, background color: #f0fdf4, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
+              },
+              {
+                "target": [
+                  ".bg-purple-50.border-purple-200.text-card-foreground > .p-5[data-slot=\"card-content\"] > .justify-between.items-center.flex > div:nth-child(1) > .mt-1.text-gray-400.text-xs"
+                ],
+                "impact": "serious",
+                "failure_summary": "Fix any of the following:\n  Element has insufficient color contrast of 2.42 (foreground color: #99a1af, background color: #faf5ff, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
+              },
+              {
+                "target": [
+                  ".bg-orange-50.border-orange-200.text-card-foreground > .p-5[data-slot=\"card-content\"] > .justify-between.items-center.flex > div:nth-child(1) > .mt-1.text-gray-400.text-xs"
+                ],
+                "impact": "serious",
+                "failure_summary": "Fix any of the following:\n  Element has insufficient color contrast of 2.45 (foreground color: #99a1af, background color: #fff7ed, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
+              },
+              {
+                "target": [
+                  ".hover\\:bg-background\\/50"
+                ],
+                "impact": "serious",
+                "failure_summary": "Fix any of the following:\n  Element has insufficient color contrast of 4.34 (foreground color: #737373, background color: #f5f5f5, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1"
+              }
+            ],
+            "passed": false
+          },
+          {
+            "name": "projects",
+            "path": "/projects",
+            "final_path": "/projects",
+            "redirected_to_login": false,
+            "min_contrast_ratio": 2.48,
+            "contrast_checks": 15,
+            "violation_count": 4,
+            "violations": [
+              {
+                "target": [
+                  ".rounded-2xl.border.p-5:nth-child(1) > .mb-1.text-xs.text-gray-400"
+                ],
+                "impact": "serious",
+                "failure_summary": "Fix any of the following:\n  Element has insufficient color contrast of 2.6 (foreground color: #99a1af, background color: #ffffff, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
+              },
+              {
+                "target": [
+                  ".rounded-2xl.border.p-5:nth-child(2) > .mb-1.text-xs.text-gray-400"
+                ],
+                "impact": "serious",
+                "failure_summary": "Fix any of the following:\n  Element has insufficient color contrast of 2.6 (foreground color: #99a1af, background color: #ffffff, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
+              },
+              {
+                "target": [
+                  ".rounded-2xl.border.p-5:nth-child(3) > .mb-1.text-xs.text-gray-400"
+                ],
+                "impact": "serious",
+                "failure_summary": "Fix any of the following:\n  Element has insufficient color contrast of 2.6 (foreground color: #99a1af, background color: #ffffff, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
+              },
+              {
+                "target": [
+                  ".py-16"
+                ],
+                "impact": "serious",
+                "failure_summary": "Fix any of the following:\n  Element has insufficient color contrast of 2.48 (foreground color: #99a1af, background color: #f9fafb, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1"
+              }
+            ],
+            "passed": false
+          },
+          {
+            "name": "reports",
+            "path": "/reports",
+            "final_path": "/reports",
+            "redirected_to_login": false,
+            "min_contrast_ratio": 4.62,
+            "contrast_checks": 6,
+            "violation_count": 0,
+            "violations": [],
+            "passed": true
+          },
+          {
+            "name": "sprints",
+            "path": "/sprints",
+            "final_path": "/sprints",
+            "redirected_to_login": false,
+            "min_contrast_ratio": 2.48,
+            "contrast_checks": 7,
+            "violation_count": 1,
+            "violations": [
+              {
+                "target": [
+                  ".ml-2"
+                ],
+                "impact": "serious",
+                "failure_summary": "Fix any of the following:\n  Element has insufficient color contrast of 2.48 (foreground color: #99a1af, background color: #f9fafb, font size: 12.0pt (16px), font weight: normal). Expected contrast ratio of 4.5:1"
+              }
+            ],
+            "passed": false
+          },
+          {
+            "name": "meetings",
+            "path": "/meetings",
+            "final_path": "/meetings",
+            "redirected_to_login": false,
+            "min_contrast_ratio": 4.53,
+            "contrast_checks": 13,
+            "violation_count": 0,
+            "violations": [],
+            "passed": true
+          }
+        ],
+        "passed": false
+      },
+      "unit": "contrast ratio",
+      "target": "0 violation color-contrast ; ≥ 4.5:1 normal et ≥ 3:1 grand texte",
+      "message": "11 violation(s) de contraste sur 7 écran(s). Source : Interaction_Capability_Measurements.xlsx, feuille Measurements.",
+      "family": "Capacité d’interaction / Inclusivity",
+      "tool": "Playwright + axe-core",
+      "command": "node measurement/interaction_measurement.mjs --only in1"
+    },
+    {
+      "id": "IN-2",
+      "name": "Score Lighthouse Accessibility",
+      "status": "passed",
+      "value": {
+        "mode": "in2",
+        "skipped": false,
+        "complete": true,
+        "scope": "Écrans publics (/login, /signup) ; les écrans protégés nécessitent une injection de session.",
+        "screen_count": 2,
+        "minimum_score": 98,
+        "screens": [
+          {
+            "name": "login",
+            "path": "/login",
+            "score": 98,
+            "passed": true
+          },
+          {
+            "name": "signup",
+            "path": "/signup",
+            "score": 98,
+            "passed": true
+          }
+        ],
+        "passed": true
+      },
+      "unit": "score",
+      "target": "Score Lighthouse Accessibility ≥ 90 sur chaque écran mesuré",
+      "message": "Score minimum = 98 sur 2 écran(s). Écrans publics (/login, /signup) ; les écrans protégés nécessitent une injection de session. Source : Interaction_Capability_Measurements.xlsx, feuille Measurements.",
+      "family": "Capacité d’interaction / Inclusivity",
+      "tool": "Lighthouse",
+      "command": "node measurement/interaction_measurement.mjs --only in2"
+    },
+    {
+      "id": "IN-4",
+      "name": "Débordement horizontal à 320 px",
+      "status": "passed",
+      "value": {
+        "mode": "in4",
+        "authenticated": true,
+        "auth_error": null,
+        "skipped": false,
+        "reason": null,
+        "complete": true,
+        "screen_count": 7,
+        "overflow_count": 0,
+        "screens": [
+          {
+            "name": "login",
+            "path": "/login",
+            "final_path": "/login",
+            "redirected_to_login": false,
+            "viewport_width": 320,
+            "document_width": 320,
+            "horizontal_overflow": false,
+            "passed": true
+          },
+          {
+            "name": "signup",
+            "path": "/signup",
+            "final_path": "/signup",
+            "redirected_to_login": false,
+            "viewport_width": 320,
+            "document_width": 320,
+            "horizontal_overflow": false,
+            "passed": true
+          },
+          {
+            "name": "dashboard",
+            "path": "/dashboard",
+            "final_path": "/dashboard",
+            "redirected_to_login": false,
+            "viewport_width": 320,
+            "document_width": 320,
+            "horizontal_overflow": false,
+            "passed": true
+          },
+          {
+            "name": "projects",
+            "path": "/projects",
+            "final_path": "/projects",
+            "redirected_to_login": false,
+            "viewport_width": 320,
+            "document_width": 320,
+            "horizontal_overflow": false,
+            "passed": true
+          },
+          {
+            "name": "reports",
+            "path": "/reports",
+            "final_path": "/reports",
+            "redirected_to_login": false,
+            "viewport_width": 320,
+            "document_width": 320,
+            "horizontal_overflow": false,
+            "passed": true
+          },
+          {
+            "name": "sprints",
+            "path": "/sprints",
+            "final_path": "/sprints",
+            "redirected_to_login": false,
+            "viewport_width": 320,
+            "document_width": 320,
+            "horizontal_overflow": false,
+            "passed": true
+          },
+          {
+            "name": "meetings",
+            "path": "/meetings",
+            "final_path": "/meetings",
+            "redirected_to_login": false,
+            "viewport_width": 320,
+            "document_width": 320,
+            "horizontal_overflow": false,
+            "passed": true
+          }
+        ],
+        "passed": true
+      },
+      "unit": "failures",
+      "target": "0 débordement horizontal à 320 px sur chaque écran mesuré",
+      "message": "0 débordement(s) sur 7 écran(s). Source : Interaction_Capability_Measurements.xlsx, feuille Measurements.",
+      "family": "Capacité d’interaction / Inclusivity",
+      "tool": "Playwright",
+      "command": "node measurement/interaction_measurement.mjs --only in4"
+    },
+    {
+      "id": "AC-3",
+      "name": "Scénarios E2E UI passants",
+      "status": "passed",
+      "value": {
+        "mode": "ac3",
+        "authenticated": true,
+        "auth_error": null,
+        "skipped": false,
+        "reason": null,
+        "complete": true,
+        "total": 7,
+        "passed_count": 7,
+        "percent": 100,
+        "scenarios": [
+          {
+            "name": "authenticated-session",
+            "passed": true
+          },
+          {
+            "name": "login-page",
+            "path": "/login",
+            "final_path": "/login",
+            "heading_visible": true,
+            "error_texts": [],
+            "passed": true
+          },
+          {
+            "name": "signup-page",
+            "path": "/signup",
+            "final_path": "/signup",
+            "heading_visible": true,
+            "error_texts": [],
+            "passed": true
+          },
+          {
+            "name": "dashboard",
+            "path": "/dashboard",
+            "final_path": "/dashboard",
+            "heading_visible": true,
+            "error_texts": [],
+            "passed": true
+          },
+          {
+            "name": "projects",
+            "path": "/projects",
+            "final_path": "/projects",
+            "heading_visible": true,
+            "error_texts": [],
+            "passed": true
+          },
+          {
+            "name": "reports",
+            "path": "/reports",
+            "final_path": "/reports",
+            "heading_visible": true,
+            "error_texts": [],
+            "passed": true
+          },
+          {
+            "name": "logout",
+            "passed": true
+          }
+        ],
+        "passed": true
+      },
+      "unit": "%",
+      "target": "100 % des scénarios E2E exécutés passent",
+      "message": "7/7 scénario(s) passent. Scénarios en lecture seule (navigation, visibilité, déconnexion) ; aucune création de données. Source : Interaction_Capability_Measurements.xlsx, feuille Measurements.",
+      "family": "Capacité d’interaction / Overall acceptance",
+      "tool": "Playwright E2E",
+      "command": "node measurement/interaction_measurement.mjs --only ac3"
     }
   ]
 }
