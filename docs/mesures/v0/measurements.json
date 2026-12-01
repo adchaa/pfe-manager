@@ -2,19 +2,19 @@
   "schema_version": "1.0.0",
   "run": {
     "status": "completed",
-    "started_at": "2026-12-01T00:30:40+00:00",
-    "completed_at": "2026-12-01T00:34:55+00:00",
-    "commit": "8c5f1c5946a8d8b71e58e2aac235e32fbb33536a",
+    "started_at": "2026-12-01T01:33:52+00:00",
+    "completed_at": "2026-12-01T01:40:15+00:00",
+    "commit": "267b7c1fa61ef5bc5f109932abdef7e1ea11fff1",
     "tag": null,
     "application_worktree_clean": false
   },
   "progress": {
-    "total": 14,
-    "completed": 14,
+    "total": 21,
+    "completed": 21,
     "percent": 100.0,
     "counts": {
-      "passed": 10,
-      "failed": 4,
+      "passed": 13,
+      "failed": 8,
       "skipped": 0,
       "error": 0
     }
@@ -112,7 +112,7 @@
           "horizontal_overflow_320px": false
         },
         "performance": {
-          "lcp_ms": 1764
+          "lcp_ms": 352
         },
         "environment": {
           "browser": "Chromium",
@@ -202,7 +202,7 @@
       "name": "Métriques de processus DevOps (4 indicateurs DORA)",
       "status": "failed",
       "value": {
-        "commits_analyzed": 5,
+        "commits_analyzed": 6,
         "ci_cd_detected": false,
         "ci_workflow_files": [],
         "deployment_frequency": {
@@ -210,8 +210,8 @@
           "level": "Low"
         },
         "lead_time_for_changes": {
-          "value": "115.3h (~4.8 jours)",
-          "hours": 115.3,
+          "value": "150.3h (~6.3 jours)",
+          "hours": 150.3,
           "level": "High"
         },
         "change_failure_rate": {
@@ -225,7 +225,7 @@
         "overall_maturity": "Low"
       },
       "target": "Maturité globale High ou Elite (atteinte en phase Improve via CI/CD)",
-      "message": "Calcul automatique : 5 commits analysés, Lead Time = 115.3h (~4.8 jours), CI/CD = Non.",
+      "message": "Calcul automatique : 6 commits analysés, Lead Time = 150.3h (~6.3 jours), CI/CD = Non.",
       "family": "Process quality / DORA",
       "tool": "Git Log Analyzer & CI Scanner",
       "command": "git log --reverse --format=%h|%ct et scan de .github/workflows/"
@@ -241,15 +241,15 @@
         "skipped": false,
         "reason": null,
         "complete": true,
-        "screen_count": 7,
-        "max_lcp_ms": 424,
+        "screen_count": 10,
+        "max_lcp_ms": 376,
         "screens": [
           {
             "name": "login",
             "path": "/login",
             "final_path": "/login",
             "redirected_to_login": false,
-            "lcp_ms": 48,
+            "lcp_ms": 56,
             "passed": true
           },
           {
@@ -257,7 +257,7 @@
             "path": "/signup",
             "final_path": "/signup",
             "redirected_to_login": false,
-            "lcp_ms": 48,
+            "lcp_ms": 44,
             "passed": true
           },
           {
@@ -265,7 +265,7 @@
             "path": "/dashboard",
             "final_path": "/dashboard",
             "redirected_to_login": false,
-            "lcp_ms": 168,
+            "lcp_ms": 88,
             "passed": true
           },
           {
@@ -273,7 +273,7 @@
             "path": "/projects",
             "final_path": "/projects",
             "redirected_to_login": false,
-            "lcp_ms": 424,
+            "lcp_ms": 100,
             "passed": true
           },
           {
@@ -281,23 +281,47 @@
             "path": "/reports",
             "final_path": "/reports",
             "redirected_to_login": false,
-            "lcp_ms": 52,
+            "lcp_ms": 60,
             "passed": true
           },
           {
             "name": "sprints",
-            "path": "/sprints",
+            "path": "/sprints?projectId=6b0e1b8c676f7372498eac26",
             "final_path": "/sprints",
             "redirected_to_login": false,
-            "lcp_ms": 196,
+            "lcp_ms": 80,
             "passed": true
           },
           {
             "name": "meetings",
-            "path": "/meetings",
+            "path": "/meetings?projectId=6b0e1b8c676f7372498eac26",
             "final_path": "/meetings",
             "redirected_to_login": false,
-            "lcp_ms": 68,
+            "lcp_ms": 100,
+            "passed": true
+          },
+          {
+            "name": "html-reports",
+            "path": "/html-reports?projectId=6b0e1b8c676f7372498eac26",
+            "final_path": "/html-reports",
+            "redirected_to_login": false,
+            "lcp_ms": 376,
+            "passed": true
+          },
+          {
+            "name": "user-stories",
+            "path": "/user-stories?sprintId=6b0e1b8c676f7372498eac2e",
+            "final_path": "/user-stories",
+            "redirected_to_login": false,
+            "lcp_ms": 100,
+            "passed": true
+          },
+          {
+            "name": "tasks",
+            "path": "/tasks?userStoryId=6b0e1b8d676f7372498eac33",
+            "final_path": "/tasks",
+            "redirected_to_login": false,
+            "lcp_ms": 200,
             "passed": true
           }
         ],
@@ -305,7 +329,7 @@
       },
       "unit": "milliseconds",
       "target": "LCP ≤ 2500 ms sur chaque écran mesuré",
-      "message": "7 écran(s) mesuré(s), LCP maximum = 424 ms. Source : Interaction_Capability_Measurements.xlsx, feuille Measurements.",
+      "message": "10 écran(s) mesuré(s), LCP maximum = 376 ms. Source : Interaction_Capability_Measurements.xlsx, feuille Measurements.",
       "family": "Capacité d’interaction / Operability",
       "tool": "Playwright + PerformanceObserver",
       "command": "node measurement/interaction_measurement.mjs --only op1"
@@ -429,55 +453,25 @@
           {
             "name": "project",
             "path": "/projects",
-            "invalid_fields": 4,
-            "linked_fields": 4,
+            "skipped": true,
+            "reason": "Bouton « New Project » désactivé pour ce compte."
+          },
+          {
+            "name": "sprint",
+            "path": "/sprints",
+            "invalid_fields": 1,
+            "linked_fields": 1,
             "percent": 100,
             "fields": [
               {
                 "name": "title",
                 "tag": "input",
                 "described_by": [
-                  "_r_c_-form-item-description",
-                  "_r_c_-form-item-message"
-                ],
-                "messages": [
-                  "The title is required"
-                ],
-                "linked": true
-              },
-              {
-                "name": "description",
-                "tag": "textarea",
-                "described_by": [
-                  "_r_d_-form-item-description",
-                  "_r_d_-form-item-message"
-                ],
-                "messages": [
-                  "The description is required"
-                ],
-                "linked": true
-              },
-              {
-                "name": "academicSupervisor",
-                "tag": "input",
-                "described_by": [
                   "_r_e_-form-item-description",
                   "_r_e_-form-item-message"
                 ],
                 "messages": [
-                  "The academic supervisor is required"
-                ],
-                "linked": true
-              },
-              {
-                "name": "companySupervisor",
-                "tag": "input",
-                "described_by": [
-                  "_r_f_-form-item-description",
-                  "_r_f_-form-item-message"
-                ],
-                "messages": [
-                  "The company supervisor is required"
+                  "The title is required"
                 ],
                 "linked": true
               }
@@ -485,21 +479,117 @@
             "passed": true
           },
           {
-            "name": "sprint",
-            "path": "/sprints",
-            "skipped": true,
-            "reason": "Bouton « New Sprint » introuvable."
+            "name": "meeting",
+            "path": "/meetings?projectId=6b0e1b8c676f7372498eac26",
+            "invalid_fields": 2,
+            "linked_fields": 2,
+            "percent": 100,
+            "fields": [
+              {
+                "name": "title",
+                "tag": "input",
+                "described_by": [
+                  "_r_f_-form-item-description",
+                  "_r_f_-form-item-message"
+                ],
+                "messages": [
+                  "The title is required"
+                ],
+                "linked": true
+              },
+              {
+                "name": "plannedDate",
+                "tag": "input",
+                "described_by": [
+                  "_r_g_-form-item-description",
+                  "_r_g_-form-item-message"
+                ],
+                "messages": [
+                  "The date is required"
+                ],
+                "linked": true
+              }
+            ],
+            "passed": true
+          },
+          {
+            "name": "user-story",
+            "path": "/user-stories?sprintId=6b0e1b8c676f7372498eac2e",
+            "invalid_fields": 1,
+            "linked_fields": 1,
+            "percent": 100,
+            "fields": [
+              {
+                "name": "title",
+                "tag": "input",
+                "described_by": [
+                  "_r_9_-form-item-description",
+                  "_r_9_-form-item-message"
+                ],
+                "messages": [
+                  "Title is required"
+                ],
+                "linked": true
+              }
+            ],
+            "passed": true
+          },
+          {
+            "name": "task",
+            "path": "/tasks?userStoryId=6b0e1b8d676f7372498eac33",
+            "invalid_fields": 3,
+            "linked_fields": 3,
+            "percent": 100,
+            "fields": [
+              {
+                "name": "title",
+                "tag": "input",
+                "described_by": [
+                  "_r_m_-form-item-description",
+                  "_r_m_-form-item-message"
+                ],
+                "messages": [
+                  "Title is required"
+                ],
+                "linked": true
+              },
+              {
+                "name": "description",
+                "tag": "textarea",
+                "described_by": [
+                  "_r_n_-form-item-description",
+                  "_r_n_-form-item-message"
+                ],
+                "messages": [
+                  "Description is required"
+                ],
+                "linked": true
+              },
+              {
+                "name": "supervisorEmail",
+                "tag": "input",
+                "described_by": [
+                  "_r_p_-form-item-description",
+                  "_r_p_-form-item-message"
+                ],
+                "messages": [
+                  "Invalid email format"
+                ],
+                "linked": true
+              }
+            ],
+            "passed": true
           }
         ],
-        "attempted_forms": 3,
-        "total_invalid_fields": 11,
-        "total_linked_fields": 11,
+        "attempted_forms": 6,
+        "total_invalid_fields": 14,
+        "total_linked_fields": 14,
         "percent": 100,
         "passed": true
       },
       "unit": "%",
       "target": "100 % des champs invalidés avec un message inline lié par aria-describedby",
-      "message": "11/11 champ(s) invalidé(s) avec message lié, sur 3 formulaire(s). Source : Interaction_Capability_Measurements.xlsx, feuille Measurements.",
+      "message": "14/14 champ(s) invalidé(s) avec message lié, sur 6 formulaire(s). Source : Interaction_Capability_Measurements.xlsx, feuille Measurements.",
       "family": "Capacité d’interaction / User error protection",
       "tool": "Playwright + react-hook-form",
       "command": "node measurement/interaction_measurement.mjs --only ep2"
@@ -515,8 +605,8 @@
         "skipped": false,
         "reason": null,
         "complete": true,
-        "screen_count": 7,
-        "violation_count": 11,
+        "screen_count": 10,
+        "violation_count": 20,
         "screens": [
           {
             "name": "login",
@@ -546,12 +636,12 @@
             "final_path": "/dashboard",
             "redirected_to_login": false,
             "min_contrast_ratio": 2.39,
-            "contrast_checks": 31,
-            "violation_count": 6,
+            "contrast_checks": 42,
+            "violation_count": 9,
             "violations": [
               {
                 "target": [
-                  ".bg-blue-50.border-blue-200.text-card-foreground > .p-5[data-slot=\"card-content\"] > .justify-between.items-center.flex > div:nth-child(1) > .text-gray-500.font-medium.text-sm"
+                  ".bg-blue-50.border-blue-200.text-card-foreground > .p-5[data-slot=\"card-content\"] > .justify-between.items-center.flex > div:nth-child(1) > .font-medium.text-gray-500.text-sm"
                 ],
                 "impact": "serious",
                 "failure_summary": "Fix any of the following:\n  Element has insufficient color contrast of 4.44 (foreground color: #6a7282, background color: #eff6ff, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1"
@@ -590,6 +680,27 @@
                 ],
                 "impact": "serious",
                 "failure_summary": "Fix any of the following:\n  Element has insufficient color contrast of 4.34 (foreground color: #737373, background color: #f5f5f5, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1"
+              },
+              {
+                "target": [
+                  ".mt-1.justify-between.text-gray-400 > span:nth-child(1)"
+                ],
+                "impact": "serious",
+                "failure_summary": "Fix any of the following:\n  Element has insufficient color contrast of 2.6 (foreground color: #99a1af, background color: #ffffff, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
+              },
+              {
+                "target": [
+                  ".mt-1.justify-between.text-gray-400 > span:nth-child(2)"
+                ],
+                "impact": "serious",
+                "failure_summary": "Fix any of the following:\n  Element has insufficient color contrast of 2.6 (foreground color: #99a1af, background color: #ffffff, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
+              },
+              {
+                "target": [
+                  ".size-full"
+                ],
+                "impact": "serious",
+                "failure_summary": "Fix any of the following:\n  Element has insufficient color contrast of 4.3 (foreground color: #737373, background color: #f3f4f6, font size: 7.5pt (10px), font weight: normal). Expected contrast ratio of 4.5:1"
               }
             ],
             "passed": false
@@ -599,37 +710,44 @@
             "path": "/projects",
             "final_path": "/projects",
             "redirected_to_login": false,
-            "min_contrast_ratio": 2.48,
-            "contrast_checks": 15,
-            "violation_count": 4,
+            "min_contrast_ratio": 2.6,
+            "contrast_checks": 17,
+            "violation_count": 5,
             "violations": [
               {
                 "target": [
-                  ".rounded-2xl.border.p-5:nth-child(1) > .mb-1.text-xs.text-gray-400"
+                  ".rounded-2xl.p-5.border:nth-child(1) > .mb-1.text-xs.text-gray-400"
                 ],
                 "impact": "serious",
                 "failure_summary": "Fix any of the following:\n  Element has insufficient color contrast of 2.6 (foreground color: #99a1af, background color: #ffffff, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
               },
               {
                 "target": [
-                  ".rounded-2xl.border.p-5:nth-child(2) > .mb-1.text-xs.text-gray-400"
+                  ".rounded-2xl.p-5.border:nth-child(2) > .mb-1.text-xs.text-gray-400"
                 ],
                 "impact": "serious",
                 "failure_summary": "Fix any of the following:\n  Element has insufficient color contrast of 2.6 (foreground color: #99a1af, background color: #ffffff, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
               },
               {
                 "target": [
-                  ".rounded-2xl.border.p-5:nth-child(3) > .mb-1.text-xs.text-gray-400"
+                  ".rounded-2xl.p-5.border:nth-child(3) > .mb-1.text-xs.text-gray-400"
                 ],
                 "impact": "serious",
                 "failure_summary": "Fix any of the following:\n  Element has insufficient color contrast of 2.6 (foreground color: #99a1af, background color: #ffffff, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
               },
               {
                 "target": [
-                  ".py-16"
+                  ".line-clamp-2"
                 ],
                 "impact": "serious",
-                "failure_summary": "Fix any of the following:\n  Element has insufficient color contrast of 2.48 (foreground color: #99a1af, background color: #f9fafb, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1"
+                "failure_summary": "Fix any of the following:\n  Element has insufficient color contrast of 2.6 (foreground color: #99a1af, background color: #ffffff, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1"
+              },
+              {
+                "target": [
+                  ".gap-1.mt-2.text-gray-400"
+                ],
+                "impact": "serious",
+                "failure_summary": "Fix any of the following:\n  Element has insufficient color contrast of 2.6 (foreground color: #99a1af, background color: #ffffff, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1"
               }
             ],
             "passed": false
@@ -647,26 +765,18 @@
           },
           {
             "name": "sprints",
-            "path": "/sprints",
+            "path": "/sprints?projectId=6b0e1b8c676f7372498eac26",
             "final_path": "/sprints",
             "redirected_to_login": false,
-            "min_contrast_ratio": 2.48,
-            "contrast_checks": 7,
-            "violation_count": 1,
-            "violations": [
-              {
-                "target": [
-                  ".ml-2"
-                ],
-                "impact": "serious",
-                "failure_summary": "Fix any of the following:\n  Element has insufficient color contrast of 2.48 (foreground color: #99a1af, background color: #f9fafb, font size: 12.0pt (16px), font weight: normal). Expected contrast ratio of 4.5:1"
-              }
-            ],
-            "passed": false
+            "min_contrast_ratio": 4.62,
+            "contrast_checks": 17,
+            "violation_count": 0,
+            "violations": [],
+            "passed": true
           },
           {
             "name": "meetings",
-            "path": "/meetings",
+            "path": "/meetings?projectId=6b0e1b8c676f7372498eac26",
             "final_path": "/meetings",
             "redirected_to_login": false,
             "min_contrast_ratio": 4.53,
@@ -674,13 +784,90 @@
             "violation_count": 0,
             "violations": [],
             "passed": true
+          },
+          {
+            "name": "html-reports",
+            "path": "/html-reports?projectId=6b0e1b8c676f7372498eac26",
+            "final_path": "/html-reports",
+            "redirected_to_login": false,
+            "min_contrast_ratio": 2.84,
+            "contrast_checks": 93,
+            "violation_count": 3,
+            "violations": [
+              {
+                "target": [
+                  ".text-yellow-600"
+                ],
+                "impact": "serious",
+                "failure_summary": "Fix any of the following:\n  Element has insufficient color contrast of 2.84 (foreground color: #d08700, background color: #fefce8, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1"
+              },
+              {
+                "target": [
+                  ".bg-blue-50.p-4.rounded-lg > .text-muted-foreground.text-sm"
+                ],
+                "impact": "serious",
+                "failure_summary": "Fix any of the following:\n  Element has insufficient color contrast of 4.35 (foreground color: #737373, background color: #eff6ff, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1"
+              },
+              {
+                "target": [
+                  ".bg-orange-50 > .text-muted-foreground.text-sm"
+                ],
+                "impact": "serious",
+                "failure_summary": "Fix any of the following:\n  Element has insufficient color contrast of 4.46 (foreground color: #737373, background color: #fff7ed, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1"
+              }
+            ],
+            "passed": false
+          },
+          {
+            "name": "user-stories",
+            "path": "/user-stories?sprintId=6b0e1b8c676f7372498eac2e",
+            "final_path": "/user-stories",
+            "redirected_to_login": false,
+            "min_contrast_ratio": 4.53,
+            "contrast_checks": 18,
+            "violation_count": 0,
+            "violations": [],
+            "passed": true
+          },
+          {
+            "name": "tasks",
+            "path": "/tasks?userStoryId=6b0e1b8d676f7372498eac33",
+            "final_path": "/tasks",
+            "redirected_to_login": false,
+            "min_contrast_ratio": 2.48,
+            "contrast_checks": 31,
+            "violation_count": 3,
+            "violations": [
+              {
+                "target": [
+                  ".flex-wrap > .text-gray-400.text-xs"
+                ],
+                "impact": "serious",
+                "failure_summary": "Fix any of the following:\n  Element has insufficient color contrast of 2.48 (foreground color: #99a1af, background color: #f8fafc, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
+              },
+              {
+                "target": [
+                  ".text-amber-600.text-\\[9px\\].mb-1"
+                ],
+                "impact": "serious",
+                "failure_summary": "Fix any of the following:\n  Element has insufficient color contrast of 3.19 (foreground color: #e17100, background color: #ffffff, font size: 6.8pt (9px), font weight: bold). Expected contrast ratio of 4.5:1"
+              },
+              {
+                "target": [
+                  ".text-green-600.text-\\[9px\\].mb-1"
+                ],
+                "impact": "serious",
+                "failure_summary": "Fix any of the following:\n  Element has insufficient color contrast of 3.21 (foreground color: #00a63e, background color: #ffffff, font size: 6.8pt (9px), font weight: bold). Expected contrast ratio of 4.5:1"
+              }
+            ],
+            "passed": false
           }
         ],
         "passed": false
       },
       "unit": "contrast ratio",
       "target": "0 violation color-contrast ; ≥ 4.5:1 normal et ≥ 3:1 grand texte",
-      "message": "11 violation(s) de contraste sur 7 écran(s). Source : Interaction_Capability_Measurements.xlsx, feuille Measurements.",
+      "message": "20 violation(s) de contraste sur 10 écran(s). Source : Interaction_Capability_Measurements.xlsx, feuille Measurements.",
       "family": "Capacité d’interaction / Inclusivity",
       "tool": "Playwright + axe-core",
       "command": "node measurement/interaction_measurement.mjs --only in1"
@@ -722,7 +909,7 @@
     {
       "id": "IN-4",
       "name": "Débordement horizontal à 320 px",
-      "status": "passed",
+      "status": "failed",
       "value": {
         "mode": "in4",
         "authenticated": true,
@@ -730,8 +917,8 @@
         "skipped": false,
         "reason": null,
         "complete": true,
-        "screen_count": 7,
-        "overflow_count": 0,
+        "screen_count": 10,
+        "overflow_count": 2,
         "screens": [
           {
             "name": "login",
@@ -769,9 +956,9 @@
             "final_path": "/projects",
             "redirected_to_login": false,
             "viewport_width": 320,
-            "document_width": 320,
-            "horizontal_overflow": false,
-            "passed": true
+            "document_width": 539,
+            "horizontal_overflow": true,
+            "passed": false
           },
           {
             "name": "reports",
@@ -785,8 +972,18 @@
           },
           {
             "name": "sprints",
-            "path": "/sprints",
+            "path": "/sprints?projectId=6b0e1b8c676f7372498eac26",
             "final_path": "/sprints",
+            "redirected_to_login": false,
+            "viewport_width": 320,
+            "document_width": 345,
+            "horizontal_overflow": true,
+            "passed": false
+          },
+          {
+            "name": "meetings",
+            "path": "/meetings?projectId=6b0e1b8c676f7372498eac26",
+            "final_path": "/meetings",
             "redirected_to_login": false,
             "viewport_width": 320,
             "document_width": 320,
@@ -794,9 +991,29 @@
             "passed": true
           },
           {
-            "name": "meetings",
-            "path": "/meetings",
-            "final_path": "/meetings",
+            "name": "html-reports",
+            "path": "/html-reports?projectId=6b0e1b8c676f7372498eac26",
+            "final_path": "/html-reports",
+            "redirected_to_login": false,
+            "viewport_width": 320,
+            "document_width": 320,
+            "horizontal_overflow": false,
+            "passed": true
+          },
+          {
+            "name": "user-stories",
+            "path": "/user-stories?sprintId=6b0e1b8c676f7372498eac2e",
+            "final_path": "/user-stories",
+            "redirected_to_login": false,
+            "viewport_width": 320,
+            "document_width": 320,
+            "horizontal_overflow": false,
+            "passed": true
+          },
+          {
+            "name": "tasks",
+            "path": "/tasks?userStoryId=6b0e1b8d676f7372498eac33",
+            "final_path": "/tasks",
             "redirected_to_login": false,
             "viewport_width": 320,
             "document_width": 320,
@@ -804,11 +1021,11 @@
             "passed": true
           }
         ],
-        "passed": true
+        "passed": false
       },
       "unit": "failures",
       "target": "0 débordement horizontal à 320 px sur chaque écran mesuré",
-      "message": "0 débordement(s) sur 7 écran(s). Source : Interaction_Capability_Measurements.xlsx, feuille Measurements.",
+      "message": "2 débordement(s) sur 10 écran(s). Source : Interaction_Capability_Measurements.xlsx, feuille Measurements.",
       "family": "Capacité d’interaction / Inclusivity",
       "tool": "Playwright",
       "command": "node measurement/interaction_measurement.mjs --only in4"
@@ -824,8 +1041,8 @@
         "skipped": false,
         "reason": null,
         "complete": true,
-        "total": 7,
-        "passed_count": 7,
+        "total": 9,
+        "passed_count": 9,
         "percent": 100,
         "scenarios": [
           {
@@ -873,6 +1090,22 @@
             "passed": true
           },
           {
+            "name": "sprints",
+            "path": "/sprints?projectId=6b0e1b8c676f7372498eac26",
+            "final_path": "/sprints",
+            "heading_visible": true,
+            "error_texts": [],
+            "passed": true
+          },
+          {
+            "name": "meetings",
+            "path": "/meetings?projectId=6b0e1b8c676f7372498eac26",
+            "final_path": "/meetings",
+            "heading_visible": true,
+            "error_texts": [],
+            "passed": true
+          },
+          {
             "name": "logout",
             "passed": true
           }
@@ -881,10 +1114,550 @@
       },
       "unit": "%",
       "target": "100 % des scénarios E2E exécutés passent",
-      "message": "7/7 scénario(s) passent. Scénarios en lecture seule (navigation, visibilité, déconnexion) ; aucune création de données. Source : Interaction_Capability_Measurements.xlsx, feuille Measurements.",
+      "message": "9/9 scénario(s) passent. Scénarios en lecture seule (navigation, visibilité, déconnexion) ; aucune création de données. Source : Interaction_Capability_Measurements.xlsx, feuille Measurements.",
       "family": "Capacité d’interaction / Overall acceptance",
       "tool": "Playwright E2E",
       "command": "node measurement/interaction_measurement.mjs --only ac3"
+    },
+    {
+      "id": "AR-1",
+      "name": "Vocabulaire de l’interface aligné sur le cahier",
+      "status": "failed",
+      "value": {
+        "mode": "ar1",
+        "authenticated": true,
+        "auth_error": null,
+        "skipped": false,
+        "reason": null,
+        "complete": true,
+        "language_note": "Comparaison littérale avec le vocabulaire du cahier (français). L’interface mesurée est en anglais.",
+        "vocabulary": [
+          {
+            "term": "Projet",
+            "screen": "/projects",
+            "matched": false,
+            "excerpt": null
+          },
+          {
+            "term": "Sprint",
+            "screen": "/sprints",
+            "matched": true,
+            "excerpt": "etudiant\ndashboard\nprojects\nsprints\nmeetings\nlogout\ndashboard\nprojec"
+          },
+          {
+            "term": "User Story",
+            "screen": "/user-stories",
+            "matched": true,
+            "excerpt": "sprints\nmeetings\nlogout\nback\nuser stories\nsprint 1 de demonstration\nv"
+          },
+          {
+            "term": "Tâche",
+            "screen": "/tasks",
+            "matched": false,
+            "excerpt": null
+          },
+          {
+            "term": "Réunion",
+            "screen": "/meetings",
+            "matched": false,
+            "excerpt": null
+          },
+          {
+            "term": "Rapport",
+            "screen": "/reports",
+            "matched": false,
+            "excerpt": null
+          },
+          {
+            "term": "Validation",
+            "screen": "/tasks",
+            "matched": false,
+            "excerpt": null
+          }
+        ],
+        "statuses": [
+          {
+            "label": "To Do",
+            "present": true
+          },
+          {
+            "label": "In Progress",
+            "present": true
+          },
+          {
+            "label": "Standby",
+            "present": true
+          },
+          {
+            "label": "Done",
+            "present": true
+          }
+        ],
+        "evaluated": 11,
+        "matched": 6,
+        "percent": 54.5,
+        "passed": false
+      },
+      "unit": "%",
+      "target": "100 % des 7 termes du cahier et 4/4 statuts affichés",
+      "message": "6/11 libellé(s) conforme(s) au vocabulaire du cahier. Comparaison littérale avec le vocabulaire du cahier (français). L’interface mesurée est en anglais. Le résultat dépend du jeu de données présent dans la base au moment de la mesure. Source : Interaction_Capability_Measurements.xlsx, feuille Measurements.",
+      "family": "Capacité d’utilisation / Appropriateness recognizability",
+      "tool": "Playwright",
+      "command": "node measurement/usability_measurement.mjs --only ar1"
+    },
+    {
+      "id": "OP-2",
+      "name": "Interactions pour changer le statut d’une tâche",
+      "status": "passed",
+      "value": {
+        "mode": "op2",
+        "authenticated": true,
+        "skipped": false,
+        "reason": null,
+        "complete": true,
+        "task_count": 2,
+        "current_status": "Done",
+        "option_count": 4,
+        "options": [
+          "To Do",
+          "In Progress",
+          "Standby",
+          "Done"
+        ],
+        "other_statuses": 3,
+        "steps": 2,
+        "method": "Coût minimal d’une transition non critique : ouverture du sélecteur + sélection. La sélection finale n’est pas exécutée pour rester en lecture seule. Les transitions Standby et la sortie de Done ouvrent en plus une boîte de dialogue.",
+        "passed": true
+      },
+      "unit": "interactions",
+      "target": "≤ 2 interactions pour changer le statut d’une tâche",
+      "message": "2 interaction(s) pour passer de « Done » à un autre statut (4 statuts proposés). Coût minimal d’une transition non critique : ouverture du sélecteur + sélection. La sélection finale n’est pas exécutée pour rester en lecture seule. Les transitions Standby et la sortie de Done ouvrent en plus une boîte de dialogue. Le résultat dépend du jeu de données présent dans la base au moment de la mesure. Source : Interaction_Capability_Measurements.xlsx, feuille Measurements.",
+      "family": "Capacité d’utilisation / Operability",
+      "tool": "Playwright",
+      "command": "node measurement/usability_measurement.mjs --only op2"
+    },
+    {
+      "id": "EP-1",
+      "name": "Actions interdites par rôle masquées ou désactivées",
+      "status": "passed",
+      "value": {
+        "mode": "ep1",
+        "skipped": false,
+        "reason": null,
+        "complete": true,
+        "accounts": [
+          {
+            "account": "john@example.com",
+            "role": "ETUDIANT",
+            "cases": [
+              {
+                "name": "ETUDIANT — « New Project » sur /projects",
+                "expected": "visible",
+                "observed": "visible désactivé",
+                "skipped": true,
+                "reason": "Un projet actif existe déjà : le bouton est désactivé et expliqué, ce n’est pas une règle de rôle.",
+                "passed": false
+              },
+              {
+                "name": "ETUDIANT — « New Sprint » sur /sprints",
+                "expected": "visible",
+                "observed": "visible",
+                "passed": true
+              },
+              {
+                "name": "ETUDIANT — « New User Story » sur /user-stories?sprintId=6b0e1b8c676f7372498eac2e",
+                "expected": "visible",
+                "observed": "visible",
+                "passed": true
+              },
+              {
+                "name": "ETUDIANT — « New Task » sur /tasks?userStoryId=6b0e1b8d676f7372498eac33",
+                "expected": "visible",
+                "observed": "visible",
+                "passed": true
+              },
+              {
+                "name": "ETUDIANT — « Plan meeting » sur /meetings?projectId=6b0e1b8c676f7372498eac26",
+                "expected": "visible",
+                "observed": "visible",
+                "passed": true
+              },
+              {
+                "name": "ETUDIANT — sélecteur de statut de tâche",
+                "expected": "activé",
+                "observed": "activé",
+                "passed": true
+              },
+              {
+                "name": "ETUDIANT — aucun bouton Validate sur une tâche non Done",
+                "passed": true,
+                "details": null
+              },
+              {
+                "name": "ETUDIANT — bouton Validate présent sur une tâche Done",
+                "expected": "absent",
+                "passed": true,
+                "details": null
+              }
+            ]
+          },
+          {
+            "account": "encadrant.universitaire@example.test",
+            "role": "ENCADRANT_UNIVERSITAIRE",
+            "cases": [
+              {
+                "name": "ENCADRANT_UNIVERSITAIRE — « New Project » sur /projects",
+                "expected": "absent",
+                "observed": "absent",
+                "passed": true
+              },
+              {
+                "name": "ENCADRANT_UNIVERSITAIRE — « New Sprint » sur /sprints",
+                "expected": "absent",
+                "observed": "absent",
+                "passed": true
+              },
+              {
+                "name": "ENCADRANT_UNIVERSITAIRE — « New User Story » sur /user-stories?sprintId=6b0e1b8c676f7372498eac2e",
+                "expected": "absent",
+                "observed": "absent",
+                "passed": true
+              },
+              {
+                "name": "ENCADRANT_UNIVERSITAIRE — « New Task » sur /tasks?userStoryId=6b0e1b8d676f7372498eac33",
+                "expected": "absent",
+                "observed": "absent",
+                "passed": true
+              },
+              {
+                "name": "ENCADRANT_UNIVERSITAIRE — « Plan meeting » sur /meetings?projectId=6b0e1b8c676f7372498eac26",
+                "expected": "absent",
+                "observed": "absent",
+                "passed": true
+              },
+              {
+                "name": "ENCADRANT_UNIVERSITAIRE — sélecteur de statut de tâche",
+                "expected": "désactivé",
+                "observed": "désactivé",
+                "passed": true
+              },
+              {
+                "name": "ENCADRANT_UNIVERSITAIRE — aucun bouton Validate sur une tâche non Done",
+                "passed": true,
+                "details": null
+              },
+              {
+                "name": "ENCADRANT_UNIVERSITAIRE — bouton Validate présent sur une tâche Done",
+                "expected": "présent",
+                "passed": true,
+                "details": null
+              }
+            ]
+          },
+          {
+            "account": "encadrant.entreprise@example.test",
+            "role": "ENCADRANT_ENTREPRISE",
+            "cases": [
+              {
+                "name": "ENCADRANT_ENTREPRISE — « New Project » sur /projects",
+                "expected": "absent",
+                "observed": "absent",
+                "passed": true
+              },
+              {
+                "name": "ENCADRANT_ENTREPRISE — « New Sprint » sur /sprints",
+                "expected": "absent",
+                "observed": "absent",
+                "passed": true
+              },
+              {
+                "name": "ENCADRANT_ENTREPRISE — « New User Story » sur /user-stories?sprintId=6b0e1b8c676f7372498eac2e",
+                "expected": "absent",
+                "observed": "absent",
+                "passed": true
+              },
+              {
+                "name": "ENCADRANT_ENTREPRISE — « New Task » sur /tasks?userStoryId=6b0e1b8d676f7372498eac33",
+                "expected": "absent",
+                "observed": "absent",
+                "passed": true
+              },
+              {
+                "name": "ENCADRANT_ENTREPRISE — « Plan meeting » sur /meetings?projectId=6b0e1b8c676f7372498eac26",
+                "expected": "absent",
+                "observed": "absent",
+                "passed": true
+              },
+              {
+                "name": "ENCADRANT_ENTREPRISE — sélecteur de statut de tâche",
+                "expected": "désactivé",
+                "observed": "désactivé",
+                "passed": true
+              },
+              {
+                "name": "ENCADRANT_ENTREPRISE — aucun bouton Validate sur une tâche non Done",
+                "passed": true,
+                "details": null
+              },
+              {
+                "name": "ENCADRANT_ENTREPRISE — bouton Validate présent sur une tâche Done",
+                "expected": "présent",
+                "passed": true,
+                "details": null
+              }
+            ]
+          }
+        ],
+        "accounts_tested": 3,
+        "attempted_cases": 23,
+        "passed_cases": 23,
+        "percent": 100,
+        "passed": true
+      },
+      "unit": "%",
+      "target": "100 % des cas rôle × écran conformes (création réservée à l’étudiant, validation sur Done uniquement)",
+      "message": "23/23 cas conformes sur 3 compte(s) de test. Le résultat dépend du jeu de données présent dans la base au moment de la mesure. Source : Interaction_Capability_Measurements.xlsx, feuille Measurements.",
+      "family": "Capacité d’utilisation / User error protection",
+      "tool": "Playwright",
+      "command": "node measurement/usability_measurement.mjs --only ep1"
+    },
+    {
+      "id": "UE-1",
+      "name": "Confirmation visible après une action d’écriture",
+      "status": "passed",
+      "value": {
+        "mode": "ue1",
+        "skipped": false,
+        "reason": null,
+        "complete": true,
+        "actions": [
+          {
+            "name": "create-meeting",
+            "resource": "réunion",
+            "reversible": true,
+            "dialog_closed": true,
+            "item_in_list": true,
+            "toast": false,
+            "confirmed": true,
+            "passed": true
+          },
+          {
+            "name": "logout",
+            "resource": "session",
+            "reversible": true,
+            "counted": false,
+            "confirmed": true,
+            "passed": true,
+            "detail": "Redirection vers /login."
+          }
+        ],
+        "cleanup": {
+          "deleted": 1,
+          "error": null
+        },
+        "attempted_actions": 1,
+        "confirmed_actions": 1,
+        "percent": 100,
+        "passed": true
+      },
+      "unit": "%",
+      "target": "100 % des actions d’écriture avec confirmation visible",
+      "message": "1/1 action(s) d’écriture confirmée(s) visiblement. La réunion de test est supprimée en fin de mesure. Le résultat dépend du jeu de données présent dans la base au moment de la mesure. Source : Interaction_Capability_Measurements.xlsx, feuille Measurements.",
+      "family": "Capacité d’utilisation / User engagement",
+      "tool": "Playwright",
+      "command": "node measurement/usability_measurement.mjs --only ue1"
+    },
+    {
+      "id": "IN-3",
+      "name": "Statuts affichés par texte ou icône, pas par la couleur seule",
+      "status": "passed",
+      "value": {
+        "mode": "in3",
+        "authenticated": true,
+        "skipped": false,
+        "reason": null,
+        "complete": true,
+        "statuses": [
+          {
+            "label": "To Do",
+            "text": "To Do",
+            "passed": true
+          },
+          {
+            "label": "In Progress",
+            "text": "In Progress",
+            "passed": true
+          },
+          {
+            "label": "Standby",
+            "text": "Standby",
+            "passed": true
+          },
+          {
+            "label": "Done",
+            "text": "Done",
+            "passed": true
+          }
+        ],
+        "status_count": 4,
+        "card_count": 2,
+        "card_statuses": [
+          {
+            "text": "Done",
+            "passed": true
+          },
+          {
+            "text": "To Do",
+            "passed": true
+          }
+        ],
+        "passed": true
+      },
+      "unit": "statuses",
+      "target": "4/4 statuts affichés par texte ou icône",
+      "message": "4/4 statut(s) affichés en texte sur 2 carte(s). Seuls les écrans de l’interface sont couverts ; les rapports HTML ne sont pas inspectés. Le résultat dépend du jeu de données présent dans la base au moment de la mesure. Source : Interaction_Capability_Measurements.xlsx, feuille Measurements.",
+      "family": "Capacité d’utilisation / Inclusivity",
+      "tool": "Playwright",
+      "command": "node measurement/usability_measurement.mjs --only in3"
+    },
+    {
+      "id": "UA-1",
+      "name": "Termes non évidents expliqués par tooltip ou aide",
+      "status": "failed",
+      "value": {
+        "mode": "ua1",
+        "authenticated": true,
+        "skipped": false,
+        "reason": null,
+        "complete": true,
+        "terms": [
+          {
+            "name": "Standby",
+            "present": true,
+            "explained": false,
+            "via": null,
+            "occurrences": 1,
+            "passed": false
+          },
+          {
+            "name": "hors réunion",
+            "present": false,
+            "explained": false,
+            "via": null,
+            "occurrences": 0,
+            "skipped": true,
+            "reason": "Terme non affiché sur les écrans accessibles avec le jeu de données actuel."
+          },
+          {
+            "name": "validé",
+            "present": true,
+            "explained": false,
+            "via": null,
+            "occurrences": 2,
+            "passed": false
+          },
+          {
+            "name": "invalidé",
+            "present": false,
+            "explained": false,
+            "via": null,
+            "occurrences": 0,
+            "skipped": true,
+            "reason": "Terme non affiché sur les écrans accessibles avec le jeu de données actuel."
+          },
+          {
+            "name": "en attente",
+            "present": true,
+            "explained": false,
+            "via": null,
+            "occurrences": 2,
+            "passed": false
+          }
+        ],
+        "attempted_terms": 3,
+        "explained_terms": 0,
+        "percent": 0,
+        "passed": false
+      },
+      "unit": "%",
+      "target": "100 % des 5 termes non évidents expliqués (tooltip, aria-describedby ou aide)",
+      "message": "0/3 terme(s) non évident(s) expliqué(s). Le résultat dépend du jeu de données présent dans la base au moment de la mesure. Source : Interaction_Capability_Measurements.xlsx, feuille Measurements.",
+      "family": "Capacité d’utilisation / User assistance",
+      "tool": "Playwright",
+      "command": "node measurement/usability_measurement.mjs --only ua1"
+    },
+    {
+      "id": "SD-1",
+      "name": "Carte de tâche autodescriptive (statut, validation, mise à jour)",
+      "status": "failed",
+      "value": {
+        "mode": "sd1",
+        "authenticated": true,
+        "skipped": false,
+        "reason": null,
+        "complete": true,
+        "card_count": 2,
+        "cards": [
+          {
+            "task": 0,
+            "status": "Done",
+            "fields": [
+              {
+                "field": "status",
+                "text": "Done",
+                "applicable": true,
+                "passed": true
+              },
+              {
+                "field": "validation_badge",
+                "text": "Not validated yet",
+                "applicable": true,
+                "passed": true
+              },
+              {
+                "field": "last_update",
+                "text": null,
+                "applicable": true,
+                "passed": false
+              }
+            ]
+          },
+          {
+            "task": 1,
+            "status": "To Do",
+            "fields": [
+              {
+                "field": "status",
+                "text": "To Do",
+                "applicable": true,
+                "passed": true
+              },
+              {
+                "field": "validation_badge",
+                "text": null,
+                "applicable": false,
+                "passed": false
+              },
+              {
+                "field": "last_update",
+                "text": null,
+                "applicable": true,
+                "passed": false
+              }
+            ]
+          }
+        ],
+        "fields_evaluated": 5,
+        "fields_present": 3,
+        "percent": 60,
+        "passed": false
+      },
+      "unit": "%",
+      "target": "100 % des champs statut, badge de validation et dernière mise à jour affichés en texte",
+      "message": "3/5 champ(s) présent(s) sur 2 carte(s). Le résultat dépend du jeu de données présent dans la base au moment de la mesure. Source : Interaction_Capability_Measurements.xlsx, feuille Measurements.",
+      "family": "Capacité d’utilisation / Self-descriptiveness",
+      "tool": "Playwright",
+      "command": "node measurement/usability_measurement.mjs --only sd1"
     }
   ]
 }

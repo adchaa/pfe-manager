@@ -159,7 +159,9 @@ Checklist before declaring done:
 - `STACK-01` — live frontend, backend login validation, and the same invalid login through the frontend proxy. MongoDB readiness is enforced by Compose health checks.
 - `SE-14` — high/critical dependency advisories from `npm audit` over both committed lockfiles.
 - `SE-01` — secrets in Git history reachable from all refs, via Gitleaks.
-- `WEB-01` — Playwright login journey, axe-core WCAG 2.0/2.1/2.2 A/AA, 320px horizontal overflow, and LCP.
+- `WEB-01` - Playwright login journey, axe-core WCAG 2.0/2.1/2.2 A/AA, 320px horizontal overflow, and LCP.
+- `OP-1`, `EP-2`, `IN-1`, `IN-2`, `IN-4`, `AC-3` - interaction capabilities: LCP on authenticated screens, form field labels, colour contrast, Lighthouse score, 320px overflow on the task screen, and keyboard-only completion (`interaction_checks.py`).
+- `AR-1`, `OP-2`, `EP-1`, `UE-1`, `IN-3`, `UA-1`, `SD-1` - usability capabilities: specification vocabulary, status-change cost, role permissions, write confirmations, status shown as text, help for non-obvious terms, and task-card self-description (`usability_checks.py`).
 
 ## Known limits
 
@@ -168,6 +170,7 @@ Checklist before declaring done:
 - `npm audit` results move when registry advisories change.
 - The frontend image packages the app with Vite and skips the strict TypeScript build because the current baseline has TypeScript errors.
 - `run.application_worktree_clean` covers only `backend/` and `frontend/`; measurement tooling and output are expected to live outside the frozen application snapshot.
+- `OP-2`, `AR-1`, `EP-1`, `IN-3`, `UA-1`, `SD-1` and `UE-1` read whatever project/sprint/story/task exists in the database: they report `skipped` when the data is missing. The reference run uses a small demonstration dataset stored in the local MongoDB volume (project « Projet de démonstration PFE », two supervisor test accounts); it is not reproducible from Git alone.
 
 ## Baseline
 
