@@ -1,0 +1,601 @@
+Projet de fin de module
+DevOps & Qualité du Logiciel
+ISAMM - 3ème année INLOG - Année universitaire 2026-2027
+Modules jumelés :
+DevOps & IaC (Dr. Marouen Kachroudi) & Qualité du Logiciel (Dr. Sana Ben Abdallah Ben Lamine)
+Vous reprenez une application que vous avez déjà écrite, PFA, PFE ou projet personnel, et vous
+l'industrialisez : zéro fonctionnalité nouvelle, une chaîne DevOps complète, et une amélioration
+de la qualité mesurée avant et après selon les normes ISO/IEC 25010 et ISO 5055.
+Le module « Qualité » vous inculque quoi mesurer et selon quelles normes, alors que le module
+DevOps vous donne comment le mesurer à chaque commit, sans intervention humaine. Séparés,
+chacun produit un demi-travail, et ensemble, ils produisent un système qui se surveille lui-
+même.
+I - Principe : DMAIC comme colonne vertébrale
+Le projet suit la méthodologie DMAIC de Six Sigma, exigée par le module Qualité du Logiciel.
+Chaque phase a deux revers : un revers Qualité, un revers DevOps. Ce ne sont pas deux travaux
+parallèles, mais deux moitiés du même geste. N.B. : Le contenu des phases est donné à titre
+indicatif.
+Phase Côté Qualité du Logiciel Côté DevOps & IaC Le verrou commun
+Define Questionnaire de recueil, Audit DevOps de l'existant, Le contrat de qualité : ce
+périmètre, modèle qualité ISO/IEC convention de travail, définition qu'on mesure, et à partir de
+25010 : caractéristiques retenues du Definition of Done quel seuil c'est acceptable
+et seuils visés
+Measure Métriques ISO 5055, métriques Les 4 métriques DORA à l'état La mesure reproductible :
+orientées objet, métriques web, initial, dépôt et CI qui exécutent conteneurisée, versionnée,
+qualité à l'utilisation les mesures rejouable par un tiers
+Analyze Pareto des défauts, diagramme Analyse du cycle de vie : où le La cause racine, technique et
+d'Ishikawa, points chauds de dette temps se perd, pourquoi un organisationnelle
+technique déploiement échoue
+1
+
+Phase Côté Qualité du Logiciel Côté DevOps & IaC Le verrou commun
+Improve Refactoring ciblé, tests, actions Workflow Git, CI, tests Chaque action DevOps est
+correctives argumentées automatisés, Docker, CD, IaC, justifiée par un défaut
+DevSecOps mesuré en phase M
+Control Re-mesure, écart avant/après, Quality Gate bloquant dans le Le pipeline devient le gardien
+pérennisation des acquis pipeline, supervision, tableau de de la qualité : il refuse ce qui
+bord régresse
+La dernière ligne est le cœur du projet. Un Quality Gate configuré à partir de votre modèle ISO
+25010, branché dans votre pipeline, et qui fait échouer le build quand un seuil est franchi : c'est
+l'artefact unique qui prouve que les deux modules ont été compris. Une équipe qui livre ce seul
+objet, correctement justifié, a déjà réussi l'essentiel.
+II - Votre champ de manœuvre : choisir l'application
+Vous reprenez votre propre code, écrit avant ce module : un PFA, un projet de module, un
+prototype de PFE, une application personnelle.
+Critères d'éligibilité
+L'application retenue doit satisfaire les six critères suivants.
+1. Être la vôtre. Au moins un membre de l'équipe en est l'auteur ou le co-auteur. Vous
+devez pouvoir l’interpréter et la présenter, pas seulement la lire.
+2. Avoir une taille mesurable. Indicativement : au moins 15 classes ou 1 500 lignes de code
+métier.
+3. Avoir une couche de persistance et une couche de présentation (web ou API). Une
+application sans base de données ne permet pas de montrer l'orchestration multi-
+conteneurs.
+4. Être constructible par un outil standard : Maven, Gradle, npm, pip, Composer, dotnet.
+5. Ne pas être déjà industrialisée. Si elle dispose déjà d'une CI, d'un Dockerfile et d'une
+suite de tests, l'état zéro n'existe pas et le projet perd son objet.
+6. Être partageable. Pas de code sous une licence, pas de code appartenant à une
+entreprise.
+La fiche de cadrage
+À la fin de la première semaine, chaque équipe dépose une fiche de cadrage d'une page, validée
+conjointement par les deux enseignants. Elle contient :
+• Le nom de l'application, son origine, son auteur initial, son stack technique.
+• Sa taille approximative : nombre de classes, de fichiers, de lignes.
+• L'état DevOps initial, en une phrase par point : gestion de versions, tests,
+conteneurisation, CI/CD, documentation.
+• Les deux à quatre caractéristiques ISO/IEC 25010 que vous avez choisi de traiter, et
+pourquoi celles-là.
+2
+
+• La composition de l'équipe et le nom du chef de projet.
+III - Phase 1 - Define : définir ce que « bon » veut dire
+On ne peut rien améliorer tant qu'on n'a pas écrit ce qu'on cherche. Cette phase produit un
+contrat de qualité : la liste explicite de ce que vous allez mesurer, avec quel outil, et à partir de
+quel seuil le résultat est jugé acceptable.
+1.1 - Le questionnaire de recueil
+Concevez et diffusez un questionnaire pour cerner la spécification réelle du projet : à qui sert-il,
+quelles tâches les utilisateurs accomplissent, qu'est-ce qui les gêne aujourd'hui. Visez un
+minimum de cinq répondants ; à défaut d'utilisateurs réels, interrogez des étudiants d'une autre
+équipe placés en situation.
+Le rendu comprend le questionnaire, les résultats bruts, leur analyse, et les actions que vous en
+tirez. Ce questionnaire n'est pas un exercice isolé : il alimente directement le modèle de qualité à
+l'utilisation de la phase 2, et il matérialise la boucle de retour utilisateur que la culture DevOps
+réclame.
+1.2 - Le modèle de qualité du produit (ISO/IEC 25010)
+Choisissez deux à quatre caractéristiques et leurs sous-caractéristiques. Ne les prenez pas
+toutes : un travail sérieux sur trois caractéristiques vaut mieux qu'un survol des neufs. Justifiez
+vos choix par la nature de l'application et par ce que le questionnaire a révélé.
+Pour chaque sous-caractéristique retenue, spécifiez-la ou les mesures associées, l'outil qui les
+produit, et le seuil visé.
+1.3 - Le modèle de qualité à l'utilisation
+Même démarche pour la qualité à l'utilisation : caractéristiques retenues, mesures, outils. A ce
+niveau, la chaîne DevOps devient indispensable, vous ne pouvez mesurer l'efficacité ou la
+satisfaction que sur une application qui tourne, dans un environnement stable. Votre
+environnement de staging, livré en phase 4, sera le terrain de ces mesures.
+1.4 - L'audit DevOps de l'existant
+En parallèle, dressez l'état des lieux DevOps de l'application, point par point : workflow Git, tests
+automatisés, conteneurisation, intégration continue, déploiement, supervision, documentation,
+gestion des secrets. Pour chacun, une ligne : ce qui existe, ce qui manque, ce que cela coûte
+concrètement à l'équipe.
+1.5 - Livrable de la phase
+Le chapitre Define du rapport, la fiche de cadrage validée, et un fichier contrat qualité dans le
+dépôt, versionné comme le reste. Ce fichier est la référence : toute modification ultérieure de vos
+seuils doit y apparaître dans l'historique Git, avec sa justification en message de commit.
+3
+
+IV - Phase 2 - Measure : l'état zéro
+Cette phase produit le point de comparaison de tout le projet. Elle se fait avant toute
+modification du code, et elle est la première à vous obliger à outiller votre dépôt.
+2.1 - Geler la référence
+Importez l'application telle quelle dans un dépôt Git neuf, sans la retoucher, et posez un tag v0-
+baseline sur ce premier commit. Toutes les mesures de la phase 2 portent sur ce commit précis,
+et sur aucun autre. L’examinateur doit pouvoir rejouer vos mesures à partir de ce tag et
+retrouver vos chiffres.
+2.2 - Les métriques de produit
+Trois familles sont attendues, conformément à l'énoncé du module Qualité. Indiquez clairement
+le type de chaque métrique dans le rendu.
+Famille Exemples de mesures Outils possibles
+ISO 5055 - Fiabilité, sécurité, efficacité de performance, SonarQube / SonarCloud,
+qualité du code maintenabilité ; densité de violations CAST
+source
+Orientées PF, LCOM, nombre de classes, profondeur CKJM, Understand,
+objet d'héritage (DIT) Designite, plugins Metrics,
+PMD
+Applications Performance, accessibilité, bonnes pratiques, Lighthouse, WebPageTest,
+web SEO ; temps de chargement axe-core
+Pour chaque métrique : la valeur obtenue, l'outil qui l'a produite, la commande ou la
+configuration exacte, et votre lecture du résultat. Un chiffre sans interprétation ne vaut aucun
+point.
+2.3 - Les métriques de processus : les quatre indicateurs DORA
+Ces indicateurs représentent l'apport propre du module DevOps. Vous ne mesurez plus le
+produit, mais votre façon de le livrer. Les quatre indicateurs se reconstituent en grande partie
+depuis l'historique Git de votre projet d'origine.
+Indicateur DORA Comment l'estimer à l'état zéro
+Fréquence de déploiement Nombre de mises en service réelles pendant la vie
+du projet, rapporté à sa durée. Souvent : une seule,
+le jour de la soutenance
+4
+
+Indicateur DORA Comment l'estimer à l'état zéro
+Délai de mise en production Temps médian entre un commit et son arrivée en
+état livrable, lu dans git log
+Taux de déploiements problématiques Part des livraisons ayant nécessité un correctif
+immédiat
+Temps de rétablissement Durée entre la détection d'un défaut bloquant et sa
+correction effective
+2.4 - La mesure reproductible
+Une mesure qu'on ne sait pas refaire n'est pas une mesure. À la fin de cette phase, l'exécution de
+vos analyses doit être scriptable et conteneurisée : un docker compose run analyse ou un script
+dédié doit produire le rapport sur un poste vierge, sans installation manuelle. C'est votre
+première brique d'Infrastructure as Code, et c'est elle qui rendra possible la re-mesure
+automatique en phase 5.
+2.5 - Livrable de la phase
+Le chapitre Measure du rapport, le tag v0-baseline dans le dépôt, les rapports d'outils exportés
+dans docs/mesures/v0/, et le script ou le service d'analyse reproductible.
+V - Phase 3 - Analyze : remonter aux causes
+Vous disposez de chiffres. Cette phase les transforme en décisions. Elle est courte mais elle
+commande toute la suite : c'est elle qui détermine ce que vous allez corriger, et surtout ce que
+vous allez délibérément laisser en l'état.
+3.1 - Prioriser : le Pareto des défauts
+Classez les violations relevées en phase 2 par fréquence et par gravité, puis construisez un
+diagramme de Pareto. L'objectif est d'identifier les 20 % de causes qui produisent 80 % des
+défauts. Dans un projet étudiant typique, trois ou quatre motifs récurrents expliquent l'essentiel
+du score : une classe surdimensionnée, une duplication systématique, une gestion d'erreur
+absente, des dépendances obsolètes.
+3.2 - Remonter : le diagramme d'Ishikawa
+Pour les deux ou trois défauts dominants, construisez un diagramme causes-effet. Cherchez au-
+delà du code : l'absence de revue de code, le travail en solo sur une seule branche, la pression de
+la date de soutenance et l'absence de tests sont des causes de processus, et ce sont précisément
+celles que la phase 4 va traiter. Un défaut technique a presque toujours une cause
+organisationnelle, et une cause organisationnelle se corrige par une pratique DevOps.
+5
+
+3.3 - Localiser : les points chauds de dette technique
+Croisez deux informations : les fichiers les plus mal notés par vos outils, et les fichiers les plus
+souvent modifiés dans l'historique Git (git log --format=format: --name-only | sort | uniq -c | sort -rn).
+Un fichier à la fois fragile et très touché est un point chaud : c'est là que le refactoring rapporte le
+plus. Un fichier mal noté mais jamais modifié depuis six mois peut attendre, et le dire
+explicitement est une décision d'ingénieur, pas un aveu de paresse.
+3.4 - Le plan d'action
+La phase se conclut par un tableau qui sera la feuille de route de la phase 4.
+Colonne Contenu attendu
+Défaut Le problème constaté, en une ligne
+Métrique témoin La mesure de phase 2 qui l'atteste, avec sa valeur
+Cause racine Issue de l'Ishikawa
+Action Ce que vous allez faire - refactoring, test, pratique DevOps
+Cible La valeur visée pour la métrique témoin
+Responsable Un membre nommé de l'équipe
+3.5 - Livrable de la phase
+Le chapitre Analyze du rapport, incluant le Pareto, les diagrammes d'Ishikawa, la liste des points
+chauds et le plan d'action complet.
+VI - Phase 4 - Improve : industrialiser
+Chacune des sept manoeuvres ci-dessous doit apparaître dans votre plan d'action de phase 3,
+relié à un défaut mesuré.
+4.1 - Workflow Git et collaboration
+• Trois niveaux de branches au minimum : main (stable, référence de production), develop
+(intégration), et des branches feature/* ou refactor/* par action du plan.
+• Une convention de messages de commit cohérente et respectée : feat:, fix:, refactor:, test:,
+ci:, docs:, chore:.
+• Au moins quatre pull requests fusionnées vers develop, chacune relue et commentée
+par un autre membre de l'équipe. La revue de code est elle-même une pratique qualité :
+elle doit apparaître dans votre plan d'action comme réponse à une cause racine.
+• main protégée : aucun push direct, fusion uniquement par pull request avec pipeline vert.
+6
+
+N.B. : un historique lisible où chaque membre de l'équipe est visible, et où l'on retrouve le plan
+d'action.
+4.2 - Tests automatisés
+L'application de départ n'en a probablement aucun. Écrire des tests n'est pas « développer une
+fonctionnalité » : c'est l'action corrective la plus directe au défaut « absence de filet de sécurité ».
+• Au moins cinq tests unitaires sur la logique métier, ciblés sur les points chauds identifiés
+en 3.3.
+• Au moins deux tests d'intégration : chargement du contexte applicatif, ou appel d'un
+contrôleur de bout en bout.
+• La couverture de code mesurée et publiée par la CI. Fixez une cible réaliste et
+argumentée dans votre contrat de qualité ; une couverture faible mais honnête sur du
+code critique vaut mieux qu'un chiffre gonflé par des tests vides.
+4.3 - Intégration continue
+Un pipeline déclenché à chaque push sur develop et main, et à chaque pull request. Il enchaîne au
+minimum :
+1. Build - compilation et packaging.
+2. Tests - unitaires puis intégration ; un échec fait échouer le pipeline.
+3. Analyse statique - l'exécution de vos métriques de phase 2, automatisée.
+4. Publication de l'artefact de build.
+Le pipeline doit être structuré en stages pour exprimer les dépendances, et chaque job doit être
+nommé de façon parlante. Un pipeline d'une seule étape fourre-tout sera pénalisé.
+4.4 - Conteneurisation
+• Un Dockerfile multi-stage : une étape de build, une étape d'exécution sur une image de
+base minimale. Comparez la taille de l'image avant et après optimisation, et portez ce
+chiffre dans votre tableau de bord.
+• Un compose.yaml démarrant l'application et sa base de données, avec un volume pour la
+persistance des données.
+• Toute la configuration sensible externalisée en variables d'environnement. Aucun secret
+en clair dans le dépôt, un fichier. env.example documente les variables attendues.
+N.B. : un docker compose up démarre l'application complète sur un poste vierge disposant de
+Docker.
+4.5 - Déploiement continu
+Sur fusion vers main, le pipeline doit enchaîner build, construction de l'image Docker avec un tag
+versionné, publication de l'image dans un registre, puis déploiement sur un environnement de
+staging.
+Ce staging n'a pas besoin d'être un serveur distant : un déploiement local reproductible, piloté
+par un script deploy.sh appelé par le pipeline, suffit. Ce qui est évalué, c'est la logique de passage
+7
+
+de la CI au déploiement, et le fait que cet environnement serve réellement à vos mesures de
+qualité à l'utilisation.
+4.6 - Infrastructure as Code
+L'environnement d'exécution et l'environnement de mesure sont décrits en code, versionnés
+dans le dépôt, et reconstructibles à l'identique. Selon votre contexte : compose.yaml paramétré
+par environnement, playbook Ansible, manifeste Terraform, ou simple script
+d'approvisionnement documenté.
+Le critère est unique : un tiers doit pouvoir reconstruire votre environnement sans vous poser
+de question.
+4.7 - DevSecOps
+Au moins deux contrôles de sécurité automatisés branchés dans le pipeline, parmi :
+• Analyse des dépendances vulnérables (OWASP Dependency-Check, npm audit, Snyk,
+Dependabot).
+• Scan de l'image Docker (Trivy, Grype).
+• Détection de secrets commités (Gitleaks, TruffleHog).
+• Analyse statique de sécurité (règles de sécurité SonarQube, Semgrep).
+Ces contrôles ne sont pas décoratifs : ils alimentent directement la caractéristique Sécurité de
+votre modèle ISO 25010. Si vous l'avez retenue en phase 1, c'est ici qu'elle se mesure.
+4.8 - Livrable de la phase
+Le chapitre Improve du rapport, et surtout le dépôt lui-même : chaque chantier doit être
+démontrable en direct lors de la soutenance.
+VII - Phase 5 - Control : rendre l'amélioration irréversible
+Une amélioration qui n'est pas verrouillée se défait. Cette phase est courte en volume mais c'est
+elle qui distingue un travail d'ingénieurie : vous installez les mécanismes qui empêchent le
+retour en arrière.
+5.1 - Le Quality Gate bloquant
+A ce niveau, vous avez le livrable emblématique du projet. Configurez un Quality Gate à partir
+des seuils de votre contrat de qualité, pas ceux par défaut de l'outil, et branchez-le dans votre
+pipeline de façon bloquante : si un seuil est franchi, le pipeline passe au rouge et la fusion est
+refusée.
+Votre démonstration doit comporter deux pipelines :
+1. Un pipeline vert sur le code conforme.
+2. Un pipeline rouge, provoqué volontairement par un commit qui dégrade une métrique
+au-delà du seuil, pour prouver que le verrou fonctionne.
+Un Quality Gate configuré en avertissement, qui laisse passer le build, ne compte pas. C'est le
+caractère bloquant qui matérialise la phase Control de DMAIC.
+8
+
+5.2 - La re-mesure
+Rejouez intégralement les mesures de la phase 2, sur un commit tagué v1-final, avec exactement
+les mêmes outils et les mêmes paramètres. Un changement d'outil entre les deux mesures
+invalide la comparaison.
+Le résultat prend la forme d'un tableau de bord avant/après :
+| Caractéristique  | Métrique  | v0-       | v1- Cible  | Cible     |     |
+| ---------------- | --------- | --------- | ---------- | --------- | --- |
+| ISO              |           | baseline  | final      | Atteinte  | ?   |
+(avec
+justification)
+| Maintenabilité  | Dette technique (SonarQube)  | -   | -  -  | -   |     |
+| --------------- | ---------------------------- | --- | ----- | --- | --- |
+| Maintenabilité  | LCOM moyen                   | -   | -  -  | -   |     |
+| Fiabilité       | Couverture de tests          | -   | -  -  | -   |     |
+| Sécurité        | Vulnérabilités critiques     | -   | -  -  | -   |     |
+| (processus)     | Fréquence de déploiement     | -   | -  -  | -   |     |
+| (processus)     | Délai de mise en production  | -   | -  -  | -   |     |
+Complétez ce tableau avec vos propres lignes. Une cible non atteinte n'est pas une faute :
+expliquez pourquoi, et ce qu'il aurait fallu. Un échec analysé vaut plus de points qu'une réussite
+non commentée.
+5.3 - Supervision continue
+Mettez en place un minimum de visibilité sur l'application déployée : au choix, un endpoint de
+santé interrogé par le pipeline après déploiement (smoke test), une journalisation structurée, ou
+un tableau de bord Prometheus/Grafana pour les équipes qui veulent aller plus loin.
+L'exigence minimale : après chaque déploiement, quelque chose vérifie automatiquement que
+l'application répond, et le pipeline échoue sinon.
+5.4 - Pérenniser
+Documentez dans le README ce qui empêche désormais la qualité de se dégrader : les règles de
+branche, le Quality Gate et ses seuils, les contrôles de sécurité, la procédure à suivre pour
+contribuer. Un développeur qui rejoint le projet demain doit comprendre les règles en dix
+minutes.
+5.5 - Livrable de la phase
+Le chapitre Control du rapport, le tag v1-final, le tableau de bord avant/après dans docs/tableau-
+de-bord.md, et les deux captures de pipeline - le vert et le rouge.
+9
+
+VIII - Contraintes techniques
+Ce qui est imposé
+Élément Contrainte
+Gestion de version Git, obligatoire
+Plateforme GitHub ou GitLab, dépôt unique par équipe
+CI/CD GitHub Actions ou GitLab CI, selon la plateforme
+Conteneurisation Docker + Compose, obligatoires
+Analyse de qualité Au moins un analyseur produisant des métriques ISO 5055
+Sécurité Au moins deux contrôles automatisés dans le pipeline
+Secrets Aucun secret en clair dans l'historique Git, à aucun moment
+Ce qui est libre comme choix
+Le langage, le framework, la base de données et les outils de mesure reviennent à votre choix.
+Une application Spring Boot, Django, Laravel, Express ou .NET convient également, du moment
+qu'elle satisfait les critères d'éligibilité. Les outils de métriques orientées objet dépendent
+fortement du langage : c'est à vous d'identifier celui qui convient à votre stack et de le justifier.
+Quelques indications pour vous guider
+Cette liste n'est ni exhaustive ni obligatoire. Elle vous évite de perdre du temps à chercher.
+Besoin Pistes
+Qualité de code, ISO 5055 SonarQube Community, SonarCloud
+Métriques OO (Java) CKJM Extended, Designite, plugin Metrics Eclipse
+Métriques OO (autres langages) Understand, Lizard, Radon (Python), PHPMetrics
+Qualité web Lighthouse CI, axe-core, WebPageTest
+Tests de charge k6, JMeter, Gatling
+Sécurité Trivy, Gitleaks, OWASP Dependency-Check, Semgrep
+Supervision Actuator + Prometheus + Grafana, ou simple endpoint
+/health
+10
+
+Besoin Pistes
+Questionnaire Google Forms, LimeSurvey ; échelle SUS pour la
+satisfaction
+Interdiction de principe
+Aucune fonctionnalité métier nouvelle. Le périmètre fonctionnel de l'application à la fin du
+projet est identique à celui du départ. Par contre, l’évaluation finale valorise le refactoring guidé
+par les métriques, l'écriture de tests, la correction de défauts de sécurité, et toute la couche
+d'outillage. Une équipe qui ajoute un module métier pour « enrichir » son projet détourne le
+sujet et sera pénalisée sur les deux modules.
+IX - Livrables
+Dans ce qui suit, les éléments à rendre.
+1. Le dépôt Git
+Un dépôt par équipe, dont le lien est communiqué par le chef de projet. Arborescence attendue :
+├── src/ code de l'application
+├── Dockerfile multi-stage
+├── compose.yaml application + base de données
+├── .env.example variables attendues, sans valeurs réelles
+├── .github/workflows/ ou .gitlab-ci.yml
+├── infra/ Infrastructure as Code
+├── scripts/deploy.sh déploiement vers staging
+├── docs/
+│ ├── contrat-qualite.md modèle ISO 25010, métriques, seuils
+│ ├── tableau-de-bord.md comparatif v0 / v1
+│ ├── IA.md déclaration d'usage de l'IA
+│ └── mesures/
+│ ├── v0/ rapports d'outils à l'état zéro
+│ └── v1/ rapports d'outils finaux
+└── README.md
+Deux tags obligatoires : v0-baseline et v1-final.
+2. Le rapport DMAIC
+Un document unique structuré selon les cinq phases, qui intègre le volet qualité et le volet
+DevOps dans chaque phase plutôt que de les traiter en parties séparées. Cette intégration est
+elle-même évaluée : un rapport où l'on trouverait « Partie 1 : Qualité » puis « Partie 2 : DevOps »
+démontre que le jumelage n'a pas été compris.
+Conformément à l'énoncé du module Qualité, la répartition suivante s'applique :
+• Les phases Define et Analyze font l'objet d'un rendu commun à toute l'équipe, noté
+collectivement.
+11
+
+• Les phases Measure, Improve et Control sont réparties équitablement entre les
+membres, chacun étant responsable d'un périmètre clairement délimité et nommément
+identifié dans le rapport.
+3. Le README
+À la racine du dépôt, il contient au minimum : présentation et objectif de l'application,
+technologies, prérequis, lancement en local, exécution des tests, lancement par Docker Compose,
+fonctionnement du pipeline, seuils du Quality Gate, et procédure de contribution.
+4. Les vidéos
+Au moins une vidéo par équipe, avec la voix d’un membre, présentant l'utilisation des outils
+dont l’équipe avait la responsabilité. Chaque membre de l’équipe doit décrire sa contribution à
+travers la vidéo, avec sa propre voix, en se présentant avant la prise de parole (Durée indicative :
+trois à cinq minutes, à raison d’une minute par membre).
+La vidéo doit obligatoirement montrer le pipeline de bout en bout, du commit au déploiement,
+avec le passage du vert au rouge provoqué par le Quality Gate.
+X - Organisation et évaluation
+L'équipe
+Les équipes sont identiques à celles du module Qualité du Logiciel, de deux à cinq membres.
+Chaque équipe désigne un chef de projet, responsable de la coordination, de la répartition des
+tâches et du dépôt des livrables.
+Chaque membre doit être visible dans l'historique Git par ses propres commits, ses branches et
+ses revues de pull requests. Un membre absent de l'historique est considéré comme n'ayant pas
+participé, quelle que soit la répartition annoncée dans le rapport.
+Notation
+Chaque module délivre sa propre note sur 20, à partir du même projet. Pour les deux, la note
+finale combine une note de groupe et une note individuelle, cette dernière établie à partir de
+l'historique Git, de la vidéo collective et des réponses aux questions individuelles en soutenance.
+Barème du module DevOps & IaC
+Critère Points Ce qui est regardé
+Workflow Git et collaboration 3 Branches, conventions de commit, pull requests
+relues, protection de main, participation visible de
+chacun
+Tests automatisés 2 Cinq tests unitaires et deux d'intégration
+minimum, couverture mesurée et publiée
+12
+
+Critère Points Ce qui est regardé
+Intégration continue 3 Pipeline structuré en stages, déclencheurs corrects,
+échec réel sur test rouge, artefact publié
+Conteneurisation 3 Dockerfile multi-stage, Compose fonctionnel sur
+poste vierge, configuration externalisée
+Déploiement continu et IaC 3 Image taguée et publiée, déploiement vers staging
+automatisé, environnement reconstructible
+DevSecOps 2 Deux contrôles automatisés minimum, aucun
+secret dans l'historique
+Quality Gate bloquant 2 Seuils issus du contrat de qualité, caractère
+bloquant démontré en direct
+README et soutenance 2 Documentation exploitable, démonstration
+maîtrisée, réponses individuelles
+Total : 20 points. Les bonus de la dernière section peuvent ajouter jusqu'à 2 points, la note
+restant plafonnée à 20.
+Barème du module Qualité du Logiciel
+Critère Points Ce qui est regardé
+Questionnaire de recueil (note de 2 Conception cohérente avec l’application, au moins
+groupe) cinq répondants, résultats bruts, analyse, et actions
+concrètes tirées des retours (lien avec le modèle de
+qualité à l’utilisation)
+Rapport DMAIC : Define et 3 Rapport unique structuré selon les cinq phases,
+Analyze (note de groupe) volets qualité et DevOps intégrés dans chaque
+phase, Pareto, Ishikawa, points chauds, plan
+d’action relié à des métriques
+Modèle de qualité du produit 2 Version de la norme indiquée, choix justifié des
+(ISO/IEC 25010) (note caractéristiques et sous-caractéristiques,
+individuelle) métriques, outil et seuil associés à chacune
+(contrat de qualité)
+Mesures du produit, analyse et 4 Trois familles clairement typées (ISO 5055,
+corrections orientées objet, applications web), mesures faites
+avec un outil, valeur, commande ou configuration,
+interprétation, conclusions, mesures de correction,
+13
+
+Critère Points Ce qui est regardé
+re-mesure avec les mêmes outils
+Modèle de qualité à l’utilisation 2 Caractéristiques et sous-caractéristiques justifiées,
+(ISO/IEC 25010) métriques spécifiées, collecte des résultats sur
+l’environnement de staging, discussion
+approfondie, outils présentés
+Vidéos explicatives 1 Chaque membre de l’équipe doit décrire sa
+contribution à travers la vidéo, avec sa propre voix,
+en se présentant avant la prise de parole (Durée
+indicative : trois à cinq minutes, à raison d’une
+minute par membre), sur l’utilisation des outils
+dont il est responsable, sur le pipeline de bout en
+bout (vert puis rouge).
+Validation à mi-parcours 4 Présentation courte par équipe suivie de questions
+individuelles, démonstration avant/après sur un
+tableau de bord au choix (tag v0-baseline, mesures
+reproductibles, plan d’action)
+Cross évaluation et auto- 2 Cross-évaluation justifiée entre équipes deux à
+évaluation deux, complétée par l’auto-évaluation de l’équipe :
+pertinence des résultats, rigueur des conclusions,
+cohérence entre mesures et décisions
+Total : 20 points. Les critères 1 et 2 relèvent de la note de groupe ; les critères 3 à 8 sont
+évalués sur le périmètre de chaque membre (note individuelle, établie aussi à partir de la vidéo
+personnelle et des réponses aux questions).
+a) Modalités d’évaluation
+- Module qualité :
+o Validation à mi-parcours : une présentation courte par équipe suivie de
+questions individuelles
+o Validation finale : évaluation croisée entre équipes suivie de questions
+individuelles.
+- Module DevOps & IaC : soutenance technique en direct (docker compose up, pipeline
+complet, Quality Gate bloquant, tableau de bord avant/après).
+Présentation courte par équipe, suivie de questions individuelles. La démonstration se fait en
+direct, sur machine, et comporte au minimum :
+• Un docker compose up sur un poste propre.
+• Un pipeline complet déclenché en séance.
+• La démonstration du Quality Gate qui bloque.
+• La lecture du tableau de bord avant/après.
+14
+
+Chaque membre doit pouvoir répondre sur l'intégralité du projet, pas seulement sur sa partie.
+La cohérence du jumelage
+Les deux enseignants évaluent conjointement un critère transversal : chaque action DevOps
+est-elle reliée à un défaut mesuré, et chaque métrique est-elle reliée à une décision ? Une
+équipe qui livre un excellent pipeline sans lien avec ses mesures, ou d'excellentes mesures sans
+effet sur son pipeline, sera pénalisée.
+Plagiat
+Toute copie intégrale entre équipes ou entre dépôts entraîne l'annulation de la note et une
+sanction collective irrévocable. La réutilisation d'un pipeline public, d'un Dockerfile de référence
+ou d'une configuration trouvée en ligne est en revanche légitime, à condition d'être citée en
+commentaire dans le fichier concerné et comprise : vous devez pouvoir en expliquer chaque
+ligne.
+XI - Charte d'usage de l'intelligence artificielle
+L'usage d'assistants d'IA est autorisé et encouragé, à condition d'être déclaré, tracé et critiqué.
+Cette charte prolonge l'exigence du module Qualité en l'étendant au code et à la configuration.
+C'est l'un des enseignements les plus actuels de ce projet : la question n'est pas « faut-il utiliser
+l'IA », mais « quel dispositif permet de l'utiliser sans perdre le contrôle de la qualité ».
+Le fichier docs/IA.md
+Versionné dans le dépôt et mis à jour au fil du projet, il documente :
+1. Quels outils vous avez utilisés.
+2. Pour quelles tâches précises : rédaction du Dockerfile, génération de tests,
+interprétation d'un rapport SonarQube, rédaction du rapport…
+3. Ce qui a été conservé, modifié ou rejeté dans la proposition de l'IA, et pourquoi.
+4. L'analyse critique :
+o Dans quelles situations l'IA vous a réellement aidés ?
+o Dans quelles situations vous a-t-elle induits en erreur ou fait perdre du temps ?
+o Qu'avez-vous appris en évaluant la qualité de ses réponses ?
+Un exemple concret d'erreur de l'IA que votre pipeline a rattrapée vaut plus de points qu'une
+page de généralités. Si une dépendance vulnérable, un test tautologique ou une configuration
+non sécurisée vous a été proposée et que vos contrôles l'ont interceptée, racontez-le : c'est
+exactement la démonstration attendue.
+Sanction
+Toute utilisation de l'IA non déclarée ou dissimulée entraîne une pénalité automatique,
+dans les deux modules. Un code que vous ne savez pas expliquer en soutenance est traité comme
+non déclaré.
+15
+
+XII - Les pièges à éviter
+Ces huit erreurs reviennent sans cesse dans les travaux etcoûtent plus de points que toutes les
+autres réunies.
+Le piège Ce qu'il coûte
+Mesurer après avoir refactoré. Vous La phase Measure n'a plus d'objet : sans état
+commencez à nettoyer le code, puis vous lancez zéro, aucune amélioration n'est démontrable.
+les outils Pénalité lourde sur les deux modules
+Ajouter des fonctionnalités. « On en a profité Hors sujet, et du temps pris sur ce qui est
+pour ajouter un module de statistiques » évalué
+Un pipeline vert qui ne teste rien. Trois tests Un pipeline décoratif. Les tests sont lus, pas
+qui vérifient que 1 + 1 = 2 seulement comptés
+Un Quality Gate en avertissement. Il affiche Le verrou du jumelage n'existe pas. C'est le
+le problème mais laisse passer le build critère le plus souvent manqué
+Choisir une application trop propre ou trop Rien à mesurer, rien à améliorer, rien à
+petite raconter
+Travailler en bloc la dernière semaine. L'historique Git est lu. Il révèle la répartition
+Trente commits la veille du rendu réelle du travail et pèse sur les notes
+individuelles
+Commiter un secret. Un mot de passe de base Particulièrement coûteux dans un projet qui
+dans application.properties comporte un volet DevSecOps. Et le retirer d'un
+commit ultérieur ne l'efface pas de l'historique
+Recopier un rapport généré sans le relire. Détecté en trente secondes à la première
+Des métriques qui ne correspondent pas à question de soutenance
+votre code, des caractéristiques ISO citées au
+hasard
+Le réflexe qui évite la moitié de ces pièges
+Faites tourner la chaîne complète (dépôt, mesure, CI) dès la fin de la semaine 2, même
+imparfaitement. Une équipe qui a un pipeline médiocre mais fonctionnel en semaine 2 finira le
+projet. Une équipe qui prépare le pipeline parfait pour la semaine 5 ne le livrera pas.
+16
+
+XIII - Pour aller plus loin
+Ces extensions ne sont pas exigibles. Elles permettent aux équipes qui maîtrisent le socle de se
+distinguer, pour un bonus total plafonné à 2 points. Chacune doit rester reliée à une
+caractéristique de votre modèle de qualité : un bonus technique sans justification qualité ne
+rapporte rien.
+Extension Ce qu'elle démontre Caractéristique
+ISO servie
+Orchestration Kubernetes - manifestes de La maîtrise de l'étape 6 du Fiabilité,
+déploiement, service, configmap, test sur module élasticité
+kind ou minikube
+Tests de charge dans le pipeline - k6 ou La mesure continue d'une Efficacité de
+Gatling, avec un seuil de temps de réponse caractéristique habituellement performance
+bloquant mesurée à la main
+Tests de mutation - PIT, Stryker : on mute Que vos tests testent vraiment. Fiabilité,
+le code et on vérifie que les tests échouent Le meilleur antédote au maturité des
+pipeline décoratif tests
+Déploiement blue-green ou canary dans La mise en œuvre réelle des Disponibilité,
+le script de déploiement techniques vues au cours 03 tolérance aux
+fautes
+Tableau de bord DORA - Prometheus et La supervision continue Qualité du
+Grafana, alimentés par le pipeline appliquée au processus lui- processus
+même
+Audit d'accessibilité automatisé - axe- Une caractéristique souvent Capacité
+core ou Lighthouse CI avec seuil bloquant oubliée, et facile à mesurer d'interaction,
+accessibilité
+SBOM et mise à jour automatisée des La gestion de la chaîne Sécurité
+dépendances - Syft, Renovate, Dependabot d'approvisionnement logicielle
+Conclusion
+Ce projet vous demande quelque chose d'inhabituel dans un cursus : revenir sur votre propre
+travail et le juger. C'est exactement ce que vous ferez en entreprise, où l'immense majorité du
+code que vous toucherez aura été écrit par quelqu'un d'autre, parfois par vous, six mois plus tôt,
+ce qui revient au même.
+L'objectif n'est pas de prouver que votre PFA/PFE/projet personnel était bon. Il est de prouver
+que vous savez prendre un logiciel tel qu'il est, dire objectivement ce qui ne va pas, le réparer
+17
+
+méthodiquement, et installer les vrais marqueurs qui empêcheront la dégradation de
+recommencer.
+18

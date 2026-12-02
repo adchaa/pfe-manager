@@ -10,18 +10,20 @@ const baseURL = (process.env.MEASUREMENT_BASE_URL || "http://frontend").replace(
 const onlyIndex = process.argv.indexOf("--only");
 const only = onlyIndex >= 0 ? process.argv[onlyIndex + 1] : "all";
 
+// Defaults match the demo accounts created by the Compose `seed` service, so
+// a fresh run works without a .env file or manual database setup.
 const ACCOUNTS = {
   student: {
-    email: process.env.MEASUREMENT_TEST_EMAIL || "",
-    password: process.env.MEASUREMENT_TEST_PASSWORD || "",
+    email: process.env.MEASUREMENT_TEST_EMAIL || "john@example.com",
+    password: process.env.MEASUREMENT_TEST_PASSWORD || "password123",
   },
   supervisor: {
-    email: process.env.MEASUREMENT_SUPERVISOR_EMAIL || "",
-    password: process.env.MEASUREMENT_SUPERVISOR_PASSWORD || "",
+    email: process.env.MEASUREMENT_SUPERVISOR_EMAIL || "smith@univ.com",
+    password: process.env.MEASUREMENT_SUPERVISOR_PASSWORD || "password123",
   },
   supervisor2: {
-    email: process.env.MEASUREMENT_SUPERVISOR2_EMAIL || "",
-    password: process.env.MEASUREMENT_SUPERVISOR2_PASSWORD || "",
+    email: process.env.MEASUREMENT_SUPERVISOR2_EMAIL || "johnson@company.com",
+    password: process.env.MEASUREMENT_SUPERVISOR2_PASSWORD || "password123",
   },
 };
 

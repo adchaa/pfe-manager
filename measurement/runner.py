@@ -14,6 +14,7 @@ from . import checks as _checks  # noqa: F401 - imports register built-in checks
 from .core import MeasurementContext, REGISTRY
 from . import interaction_checks as _interaction_checks  # noqa: F401 - registers interaction measurements
 from . import usability_checks as _usability_checks  # noqa: F401 - registers usability measurements
+from . import security_checks as _security_checks  # noqa: F401 - registers security measurements
 
 
 def git_value(root: Path, *args: str) -> str | None:

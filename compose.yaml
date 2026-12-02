@@ -49,6 +49,45 @@ services:
       timeout: 5s
       retries: 20
 
+  # Runs the idempotent demo seed once before the analyzer. The seed also
+  # creates the three test accounts the hard-coded measurement credentials use.
+  seed:
+    profiles: [measure]
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    environment:
+      NODE_ENV: production
+      PORT: 3000
+      MONGODB_URI: mongodb://${MONGO_ROOT_USERNAME:-quality}:${MONGO_ROOT_PASSWORD:-quality-local-only}@database:27017/quality?authSource=admin
+      JWT_SECRET: ${JWT_SECRET:-local-measurement-only-change-before-sharing}
+    depends_on:
+      database:
+        condition: service_healthy
+    restart: "no"
+    command: ["node", "dist/util/seed.js"]
+
+  # OWASP ZAP baseline (SE-30). It writes a JSON report to a shared volume
+  # that the analyzer reads. -I keeps the service successful when it finds
+  # warnings; the analyzer applies the quality threshold itself.
+  zap:
+    image: ghcr.io/zaproxy/zaproxy:stable@sha256:5ca82326d46caeb263d64ace43af453219ba1c86375017d079b315680e24e2d7
+    profiles: [measure]
+    user: root
+    restart: "no"
+    depends_on:
+      frontend:
+        condition: service_healthy
+    volumes:
+      - zap_reports:/zap/wrk
+    command:
+      - bash
+      - -c
+      - >-
+        rm -f /zap/wrk/zap-report.json /zap/wrk/zap-report.html;
+        exec zap-baseline.py -t http://frontend -J zap-report.json
+        -r zap-report.html -I -m 2
+
   analyse:
     profiles: [measure]
     build:
@@ -56,17 +95,27 @@ services:
       dockerfile: measurement/Dockerfile
     volumes:
       - .:/workspace
+      # Read-only access lets Trivy scan the exact backend/frontend images
+      # started by this Compose project. No container can be modified.
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+      - zap_reports:/zap-reports:ro
     working_dir: /opt/quality-measurement
     environment:
       PYTHONPATH: /opt/quality-measurement
       MEASUREMENT_FRONTEND_URL: http://frontend
       MEASUREMENT_BACKEND_URL: http://backend:3000
-      MEASUREMENT_TEST_EMAIL: ${MEASUREMENT_TEST_EMAIL:-}
-      MEASUREMENT_TEST_PASSWORD: ${MEASUREMENT_TEST_PASSWORD:-}
-      MEASUREMENT_SUPERVISOR_EMAIL: ${MEASUREMENT_SUPERVISOR_EMAIL:-}
-      MEASUREMENT_SUPERVISOR_PASSWORD: ${MEASUREMENT_SUPERVISOR_PASSWORD:-}
-      MEASUREMENT_SUPERVISOR2_EMAIL: ${MEASUREMENT_SUPERVISOR2_EMAIL:-}
-      MEASUREMENT_SUPERVISOR2_PASSWORD: ${MEASUREMENT_SUPERVISOR2_PASSWORD:-}
+      JWT_SECRET: ${JWT_SECRET:-local-measurement-only-change-before-sharing}
+      MEASUREMENT_STAGING_URL: ${MEASUREMENT_STAGING_URL:-}
+      MEASUREMENT_ZAP_REPORT: /zap-reports/zap-report.json
+      MEASUREMENT_ZAP_TIMEOUT: ${MEASUREMENT_ZAP_TIMEOUT:-300}
+      # Defaults match the demo accounts created by the seed service above.
+      # Override them in .env only if you seed a different dataset.
+      MEASUREMENT_TEST_EMAIL: ${MEASUREMENT_TEST_EMAIL:-john@example.com}
+      MEASUREMENT_TEST_PASSWORD: ${MEASUREMENT_TEST_PASSWORD:-password123}
+      MEASUREMENT_SUPERVISOR_EMAIL: ${MEASUREMENT_SUPERVISOR_EMAIL:-smith@univ.com}
+      MEASUREMENT_SUPERVISOR_PASSWORD: ${MEASUREMENT_SUPERVISOR_PASSWORD:-password123}
+      MEASUREMENT_SUPERVISOR2_EMAIL: ${MEASUREMENT_SUPERVISOR2_EMAIL:-johnson@company.com}
+      MEASUREMENT_SUPERVISOR2_PASSWORD: ${MEASUREMENT_SUPERVISOR2_PASSWORD:-password123}
       GIT_CONFIG_COUNT: "1"
       GIT_CONFIG_KEY_0: safe.directory
       GIT_CONFIG_VALUE_0: /workspace
@@ -74,10 +123,15 @@ services:
     depends_on:
       database:
         condition: service_healthy
+      seed:
+        condition: service_completed_successfully
       backend:
         condition: service_healthy
       frontend:
         condition: service_healthy
+      zap:
+        condition: service_started
 
 volumes:
   mongo_data:
+  zap_reports:

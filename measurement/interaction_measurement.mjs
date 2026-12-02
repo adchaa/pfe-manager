@@ -3,8 +3,10 @@ import AxeBuilder from "@axe-core/playwright";
 import lighthouse from "lighthouse";
 
 const baseURL = (process.env.MEASUREMENT_BASE_URL || "http://frontend").replace(/\/$/, "");
-const testEmail = process.env.MEASUREMENT_TEST_EMAIL || "";
-const testPassword = process.env.MEASUREMENT_TEST_PASSWORD || "";
+// Default to the demo accounts seeded by the Compose `seed` service so a
+// fresh `docker compose run analyse` needs no .env file or manual setup.
+const testEmail = process.env.MEASUREMENT_TEST_EMAIL || "john@example.com";
+const testPassword = process.env.MEASUREMENT_TEST_PASSWORD || "password123";
 
 const onlyIndex = process.argv.indexOf("--only");
 const only = onlyIndex >= 0 ? process.argv[onlyIndex + 1] : "all";

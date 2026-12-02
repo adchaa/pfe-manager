@@ -8,7 +8,7 @@ Prerequisite: Docker with the Compose plugin. From the repository root run:
 docker compose --profile measure run --build --rm analyse
 ```
 
-Compose builds and starts MongoDB, the backend, and frontend, waits until they are healthy, then runs the analyzer against those live containers. It writes the JSON result to [`docs/mesures/v0/measurements.json`](docs/mesures/v0/measurements.json).
+Compose builds and starts MongoDB, the backend, and frontend, waits until they are healthy, then runs the analyzer against those live containers. Before the analyzer, a `seed` service creates a demo dataset with three test accounts, so no manual setup is required. It writes the JSON result to [`docs/mesures/v0/measurements.json`](docs/mesures/v0/measurements.json).
 
 Open the frontend at <http://localhost:8080>. The stack remains running after the analyzer exits. Stop the containers with:
 
