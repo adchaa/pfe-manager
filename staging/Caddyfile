@@ -1,0 +1,12 @@
+# Staging HTTPS local pour SE-30 (OWASP ZAP baseline).
+# Caddy génère un certificat interne (`tls internal`) : aucun secret à fournir.
+#
+# Le nom d'hôte est un FQDN (`staging.local`) et non un nom simple : le client
+# TLS de ZAP/Java n'envoie pas de SNI pour un nom sans point, et Caddy répond
+# alors `internal_error` faute de pouvoir choisir un certificat.
+# ZAP ne valide pas la chaîne TLS des cibles qu'il scanne (CVE-2022-27820),
+# le certificat auto-signé est donc accepté sans configuration supplémentaire.
+staging.local:8443 {
+	reverse_proxy frontend:80
+	tls internal
+}

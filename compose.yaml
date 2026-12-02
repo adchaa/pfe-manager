@@ -15,6 +15,7 @@ services:
       retries: 20
 
   backend:
+    image: pfe-manager-backend:latest
     build:
       context: .
       dockerfile: backend/Dockerfile
@@ -27,6 +28,8 @@ services:
     depends_on:
       database:
         condition: service_healthy
+    volumes:
+      - uploads:/app/uploads
     healthcheck:
       test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000/api/auth/login',{method:'POST',headers:{'content-type':'application/json'},body:'{}'}).then(r=>process.exit(r.status===400?0:1)).catch(()=>process.exit(1))"]
       interval: 5s
@@ -34,6 +37,7 @@ services:
       retries: 20
 
   frontend:
+    image: pfe-manager-frontend:latest
     build:
       context: .
       dockerfile: frontend/Dockerfile
@@ -56,6 +60,7 @@ services:
       dockerfile: measurement/Dockerfile
     volumes:
       - .:/workspace
+      - uploads:/uploads
     working_dir: /opt/quality-measurement
     environment:
       PYTHONPATH: /opt/quality-measurement
@@ -67,6 +72,9 @@ services:
       MEASUREMENT_SUPERVISOR_PASSWORD: ${MEASUREMENT_SUPERVISOR_PASSWORD:-}
       MEASUREMENT_SUPERVISOR2_EMAIL: ${MEASUREMENT_SUPERVISOR2_EMAIL:-}
       MEASUREMENT_SUPERVISOR2_PASSWORD: ${MEASUREMENT_SUPERVISOR2_PASSWORD:-}
+      MONGO_ROOT_USERNAME: ${MONGO_ROOT_USERNAME:-quality}
+      MONGO_ROOT_PASSWORD: ${MONGO_ROOT_PASSWORD:-quality-local-only}
+      MONGO_DATABASE: quality
       GIT_CONFIG_COUNT: "1"
       GIT_CONFIG_KEY_0: safe.directory
       GIT_CONFIG_VALUE_0: /workspace
@@ -78,6 +86,111 @@ services:
         condition: service_healthy
       frontend:
         condition: service_healthy
+      security-semgrep:
+        condition: service_completed_successfully
+      security-trivy-backend:
+        condition: service_completed_successfully
+      security-trivy-frontend:
+        condition: service_completed_successfully
+      security-zap:
+        condition: service_completed_successfully
+
+  # ---- Outils de mesure SE-15 / SE-29 / SE-30 --------------------------------
+  # Même profil que `analyse` et déclarés en dépendances : la seule commande
+  #   docker compose --profile measure run --build --rm analyse
+  # exécute réellement Semgrep, Trivy et ZAP, écrit leurs artefacts JSON dans
+  # docs/mesures/v0/security/, puis lance la mesure DMAIC.
+  # Images officielles, aucune dépendance Python, backend/frontend inchangés.
+  security-semgrep:
+    image: semgrep/semgrep:1.99.0
+    profiles: [measure]
+    volumes:
+      - .:/src
+    working_dir: /src
+    command:
+      - sh
+      - -c
+      - >-
+        rm -f /src/docs/mesures/v0/security/semgrep.json;
+        semgrep scan --config=p/owasp-top-ten --config=p/nodejs
+        --config=p/typescript --json
+        --exclude=node_modules --exclude=.git --exclude=docs/mesures
+        --output=/src/docs/mesures/v0/security/semgrep.json /src || true
+
+  security-trivy-backend:
+    image: aquasec/trivy:0.58.0
+    profiles: [measure]
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+      - ./docs/mesures/v0/security:/reports
+      - trivy_cache:/root/.cache/trivy
+    command:
+      - image
+      - --severity=HIGH,CRITICAL
+      - --format=json
+      - --timeout=15m
+      - --output=/reports/trivy-backend.json
+      - pfe-manager-backend:latest
+    depends_on:
+      backend:
+        condition: service_healthy
+
+  security-trivy-frontend:
+    image: aquasec/trivy:0.58.0
+    profiles: [measure]
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+      - ./docs/mesures/v0/security:/reports
+      - trivy_cache:/root/.cache/trivy
+    command:
+      - image
+      - --severity=HIGH,CRITICAL
+      - --format=json
+      - --timeout=15m
+      - --output=/reports/trivy-frontend.json
+      - pfe-manager-frontend:latest
+    depends_on:
+      frontend:
+        condition: service_healthy
+
+  staging:
+    image: caddy:2.8.4
+    profiles: [measure]
+    ports:
+      - "8443:8443"
+    volumes:
+      - ./staging/Caddyfile:/etc/caddy/Caddyfile:ro
+    networks:
+      default:
+        aliases:
+          - staging.local
+    depends_on:
+      frontend:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "wget", "-q", "--no-check-certificate", "-O", "/dev/null", "https://staging.local:8443/"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+  security-zap:
+    image: zaproxy/zap-stable:2.15.0
+    profiles: [measure]
+    volumes:
+      - ./docs/mesures/v0/security:/zap/wrk
+    working_dir: /zap/wrk
+    command:
+      - sh
+      - -c
+      - >-
+        rm -f zap.json zap.html;
+        /zap/zap-baseline.py -t https://staging.local:8443
+        -J zap.json -r zap.html -I; rm -f zap.yaml
+    depends_on:
+      staging:
+        condition: service_healthy
 
 volumes:
   mongo_data:
+  uploads:
+  trivy_cache:
