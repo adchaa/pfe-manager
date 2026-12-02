@@ -8,7 +8,7 @@ Prerequisite: Docker with the Compose plugin. From the repository root run:
 docker compose --profile measure run --build --rm analyse
 ```
 
-Compose builds and starts MongoDB, the backend, and frontend, waits until they are healthy, then runs the analyzer against those live containers. It writes the JSON result to [`docs/mesures/v0/measurements.json`](docs/mesures/v0/measurements.json).
+Compose builds the backend and frontend images, starts MongoDB, the backend and the frontend, and waits until they are healthy. It then runs the security tools of the `measure` profile (Semgrep, Trivy on both images, and OWASP ZAP against an HTTPS staging host) and stores their artefacts in [`docs/mesures/v0/security/`](docs/mesures/v0/security/). Only after those tools have finished does it run the analyzer, which writes the JSON result to [`docs/mesures/v0/measurements.json`](docs/mesures/v0/measurements.json).
 
 Open the frontend at <http://localhost:8080>. The stack remains running after the analyzer exits. Stop the containers with:
 
@@ -18,6 +18,6 @@ docker compose down
 
 The database data stays in a named Docker volume. To remove it too, run `docker compose down -v`.
 
-No `.env` file is needed for local use. Copy `.env.example` to `.env` to customize the port and local development credentials. These defaults are for local measurement runs.
+A `.env` file is optional for the stack itself. Copy `.env.example` to `.env` to set the port and the test accounts used by the protected measurements; without those accounts, the corresponding measurements report `skipped`. The demonstration dataset lives in the local MongoDB volume and is not recreated from Git alone.
 
 See [`measurement/AGENTS.md`](measurement/AGENTS.md) for the measurement list, report format, limits, and the rules for adding a new measurement safely.

@@ -147,7 +147,7 @@ python3 -m measurement --root . --output /tmp/measurements.json
 
 Checklist before declaring done:
 
-- [ ] The run completes and existing four IDs each appear exactly once.
+- [ ] The run completes and every existing ID appears exactly once.
 - [ ] Your new ID appears exactly once with the expected status.
 - [ ] `progress.total` increased by exactly one.
 - [ ] No new `error` entries come from your change.
@@ -162,6 +162,8 @@ Checklist before declaring done:
 - `WEB-01` - Playwright login journey, axe-core WCAG 2.0/2.1/2.2 A/AA, 320px horizontal overflow, and LCP.
 - `OP-1`, `EP-2`, `IN-1`, `IN-2`, `IN-4`, `AC-3` - interaction capabilities: LCP on authenticated screens, form field labels, colour contrast, Lighthouse score, 320px overflow on the task screen, and keyboard-only completion (`interaction_checks.py`).
 - `AR-1`, `OP-2`, `EP-1`, `UE-1`, `IN-3`, `UA-1`, `SD-1` - usability capabilities: specification vocabulary, status-change cost, role permissions, write confirmations, status shown as text, help for non-obvious terms, and task-card self-description (`usability_checks.py`).
+- `SE-02`, `SE-04`, `SE-09`, `SE-12`, `SE-16`, `SE-17`, `SE-23`, `SE-24`, `SE-25`, `SE-31`, `SE-34` - security rows measured on the running stack or on the real modules (`security_checks.py`): Gitleaks over the image inputs (`SE-02`), a Playwright login that reads browser storage (`SE-04`), live production error responses (`SE-09`), a 1 MB body (`SE-12`), lockfile tracking plus `npm ci` (`SE-16`), the write-route inventory (`SE-17`), the real `signupSchema` executed by Node (`SE-23`, `SE-25`), the real `config/env.ts` started with a short secret (`SE-24`), and a raw TCP slowloris probe (`SE-31`). `SE-34` remains a source-level journal audit because the analyzer container cannot read the backend's stdout.
+- `SE-03`, `SE-05`, `SE-08`, `SE-11`, `SE-13`, `SE-18`, `SE-22`, `SE-26`, `SE-27`, `SE-28`, `SE-32`, `SE-33`, `SE-35`, `SE-07`, `SE-10`, `SE-19`, `SE-20` - security rows measured with live requests, real modules and stored state (`security_checks.py` and its Node helpers): JSON key scan for `password` / `refreshToken` (`SE-03`), real `Set-Cookie` flags (`SE-05`), cross-tenant access (`SE-07`), MongoDB operator payloads (`SE-11`), redirect and HSTS headers (`SE-13`), bcrypt cost read from MongoDB (`SE-18`), forged HS256 tokens (`SE-22`), refresh rotation and reuse (`SE-26`), eight failed logins for rate limiting (`SE-27`), ten failures on a throwaway account for lockout (`SE-28`), Zod fuzzing plus HTTP 500 probes (`SE-32`), audit collections (`SE-33`), validation traceability (`SE-35`), cross-tenant write/read/delete probes with throwaway accounts (`SE-07`), upload inspection (`SE-10`), task status transitions (`SE-19`) and XSS in generated HTML (`SE-20`).
 
 ## Known limits
 
@@ -169,8 +171,32 @@ Checklist before declaring done:
 - LCP is a lab measurement of `/login` in the pinned Chromium container.
 - `npm audit` results move when registry advisories change.
 - The frontend image packages the app with Vite and skips the strict TypeScript build because the current baseline has TypeScript errors.
-- `run.application_worktree_clean` covers only `backend/` and `frontend/`; measurement tooling and output are expected to live outside the frozen application snapshot.
+- `run.application_worktree_clean` covers only `backend/` and `frontend/`; measurement tooling and output are expected to live outside the frozen application snapshot. The status probe runs with `-c core.autocrlf=true` because the workspace is mounted from a Windows checkout (CRLF files, LF index); without it every file would look modified inside the container.
 - `OP-2`, `AR-1`, `EP-1`, `IN-3`, `UA-1`, `SD-1` and `UE-1` read whatever project/sprint/story/task exists in the database: they report `skipped` when the data is missing. The reference run uses a small demonstration dataset stored in the local MongoDB volume (project « Projet de démonstration PFE », two supervisor test accounts); it is not reproducible from Git alone.
+- `SE-02` scans the directories copied by the Dockerfiles (`backend/`, `frontend/`) with Gitleaks, minus what `.dockerignore` excludes. It does not scan `node_modules`, which the image installs from the lockfile, nor the final image layers (that is `SE-15`).
+- `SE-34` is a source audit: the analyzer container has no access to the backend container's stdout, so no runtime log capture is possible without mounting the Docker socket.
+- `SE-24` executes the real `backend/src/config/env.ts` with Node type stripping; it proves the startup refusal without starting a second backend container.
+- `SE-13` runs against the reference stack, which is served over plain HTTP; the absence of redirect and HSTS is a real observation of that environment, and the same request must be replayed against the HTTPS staging host.
+- `SE-18`, `SE-33` and `SE-35` open a read-only MongoDB connection to the Compose database. They report `failed` when the expected records are absent, because a missing collection is not evidence of traceability. `SE-28` uses the same driver only to delete the throwaway account it created.
+- `SE-27` and `SE-28` send failed logins. `SE-27` uses a random non-existent email, so no real account is concerned; `SE-28` creates a unique account, locks it if the application implements lockout, and deletes it in `finally`.
+- `SE-07` creates a second throwaway student and their project through the real API, then probes read/delete access from the test student to these foreign resources and cleans both up in `finally` (`mongo_probe.mjs` modes `fixtures` / `delete-project` / `delete-task`).
+- `SE-10` uploads a minimal PDF through the real multipart endpoint, re-reads the served file with the test user token, checks the `Content-Disposition` / `X-Content-Type-Options` headers, then deletes the report record and the stored file.
+- `SE-19` creates throwaway tasks through the real task endpoints and drives the status transitions (`TODO -> DONE`, `TODO -> INPROGRESS`, `INPROGRESS -> TODO`); illegal transitions must be refused, the legal one is the witness.
+- `SE-20` creates a task whose title carries a `<script>` payload, generates the real global HTML report and looks for the raw or the escaped payload in the response.
+
+## Human measures and unmeasurable tools
+
+- The acceptance measures `LE-1` (learnability), `AC-1` (SUS) and `AC-2` (task success rate) are not automated: they require human testers, a stopwatch, a SUS questionnaire and an observation sheet. They are kept out of the automated registry and out of the report.
+- `SE-15`, `SE-29` and `SE-30` are executed automatically by the same single command as the rest of the phase: their tools run as Compose dependencies of `analyse` (profile `measure`). No separate script is required.
+
+## SE-15 / SE-29 / SE-30 automation
+
+- The only command is `docker compose --profile measure run --build --rm analyse`. Compose starts `security-semgrep`, `security-trivy-backend`, `security-trivy-frontend` and `security-zap` (plus `staging`, Caddy HTTPS) as `depends_on` services with `condition: service_completed_successfully`, then runs `analyse`.
+- `SE-29` runs the official Semgrep image (`p/owasp-top-ten`, `p/nodejs`, `p/typescript`) and writes `docs/mesures/v0/security/semgrep.json`.
+- `SE-15` runs the official Trivy image against `pfe-manager-backend:latest` and `pfe-manager-frontend:latest` through the Docker socket and writes `trivy-backend.json` / `trivy-frontend.json`. It never falls back to `npm audit`.
+- `SE-30` runs `zap-baseline.py` against `https://staging.local:8443` (Caddy with an internal certificate) and writes `zap.json` / `zap.html`. The host is a FQDN because ZAP/Java only sends SNI for dotted names, and Caddy cannot select a certificate without SNI. The `10116` alert ("ZAP is Out of Date") describes the scanner, not the target, and is excluded from the application findings.
+- `SE-15`, `SE-29`, `SE-30` read only these real artefacts. A missing or unreadable artefact keeps the measure `failed` with an explicit message; it is never `passed`, `skipped` or `error`.
+- No Python dependency is added to `measurement/`, and `backend/` / `frontend/` are not modified.
 
 ## Baseline
 

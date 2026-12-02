@@ -14,6 +14,7 @@ from . import checks as _checks  # noqa: F401 - imports register built-in checks
 from .core import MeasurementContext, REGISTRY
 from . import interaction_checks as _interaction_checks  # noqa: F401 - registers interaction measurements
 from . import usability_checks as _usability_checks  # noqa: F401 - registers usability measurements
+from . import security_checks as _security_checks  # noqa: F401 - registers security measurements
 
 
 def git_value(root: Path, *args: str) -> str | None:
@@ -56,7 +57,14 @@ def build_report(root: Path) -> dict:
             "commit": git_value(repo, "rev-parse", "HEAD"),
             "tag": git_value(repo, "describe", "--tags", "--exact-match", "HEAD"),
             "application_worktree_clean": not bool(
-                git_value(repo, "status", "--porcelain", "--", "backend", "frontend")
+                # The workspace is mounted from a Windows checkout whose files use
+                # CRLF while the index stores LF. Normalize line endings so only
+                # real edits are reported, whatever the host platform.
+                git_value(
+                    repo,
+                    "-c", "core.autocrlf=true",
+                    "status", "--porcelain", "--", "backend", "frontend",
+                )
             ),
         },
         "progress": {
