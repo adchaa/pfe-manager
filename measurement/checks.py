@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 import os
+import re
 import shutil
 import subprocess
 import urllib.error
@@ -342,6 +343,113 @@ def code_size_iso5055(context: MeasurementContext) -> MeasurementResult:
         tool="Pathlib line counter",
         command="Line count over backend/src (*.ts) and frontend/src (*.ts, *.tsx)",
         message=f"Mesuré: {total_lines} lignes de code réparties sur {total_files} fichiers TypeScript.",
+    )
+
+
+@measurement
+def sonar_iso5055(context: MeasurementContext) -> MeasurementResult:
+    """CODE-02: Count SonarQube issues matched to ISO 5055 CWEs by characteristic."""
+    artifact = "docs/mesures/v0/security/sonarqube.json"
+    try:
+        report = json.loads((context.root / artifact).read_text(encoding="utf-8"))
+        standard = json.loads(
+            (Path(__file__).parent / "iso5055-cwes.json").read_text(encoding="utf-8")
+        )
+        cwes = standard["cwes"]
+        categories = ("Security", "Reliability", "Performance Efficiency", "Maintainability")
+
+        def rule_cwes(rule: dict) -> set[str]:
+            if "iso5055_cwes" in rule:
+                return {str(cwe) for cwe in rule["iso5055_cwes"] if str(cwe) in cwes}
+            raw = (rule.get("securityStandards") or {}).get("cwe", [])
+            if isinstance(raw, str):
+                raw = [raw]
+            found: set[str] = set()
+            descriptions = " ".join(
+                str(section.get("content", ""))
+                for section in rule.get("descriptionSections", [])
+            )
+            candidates = [str(item) for item in raw] + [descriptions]
+            for item in candidates:
+                matches = re.findall(r"CWE[- ]?(\d+)", item, flags=re.I)
+                matches += re.findall(r"/data/definitions/(\d+)", item, flags=re.I)
+                for cwe in matches:
+                    if cwe in cwes:
+                        found.add(cwe)
+            return found
+
+        rules = report.get("rules", [])
+        rule_map = {item.get("key"): rule_cwes(item) for item in rules}
+        coverage = {
+            category: {
+                "standard_cwes": sum(category in item["characteristics"] for item in cwes.values()),
+                "with_active_sonar_rule": len({
+                    cwe for mapped in rule_map.values() for cwe in mapped
+                    if category in cwes[cwe]["characteristics"]
+                }),
+            }
+            for category in categories
+        }
+        counts = {category: 0 for category in categories}
+        matched_issues = 0
+        for issue in report.get("issues", []):
+            matched = rule_map.get(issue.get("rule"), set())
+            if not matched:
+                continue
+            matched_issues += 1
+            for category in categories:
+                if any(category in cwes[cwe]["characteristics"] for cwe in matched):
+                    counts[category] += 1
+
+        loc = sum(
+            len(path.read_text(encoding="utf-8", errors="ignore").splitlines())
+            for folder, suffixes in (
+                (context.root / "backend" / "src", (".ts",)),
+                (context.root / "frontend" / "src", (".ts", ".tsx")),
+            )
+            if folder.exists()
+            for path in folder.rglob("*")
+            if path.is_file() and path.suffix in suffixes
+        )
+        value = {
+            "project_key": report.get("project_key"),
+            "language": report.get("language"),
+            "open_sonar_issues": len(report.get("issues", [])),
+            "issues_with_iso5055_cwe": matched_issues,
+            "issues_by_characteristic": counts,
+            "active_rule_coverage": coverage,
+            "density_per_kloc": {
+                category: round(count / (loc / 1000), 2) if loc else None
+                for category, count in counts.items()
+            },
+        }
+    except (OSError, ValueError, KeyError, TypeError) as error:
+        return result(
+            id="CODE-02",
+            name="SonarQube issues mapped to ISO/IEC 5055",
+            value={"artifact": artifact},
+            target="0 open SonarQube issues mapped to ISO/IEC 5055 CWEs",
+            status="failed",
+            family="ISO 5055 (Security, Reliability, Performance Efficiency, Maintainability)",
+            tool="SonarQube Community Build + ISO 5055 CWE mapping",
+            command="docker compose --profile measure run --build --rm analyse",
+            message=f"SonarQube scan artifact missing or unreadable: {type(error).__name__}: {error}.",
+        )
+
+    return result(
+        id="CODE-02",
+        name="SonarQube issues mapped to ISO/IEC 5055",
+        value=value,
+        unit="open issues mapped to standard CWEs",
+        target="0 open SonarQube issues mapped to ISO/IEC 5055 CWEs",
+        passed=matched_issues == 0,
+        family="ISO 5055 (Security, Reliability, Performance Efficiency, Maintainability)",
+        tool="SonarQube Community Build + ISO 5055 CWE mapping",
+        command="SonarScanner CLI on backend/src and frontend/src; SonarQube Web API issues and active rules",
+        message=(
+            "Partial CWE-based view only: SonarQube is not ISO/IEC 5055 conformant, and a shared CWE does not prove "
+            "the Sonar rule implements the standard's detection pattern. Active-rule coverage is reported per characteristic."
+        ),
     )
 
 

@@ -72,6 +72,7 @@ services:
       MEASUREMENT_SUPERVISOR_PASSWORD: ${MEASUREMENT_SUPERVISOR_PASSWORD:-}
       MEASUREMENT_SUPERVISOR2_EMAIL: ${MEASUREMENT_SUPERVISOR2_EMAIL:-}
       MEASUREMENT_SUPERVISOR2_PASSWORD: ${MEASUREMENT_SUPERVISOR2_PASSWORD:-}
+      JWT_SECRET: ${JWT_SECRET:-local-measurement-only-change-before-sharing}
       MONGO_ROOT_USERNAME: ${MONGO_ROOT_USERNAME:-quality}
       MONGO_ROOT_PASSWORD: ${MONGO_ROOT_PASSWORD:-quality-local-only}
       MONGO_DATABASE: quality
@@ -93,6 +94,8 @@ services:
       security-trivy-frontend:
         condition: service_completed_successfully
       security-zap:
+        condition: service_completed_successfully
+      security-sonarqube:
         condition: service_completed_successfully
 
   # ---- Outils de mesure SE-15 / SE-29 / SE-30 --------------------------------
@@ -189,6 +192,32 @@ services:
     depends_on:
       staging:
         condition: service_healthy
+
+  # ISO/IEC 5055 issue mapping from a real SonarQube TypeScript analysis.
+  # The scan runs as a measure dependency and writes an API snapshot for the
+  # measurement runner; SonarQube itself is ephemeral and has no host port.
+  sonarqube:
+    image: sonarqube:26.12.0.136340-community
+    profiles: [measure]
+    environment:
+      SONAR_ES_BOOTSTRAP_CHECKS_DISABLE: "true"
+    mem_limit: 3g
+
+  security-sonarqube:
+    image: sonarsource/sonar-scanner-cli:12.5.0.4351_8.5.0
+    profiles: [measure]
+    volumes:
+      - .:/src:ro
+      - ./docs/mesures/v0/security:/reports
+    working_dir: /src
+    entrypoint: ["python3", "/src/measurement/sonarqube_scan.py"]
+    environment:
+      SONAR_HOST_URL: http://sonarqube:9000
+      SONAR_ARTIFACT: /reports/sonarqube.json
+    depends_on:
+      sonarqube:
+        condition: service_started
+    restart: "no"
 
 volumes:
   mongo_data:

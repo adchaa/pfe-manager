@@ -156,6 +156,7 @@ Checklist before declaring done:
 
 ## Current measurements
 
+- `CODE-01` - TypeScript source size snapshot; `CODE-02` - partial SonarQube-to-ISO/IEC 5055 CWE mapping and active TypeScript rule coverage.
 - `STACK-01` — live frontend, backend login validation, and the same invalid login through the frontend proxy. MongoDB readiness is enforced by Compose health checks.
 - `SE-14` — high/critical dependency advisories from `npm audit` over both committed lockfiles.
 - `SE-01` — secrets in Git history reachable from all refs, via Gitleaks.
@@ -164,6 +165,7 @@ Checklist before declaring done:
 - `AR-1`, `OP-2`, `EP-1`, `UE-1`, `IN-3`, `UA-1`, `SD-1` - usability capabilities: specification vocabulary, status-change cost, role permissions, write confirmations, status shown as text, help for non-obvious terms, and task-card self-description (`usability_checks.py`).
 - `SE-02`, `SE-04`, `SE-09`, `SE-12`, `SE-16`, `SE-17`, `SE-23`, `SE-24`, `SE-25`, `SE-31`, `SE-34` - security rows measured on the running stack or on the real modules (`security_checks.py`): Gitleaks over the image inputs (`SE-02`), a Playwright login that reads browser storage (`SE-04`), live production error responses (`SE-09`), a 1 MB body (`SE-12`), lockfile tracking plus `npm ci` (`SE-16`), the write-route inventory (`SE-17`), the real `signupSchema` executed by Node (`SE-23`, `SE-25`), the real `config/env.ts` started with a short secret (`SE-24`), and a raw TCP slowloris probe (`SE-31`). `SE-34` remains a source-level journal audit because the analyzer container cannot read the backend's stdout.
 - `SE-03`, `SE-05`, `SE-08`, `SE-11`, `SE-13`, `SE-18`, `SE-22`, `SE-26`, `SE-27`, `SE-28`, `SE-32`, `SE-33`, `SE-35`, `SE-07`, `SE-10`, `SE-19`, `SE-20` - security rows measured with live requests, real modules and stored state (`security_checks.py` and its Node helpers): JSON key scan for `password` / `refreshToken` (`SE-03`), real `Set-Cookie` flags (`SE-05`), cross-tenant access (`SE-07`), MongoDB operator payloads (`SE-11`), redirect and HSTS headers (`SE-13`), bcrypt cost read from MongoDB (`SE-18`), forged HS256 tokens (`SE-22`), refresh rotation and reuse (`SE-26`), eight failed logins for rate limiting (`SE-27`), ten failures on a throwaway account for lockout (`SE-28`), Zod fuzzing plus HTTP 500 probes (`SE-32`), audit collections (`SE-33`), validation traceability (`SE-35`), cross-tenant write/read/delete probes with throwaway accounts (`SE-07`), upload inspection (`SE-10`), task status transitions (`SE-19`) and XSS in generated HTML (`SE-20`).
+- `CODE-02` - SonarQube open issues whose rules reference an ISO/IEC 5055 CWE, by characteristic; active TypeScript rule coverage is reported alongside the issue count.
 
 ## Known limits
 
@@ -188,14 +190,17 @@ Checklist before declaring done:
 
 - The acceptance measures `LE-1` (learnability), `AC-1` (SUS) and `AC-2` (task success rate) are not automated: they require human testers, a stopwatch, a SUS questionnaire and an observation sheet. They are kept out of the automated registry and out of the report.
 - `SE-15`, `SE-29` and `SE-30` are executed automatically by the same single command as the rest of the phase: their tools run as Compose dependencies of `analyse` (profile `measure`). No separate script is required.
+- `CODE-02` is produced by a temporary SonarQube Community Build + SonarScanner scan, then the runner maps active TypeScript rule CWEs and open issues against `iso5055-cwes.json`. It reports standard coverage per characteristic and only claims a partial CWE-based view, not ISO/IEC 5055 conformance.
 
-## SE-15 / SE-29 / SE-30 automation
+## SE-15 / SE-29 / SE-30 / CODE-02 automation
 
-- The only command is `docker compose --profile measure run --build --rm analyse`. Compose starts `security-semgrep`, `security-trivy-backend`, `security-trivy-frontend` and `security-zap` (plus `staging`, Caddy HTTPS) as `depends_on` services with `condition: service_completed_successfully`, then runs `analyse`.
+- The only command is `docker compose --profile measure run --build --rm analyse`. Compose starts `security-semgrep`, `security-trivy-backend`, `security-trivy-frontend`, `security-zap` (plus `staging`, Caddy HTTPS), and the SonarQube scan as `depends_on` services with `condition: service_completed_successfully`, then runs `analyse`.
 - `SE-29` runs the official Semgrep image (`p/owasp-top-ten`, `p/nodejs`, `p/typescript`) and writes `docs/mesures/v0/security/semgrep.json`.
 - `SE-15` runs the official Trivy image against `pfe-manager-backend:latest` and `pfe-manager-frontend:latest` through the Docker socket and writes `trivy-backend.json` / `trivy-frontend.json`. It never falls back to `npm audit`.
 - `SE-30` runs `zap-baseline.py` against `https://staging.local:8443` (Caddy with an internal certificate) and writes `zap.json` / `zap.html`. The host is a FQDN because ZAP/Java only sends SNI for dotted names, and Caddy cannot select a certificate without SNI. The `10116` alert ("ZAP is Out of Date") describes the scanner, not the target, and is excluded from the application findings.
+- `CODE-02` scans `backend/src` and `frontend/src` with SonarQube Community Build, then stores its active TypeScript rules and open issues in `sonarqube.json`. The CWE mapping file is from the MIT-licensed `sonarqube-iso5055` project (source and standard references are recorded in the file). SonarQube is not an ISO/IEC 5055 conformant analyzer; the result is a partial mapping, and rule/CWE overlap does not prove the standard detection pattern was implemented.
 - `SE-15`, `SE-29`, `SE-30` read only these real artefacts. A missing or unreadable artefact keeps the measure `failed` with an explicit message; it is never `passed`, `skipped` or `error`.
+- `CODE-02` reads its real SonarQube export. A missing or unreadable scan artifact keeps the measure `failed` with an explicit message.
 - No Python dependency is added to `measurement/`, and `backend/` / `frontend/` are not modified.
 
 ## Baseline
