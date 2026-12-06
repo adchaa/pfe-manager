@@ -2,7 +2,7 @@
 
 **Application :** gestion de projets académiques. Références : modèle produit ISO/IEC 25010:2023 et modèle qualité à l’utilisation ISO/IEC 25019:2023. [ISO/IEC 25010](https://www.iso.org/standard/78176.html) · [Catalogue ISO/IEC JTC 1/SC 7](https://www.iso.org/committee/45086/x/catalogue/).
 
-Ce contrat reprend toutes les mesures non vides du classeur `Interaction_Capability_Measurements.xlsx`, sans sélection : 16 mesures de capacité d’interaction et 35 mesures de sécurité. Les cellules de résultats laissées vides dans le classeur sont conservées comme champs à renseigner. Les mesures d’usage sont prévues sur staging.
+Ce contrat reprend toutes les mesures non vides du classeur `Interaction_Capability_Measurements.xlsx`, sans sélection : 16 mesures de capacité d’interaction, 35 mesures de sécurité et 1 mesure de maintenabilité (ISO/IEC 5055). Les cellules de résultats laissées vides dans le classeur sont conservées comme champs à renseigner. Les mesures d’usage sont prévues sur staging.
 
 ## Capacité d’interaction et qualité à l’utilisation
 
@@ -29,7 +29,7 @@ Objectifs, méthodes, sources et résultats sont repris de la feuille `Measureme
 
 ## Sécurité — ISO/IEC 25010
 
-Mesures, méthodes, seuils et sources de la feuille `securite-iso25010`.
+Mesures, méthodes, seuils et sources des lignes de sécurité de la feuille `securite-iso25010`.
 
 | Characteristic | ID | Measurement name | Tool / method | Goal | Source |
 | --- | --- | --- | --- | --- | --- |
@@ -68,6 +68,16 @@ Mesures, méthodes, seuils et sources de la feuille `securite-iso25010`.
 | Accountability | SE-33 | Journal d'audit : acteur + horodatage pour chaque mutation | Test d'intégration sur TaskHistory et Validation | 100 % des mutations | ISO 25010 §Accountability ; ASVS 7.1 |
 | Accountability | SE-34 | Logs sans secret ni donnée personnelle en clair | Test regex sur les logs + revue | 0 fuite | CWE-532 ; ASVS 7.1 |
 | Non-repudiation | SE-35 | Validation d'encadrant traçable (acteur, date, décision) | Test d'intégration sur /api/validation | 100 % | ISO 25010 §Non-repudiation ; ASVS 7.1 |
+
+## Maintenabilité — ISO/IEC 5055
+
+Mesure, méthode, seuil et source de la feuille `securite-iso25010` (ligne `CODE-02`).
+
+| Characteristic | ID | Measurement name | Tool / method | Goal | Source |
+| --- | --- | --- | --- | --- | --- |
+| Maintainability | CODE-02 | Issues SonarQube rattachées aux CWE ISO/IEC 5055 | SonarQube Community Build + mapping CWE ISO/IEC 5055 | 0 issue ouverte rattachée aux CWE ISO/IEC 5055 | ISO/IEC 5055 ; CWE |
+
+La mesure est un aperçu partiel fondé sur les CWE : SonarQube n'est pas un analyseur conforme ISO/IEC 5055, et un CWE partagé ne prouve pas que la règle implémente le motif de détection de la norme. La couverture des règles actives est publiée par caractéristique dans le rapport.
 
 ## Règles de mesure
 
