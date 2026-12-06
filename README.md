@@ -22,4 +22,16 @@ The database data stays in a named Docker volume. To remove it too, run `docker 
 
 A `.env` file is optional for the stack itself. Copy `.env.example` to `.env` to set the port and the test accounts used by the protected measurements; without those accounts, the corresponding measurements report `skipped`. The demonstration dataset lives in the local MongoDB volume and is not recreated from Git alone.
 
+## Backend tests
+
+The backend uses Vitest. From `backend/` run:
+
+```sh
+npm ci
+npm test
+npm run test:coverage
+```
+
+Unit tests cover the hotspots `task.service`, `meeting.service`, and `htmlReport.service`. Integration tests exercise the Express application (`app.ts`) and the report routes. Coverage is written to `backend/coverage/` (ignored by Git) and is meant to be published as a pipeline artefact.
+
 See [`measurement/AGENTS.md`](measurement/AGENTS.md) for the measurement list, report format, limits, and the rules for adding a new measurement safely.
