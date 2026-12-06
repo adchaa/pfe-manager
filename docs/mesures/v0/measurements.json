@@ -2,18 +2,18 @@
   "schema_version": "1.0.0",
   "run": {
     "status": "completed",
-    "started_at": "2026-12-02T01:52:50+00:00",
-    "completed_at": "2026-12-02T01:57:28+00:00",
-    "commit": "0f7cc80660d62d32548953571e1b2527fcd7b96d",
+    "started_at": "2026-12-05T21:20:18+00:00",
+    "completed_at": "2026-12-05T21:23:23+00:00",
+    "commit": "a13eb81e529276e85d6ebdec7a7ece54b9769b82",
     "tag": null,
     "application_worktree_clean": true
   },
   "progress": {
-    "total": 52,
-    "completed": 52,
+    "total": 53,
+    "completed": 53,
     "percent": 100.0,
     "counts": {
-      "passed": 22,
+      "passed": 23,
       "failed": 30,
       "skipped": 0,
       "error": 0
@@ -75,10 +75,53 @@
     {
       "id": "SE-01",
       "name": "Secrets in Git history",
-      "status": "passed",
+      "status": "failed",
       "value": {
-        "finding_count": 0,
-        "findings": []
+        "finding_count": 7,
+        "findings": [
+          {
+            "rule": "generic-api-key",
+            "file": "docs/mesures/dev/measurements.json",
+            "line": 1806,
+            "commit": "7d7f529ccb9f416e48ac4151c405165d0e3acdd6"
+          },
+          {
+            "rule": "generic-api-key",
+            "file": "docs/mesures/dev/measurements.json",
+            "line": 1806,
+            "commit": "ecdb12facbf7ab9d7b1d377b17e60b6505b6a371"
+          },
+          {
+            "rule": "generic-api-key",
+            "file": "docs/mesures/dev/measurements.json",
+            "line": 1806,
+            "commit": "d2b962fa7ca4284a8884b6e9439b99d3f577a010"
+          },
+          {
+            "rule": "generic-api-key",
+            "file": "docs/mesures/dev/measurements.json",
+            "line": 1806,
+            "commit": "25942cc9043dceb959d8ff09cdae4f9e07a3ef6b"
+          },
+          {
+            "rule": "generic-api-key",
+            "file": "docs/mesures/dev/measurements.json",
+            "line": 1806,
+            "commit": "d10f861dad47d91ca79a003a79be086b54da709f"
+          },
+          {
+            "rule": "generic-api-key",
+            "file": "docs/mesures/dev/measurements.json",
+            "line": 1806,
+            "commit": "41a404e55977007b4f406688a1b73a5a1e6f3430"
+          },
+          {
+            "rule": "generic-api-key",
+            "file": "docs/mesures/dev/measurements.json",
+            "line": 1806,
+            "commit": "dd7386454c7a9dd413455c8e40f9818dd0479198"
+          }
+        ]
       },
       "unit": "findings",
       "target": "0 findings across all refs",
@@ -112,7 +155,7 @@
           "horizontal_overflow_320px": false
         },
         "performance": {
-          "lcp_ms": 212
+          "lcp_ms": 88
         },
         "environment": {
           "browser": "Chromium",
@@ -148,6 +191,53 @@
       "family": "ISO 5055 (Code Size & Architecture)",
       "tool": "Pathlib line counter",
       "command": "Line count over backend/src (*.ts) and frontend/src (*.ts, *.tsx)"
+    },
+    {
+      "id": "CODE-02",
+      "name": "SonarQube issues mapped to ISO/IEC 5055",
+      "status": "passed",
+      "value": {
+        "project_key": "quality-project",
+        "language": "TypeScript",
+        "open_sonar_issues": 56,
+        "issues_with_iso5055_cwe": 0,
+        "issues_by_characteristic": {
+          "Security": 0,
+          "Reliability": 0,
+          "Performance Efficiency": 0,
+          "Maintainability": 0
+        },
+        "active_rule_coverage": {
+          "Security": {
+            "standard_cwes": 73,
+            "with_active_sonar_rule": 12
+          },
+          "Reliability": {
+            "standard_cwes": 74,
+            "with_active_sonar_rule": 3
+          },
+          "Performance Efficiency": {
+            "standard_cwes": 18,
+            "with_active_sonar_rule": 0
+          },
+          "Maintainability": {
+            "standard_cwes": 29,
+            "with_active_sonar_rule": 4
+          }
+        },
+        "density_per_kloc": {
+          "Security": 0.0,
+          "Reliability": 0.0,
+          "Performance Efficiency": 0.0,
+          "Maintainability": 0.0
+        }
+      },
+      "unit": "open issues mapped to standard CWEs",
+      "target": "0 open SonarQube issues mapped to ISO/IEC 5055 CWEs",
+      "message": "Partial CWE-based view only: SonarQube is not ISO/IEC 5055 conformant, and a shared CWE does not prove the Sonar rule implements the standard's detection pattern. Active-rule coverage is reported per characteristic.",
+      "family": "ISO 5055 (Security, Reliability, Performance Efficiency, Maintainability)",
+      "tool": "SonarQube Community Build + ISO 5055 CWE mapping",
+      "command": "SonarScanner CLI on backend/src and frontend/src; SonarQube Web API issues and active rules"
     },
     {
       "id": "SE-06",
@@ -202,7 +292,7 @@
       "name": "Métriques de processus DevOps (4 indicateurs DORA)",
       "status": "failed",
       "value": {
-        "commits_analyzed": 8,
+        "commits_analyzed": 10,
         "ci_cd_detected": false,
         "ci_workflow_files": [],
         "deployment_frequency": {
@@ -210,9 +300,9 @@
           "level": "Low"
         },
         "lead_time_for_changes": {
-          "value": "161.6h (~6.7 jours)",
-          "hours": 161.6,
-          "level": "High"
+          "value": "175.8h (~7.3 jours)",
+          "hours": 175.8,
+          "level": "Low"
         },
         "change_failure_rate": {
           "value": "50%",
@@ -225,7 +315,7 @@
         "overall_maturity": "Low"
       },
       "target": "Maturité globale High ou Elite (atteinte en phase Improve via CI/CD)",
-      "message": "Calcul automatique : 8 commits analysés, Lead Time = 161.6h (~6.7 jours), CI/CD = Non.",
+      "message": "Calcul automatique : 10 commits analysés, Lead Time = 175.8h (~7.3 jours), CI/CD = Non.",
       "family": "Process quality / DORA",
       "tool": "Git Log Analyzer & CI Scanner",
       "command": "git log --reverse --format=%h|%ct et scan de .github/workflows/"
@@ -242,14 +332,14 @@
         "reason": null,
         "complete": true,
         "screen_count": 10,
-        "max_lcp_ms": 228,
+        "max_lcp_ms": 72,
         "screens": [
           {
             "name": "login",
             "path": "/login",
             "final_path": "/login",
             "redirected_to_login": false,
-            "lcp_ms": 68,
+            "lcp_ms": 36,
             "passed": true
           },
           {
@@ -257,7 +347,7 @@
             "path": "/signup",
             "final_path": "/signup",
             "redirected_to_login": false,
-            "lcp_ms": 52,
+            "lcp_ms": 32,
             "passed": true
           },
           {
@@ -265,7 +355,7 @@
             "path": "/dashboard",
             "final_path": "/dashboard",
             "redirected_to_login": false,
-            "lcp_ms": 72,
+            "lcp_ms": 68,
             "passed": true
           },
           {
@@ -273,7 +363,7 @@
             "path": "/projects",
             "final_path": "/projects",
             "redirected_to_login": false,
-            "lcp_ms": 152,
+            "lcp_ms": 60,
             "passed": true
           },
           {
@@ -281,47 +371,47 @@
             "path": "/reports",
             "final_path": "/reports",
             "redirected_to_login": false,
-            "lcp_ms": 76,
+            "lcp_ms": 56,
             "passed": true
           },
           {
             "name": "sprints",
-            "path": "/sprints?projectId=6b0f44273560e136f6e6af04",
+            "path": "/sprints?projectId=6b0f72727ebeb3191ced0edc",
             "final_path": "/sprints",
             "redirected_to_login": false,
-            "lcp_ms": 88,
+            "lcp_ms": 48,
             "passed": true
           },
           {
             "name": "meetings",
-            "path": "/meetings?projectId=6b0f44273560e136f6e6af04",
+            "path": "/meetings?projectId=6b0f72727ebeb3191ced0edc",
             "final_path": "/meetings",
             "redirected_to_login": false,
-            "lcp_ms": 112,
+            "lcp_ms": 72,
             "passed": true
           },
           {
             "name": "html-reports",
-            "path": "/html-reports?projectId=6b0f44273560e136f6e6af04",
+            "path": "/html-reports?projectId=6b0f72727ebeb3191ced0edc",
             "final_path": "/html-reports",
             "redirected_to_login": false,
-            "lcp_ms": 208,
+            "lcp_ms": 60,
             "passed": true
           },
           {
             "name": "user-stories",
-            "path": "/user-stories?sprintId=6b0f44273560e136f6e6af0e",
+            "path": "/user-stories?sprintId=6b0f72727ebeb3191ced0edd",
             "final_path": "/user-stories",
             "redirected_to_login": false,
-            "lcp_ms": 228,
+            "lcp_ms": 52,
             "passed": true
           },
           {
             "name": "tasks",
-            "path": "/tasks?userStoryId=6b0f44273560e136f6e6af15",
+            "path": "/tasks?userStoryId=6b0f72727ebeb3191ced0ede",
             "final_path": "/tasks",
             "redirected_to_login": false,
-            "lcp_ms": 108,
+            "lcp_ms": 48,
             "passed": true
           }
         ],
@@ -329,7 +419,7 @@
       },
       "unit": "milliseconds",
       "target": "LCP ≤ 2500 ms sur chaque écran mesuré",
-      "message": "10 écran(s) mesuré(s), LCP maximum = 228 ms. Source : Interaction_Capability_Measurements.xlsx, feuille Measurements.",
+      "message": "10 écran(s) mesuré(s), LCP maximum = 72 ms. Source : Interaction_Capability_Measurements.xlsx, feuille Measurements.",
       "family": "Capacité d’interaction / Operability",
       "tool": "Playwright + PerformanceObserver",
       "command": "node measurement/interaction_measurement.mjs --only op1"
@@ -480,7 +570,7 @@
           },
           {
             "name": "meeting",
-            "path": "/meetings?projectId=6b0f44273560e136f6e6af04",
+            "path": "/meetings?projectId=6b0f72727ebeb3191ced0edc",
             "invalid_fields": 2,
             "linked_fields": 2,
             "percent": 100,
@@ -514,7 +604,7 @@
           },
           {
             "name": "user-story",
-            "path": "/user-stories?sprintId=6b0f44273560e136f6e6af0e",
+            "path": "/user-stories?sprintId=6b0f72727ebeb3191ced0edd",
             "invalid_fields": 1,
             "linked_fields": 1,
             "percent": 100,
@@ -536,7 +626,7 @@
           },
           {
             "name": "task",
-            "path": "/tasks?userStoryId=6b0f44273560e136f6e6af15",
+            "path": "/tasks?userStoryId=6b0f72727ebeb3191ced0ede",
             "invalid_fields": 3,
             "linked_fields": 3,
             "percent": 100,
@@ -545,8 +635,8 @@
                 "name": "title",
                 "tag": "input",
                 "described_by": [
-                  "_r_10_-form-item-description",
-                  "_r_10_-form-item-message"
+                  "_r_m_-form-item-description",
+                  "_r_m_-form-item-message"
                 ],
                 "messages": [
                   "Title is required"
@@ -557,8 +647,8 @@
                 "name": "description",
                 "tag": "textarea",
                 "described_by": [
-                  "_r_11_-form-item-description",
-                  "_r_11_-form-item-message"
+                  "_r_n_-form-item-description",
+                  "_r_n_-form-item-message"
                 ],
                 "messages": [
                   "Description is required"
@@ -569,8 +659,8 @@
                 "name": "supervisorEmail",
                 "tag": "input",
                 "described_by": [
-                  "_r_13_-form-item-description",
-                  "_r_13_-form-item-message"
+                  "_r_p_-form-item-description",
+                  "_r_p_-form-item-message"
                 ],
                 "messages": [
                   "Invalid email format"
@@ -765,7 +855,7 @@
           },
           {
             "name": "sprints",
-            "path": "/sprints?projectId=6b0f44273560e136f6e6af04",
+            "path": "/sprints?projectId=6b0f72727ebeb3191ced0edc",
             "final_path": "/sprints",
             "redirected_to_login": false,
             "min_contrast_ratio": 4.62,
@@ -776,22 +866,22 @@
           },
           {
             "name": "meetings",
-            "path": "/meetings?projectId=6b0f44273560e136f6e6af04",
+            "path": "/meetings?projectId=6b0f72727ebeb3191ced0edc",
             "final_path": "/meetings",
             "redirected_to_login": false,
-            "min_contrast_ratio": 4.53,
-            "contrast_checks": 13,
+            "min_contrast_ratio": 4.74,
+            "contrast_checks": 15,
             "violation_count": 0,
             "violations": [],
             "passed": true
           },
           {
             "name": "html-reports",
-            "path": "/html-reports?projectId=6b0f44273560e136f6e6af04",
+            "path": "/html-reports?projectId=6b0f72727ebeb3191ced0edc",
             "final_path": "/html-reports",
             "redirected_to_login": false,
             "min_contrast_ratio": 2.84,
-            "contrast_checks": 102,
+            "contrast_checks": 121,
             "violation_count": 3,
             "violations": [
               {
@@ -820,7 +910,7 @@
           },
           {
             "name": "user-stories",
-            "path": "/user-stories?sprintId=6b0f44273560e136f6e6af0e",
+            "path": "/user-stories?sprintId=6b0f72727ebeb3191ced0edd",
             "final_path": "/user-stories",
             "redirected_to_login": false,
             "min_contrast_ratio": 4.53,
@@ -831,11 +921,11 @@
           },
           {
             "name": "tasks",
-            "path": "/tasks?userStoryId=6b0f44273560e136f6e6af15",
+            "path": "/tasks?userStoryId=6b0f72727ebeb3191ced0ede",
             "final_path": "/tasks",
             "redirected_to_login": false,
             "min_contrast_ratio": 2.48,
-            "contrast_checks": 39,
+            "contrast_checks": 36,
             "violation_count": 3,
             "violations": [
               {
@@ -956,7 +1046,7 @@
             "final_path": "/projects",
             "redirected_to_login": false,
             "viewport_width": 320,
-            "document_width": 539,
+            "document_width": 485,
             "horizontal_overflow": true,
             "passed": false
           },
@@ -972,7 +1062,7 @@
           },
           {
             "name": "sprints",
-            "path": "/sprints?projectId=6b0f44273560e136f6e6af04",
+            "path": "/sprints?projectId=6b0f72727ebeb3191ced0edc",
             "final_path": "/sprints",
             "redirected_to_login": false,
             "viewport_width": 320,
@@ -982,7 +1072,7 @@
           },
           {
             "name": "meetings",
-            "path": "/meetings?projectId=6b0f44273560e136f6e6af04",
+            "path": "/meetings?projectId=6b0f72727ebeb3191ced0edc",
             "final_path": "/meetings",
             "redirected_to_login": false,
             "viewport_width": 320,
@@ -992,7 +1082,7 @@
           },
           {
             "name": "html-reports",
-            "path": "/html-reports?projectId=6b0f44273560e136f6e6af04",
+            "path": "/html-reports?projectId=6b0f72727ebeb3191ced0edc",
             "final_path": "/html-reports",
             "redirected_to_login": false,
             "viewport_width": 320,
@@ -1002,7 +1092,7 @@
           },
           {
             "name": "user-stories",
-            "path": "/user-stories?sprintId=6b0f44273560e136f6e6af0e",
+            "path": "/user-stories?sprintId=6b0f72727ebeb3191ced0edd",
             "final_path": "/user-stories",
             "redirected_to_login": false,
             "viewport_width": 320,
@@ -1012,7 +1102,7 @@
           },
           {
             "name": "tasks",
-            "path": "/tasks?userStoryId=6b0f44273560e136f6e6af15",
+            "path": "/tasks?userStoryId=6b0f72727ebeb3191ced0ede",
             "final_path": "/tasks",
             "redirected_to_login": false,
             "viewport_width": 320,
@@ -1091,7 +1181,7 @@
           },
           {
             "name": "sprints",
-            "path": "/sprints?projectId=6b0f44273560e136f6e6af04",
+            "path": "/sprints?projectId=6b0f72727ebeb3191ced0edc",
             "final_path": "/sprints",
             "heading_visible": true,
             "error_texts": [],
@@ -1099,7 +1189,7 @@
           },
           {
             "name": "meetings",
-            "path": "/meetings?projectId=6b0f44273560e136f6e6af04",
+            "path": "/meetings?projectId=6b0f72727ebeb3191ced0edc",
             "final_path": "/meetings",
             "heading_visible": true,
             "error_texts": [],
@@ -1148,13 +1238,13 @@
             "term": "User Story",
             "screen": "/user-stories",
             "matched": true,
-            "excerpt": "sprints\nmeetings\nlogout\nback\nuser stories\nsprint de demonstration 1\nv"
+            "excerpt": "sprints\nmeetings\nlogout\nback\nuser stories\nsprint 1\nview sprint detail"
           },
           {
             "term": "Tâche",
             "screen": "/tasks",
-            "matched": true,
-            "excerpt": "de demonstration : suivi des taches\nview us details\nnew task\ndone\nsta"
+            "matched": false,
+            "excerpt": null
           },
           {
             "term": "Réunion",
@@ -1194,13 +1284,13 @@
           }
         ],
         "evaluated": 11,
-        "matched": 7,
-        "percent": 63.6,
+        "matched": 6,
+        "percent": 54.5,
         "passed": false
       },
       "unit": "%",
       "target": "100 % des 7 termes du cahier et 4/4 statuts affichés",
-      "message": "7/11 libellé(s) conforme(s) au vocabulaire du cahier. Comparaison littérale avec le vocabulaire du cahier (français). L’interface mesurée est en anglais. Le résultat dépend du jeu de données présent dans la base au moment de la mesure. Source : Interaction_Capability_Measurements.xlsx, feuille Measurements.",
+      "message": "6/11 libellé(s) conforme(s) au vocabulaire du cahier. Comparaison littérale avec le vocabulaire du cahier (français). L’interface mesurée est en anglais. Le résultat dépend du jeu de données présent dans la base au moment de la mesure. Source : Interaction_Capability_Measurements.xlsx, feuille Measurements.",
       "family": "Capacité d’utilisation / Appropriateness recognizability",
       "tool": "Playwright",
       "command": "node measurement/usability_measurement.mjs --only ar1"
@@ -1215,8 +1305,8 @@
         "skipped": false,
         "reason": null,
         "complete": true,
-        "task_count": 4,
-        "current_status": "Done",
+        "task_count": 2,
+        "current_status": "In Progress",
         "option_count": 4,
         "options": [
           "To Do",
@@ -1231,7 +1321,7 @@
       },
       "unit": "interactions",
       "target": "≤ 2 interactions pour changer le statut d’une tâche",
-      "message": "2 interaction(s) pour passer de « Done » à un autre statut (4 statuts proposés). Coût minimal d’une transition non critique : ouverture du sélecteur + sélection. La sélection finale n’est pas exécutée pour rester en lecture seule. Les transitions Standby et la sortie de Done ouvrent en plus une boîte de dialogue. Le résultat dépend du jeu de données présent dans la base au moment de la mesure. Source : Interaction_Capability_Measurements.xlsx, feuille Measurements.",
+      "message": "2 interaction(s) pour passer de « In Progress » à un autre statut (4 statuts proposés). Coût minimal d’une transition non critique : ouverture du sélecteur + sélection. La sélection finale n’est pas exécutée pour rester en lecture seule. Les transitions Standby et la sortie de Done ouvrent en plus une boîte de dialogue. Le résultat dépend du jeu de données présent dans la base au moment de la mesure. Source : Interaction_Capability_Measurements.xlsx, feuille Measurements.",
       "family": "Capacité d’utilisation / Operability",
       "tool": "Playwright",
       "command": "node measurement/usability_measurement.mjs --only op2"
@@ -1247,7 +1337,7 @@
         "complete": true,
         "accounts": [
           {
-            "account": "etudiant.mesure@example.test",
+            "account": "john@example.com",
             "role": "ETUDIANT",
             "cases": [
               {
@@ -1265,19 +1355,19 @@
                 "passed": true
               },
               {
-                "name": "ETUDIANT — « New User Story » sur /user-stories?sprintId=6b0f44273560e136f6e6af0e",
+                "name": "ETUDIANT — « New User Story » sur /user-stories?sprintId=6b0f72727ebeb3191ced0edd",
                 "expected": "visible",
                 "observed": "visible",
                 "passed": true
               },
               {
-                "name": "ETUDIANT — « New Task » sur /tasks?userStoryId=6b0f44273560e136f6e6af15",
+                "name": "ETUDIANT — « New Task » sur /tasks?userStoryId=6b0f72727ebeb3191ced0ede",
                 "expected": "visible",
                 "observed": "visible",
                 "passed": true
               },
               {
-                "name": "ETUDIANT — « Plan meeting » sur /meetings?projectId=6b0f44273560e136f6e6af04",
+                "name": "ETUDIANT — « Plan meeting » sur /meetings?projectId=6b0f72727ebeb3191ced0edc",
                 "expected": "visible",
                 "observed": "visible",
                 "passed": true
@@ -1302,7 +1392,7 @@
             ]
           },
           {
-            "account": "encadrant.universitaire@example.test",
+            "account": "smith@univ.com",
             "role": "ENCADRANT_UNIVERSITAIRE",
             "cases": [
               {
@@ -1318,19 +1408,19 @@
                 "passed": true
               },
               {
-                "name": "ENCADRANT_UNIVERSITAIRE — « New User Story » sur /user-stories?sprintId=6b0f44273560e136f6e6af0e",
+                "name": "ENCADRANT_UNIVERSITAIRE — « New User Story » sur /user-stories?sprintId=6b0f72727ebeb3191ced0edd",
                 "expected": "absent",
                 "observed": "absent",
                 "passed": true
               },
               {
-                "name": "ENCADRANT_UNIVERSITAIRE — « New Task » sur /tasks?userStoryId=6b0f44273560e136f6e6af15",
+                "name": "ENCADRANT_UNIVERSITAIRE — « New Task » sur /tasks?userStoryId=6b0f72727ebeb3191ced0ede",
                 "expected": "absent",
                 "observed": "absent",
                 "passed": true
               },
               {
-                "name": "ENCADRANT_UNIVERSITAIRE — « Plan meeting » sur /meetings?projectId=6b0f44273560e136f6e6af04",
+                "name": "ENCADRANT_UNIVERSITAIRE — « Plan meeting » sur /meetings?projectId=6b0f72727ebeb3191ced0edc",
                 "expected": "absent",
                 "observed": "absent",
                 "passed": true
@@ -1355,7 +1445,7 @@
             ]
           },
           {
-            "account": "encadrant.entreprise@example.test",
+            "account": "johnson@company.com",
             "role": "ENCADRANT_ENTREPRISE",
             "cases": [
               {
@@ -1371,19 +1461,19 @@
                 "passed": true
               },
               {
-                "name": "ENCADRANT_ENTREPRISE — « New User Story » sur /user-stories?sprintId=6b0f44273560e136f6e6af0e",
+                "name": "ENCADRANT_ENTREPRISE — « New User Story » sur /user-stories?sprintId=6b0f72727ebeb3191ced0edd",
                 "expected": "absent",
                 "observed": "absent",
                 "passed": true
               },
               {
-                "name": "ENCADRANT_ENTREPRISE — « New Task » sur /tasks?userStoryId=6b0f44273560e136f6e6af15",
+                "name": "ENCADRANT_ENTREPRISE — « New Task » sur /tasks?userStoryId=6b0f72727ebeb3191ced0ede",
                 "expected": "absent",
                 "observed": "absent",
                 "passed": true
               },
               {
-                "name": "ENCADRANT_ENTREPRISE — « Plan meeting » sur /meetings?projectId=6b0f44273560e136f6e6af04",
+                "name": "ENCADRANT_ENTREPRISE — « Plan meeting » sur /meetings?projectId=6b0f72727ebeb3191ced0edc",
                 "expected": "absent",
                 "observed": "absent",
                 "passed": true
@@ -1500,22 +1590,14 @@
           }
         ],
         "status_count": 4,
-        "card_count": 4,
+        "card_count": 2,
         "card_statuses": [
-          {
-            "text": "Done",
-            "passed": true
-          },
-          {
-            "text": "Standby",
-            "passed": true
-          },
           {
             "text": "In Progress",
             "passed": true
           },
           {
-            "text": "To Do",
+            "text": "Done",
             "passed": true
           }
         ],
@@ -1523,7 +1605,7 @@
       },
       "unit": "statuses",
       "target": "4/4 statuts affichés par texte ou icône",
-      "message": "4/4 statut(s) affichés en texte sur 4 carte(s). Seuls les écrans de l’interface sont couverts ; les rapports HTML ne sont pas inspectés. Le résultat dépend du jeu de données présent dans la base au moment de la mesure. Source : Interaction_Capability_Measurements.xlsx, feuille Measurements.",
+      "message": "4/4 statut(s) affichés en texte sur 2 carte(s). Seuls les écrans de l’interface sont couverts ; les rapports HTML ne sont pas inspectés. Le résultat dépend du jeu de données présent dans la base au moment de la mesure. Source : Interaction_Capability_Measurements.xlsx, feuille Measurements.",
       "family": "Capacité d’utilisation / Inclusivity",
       "tool": "Playwright",
       "command": "node measurement/usability_measurement.mjs --only in3"
@@ -1544,7 +1626,7 @@
             "present": true,
             "explained": false,
             "via": null,
-            "occurrences": 4,
+            "occurrences": 1,
             "passed": false
           },
           {
@@ -1561,7 +1643,7 @@
             "present": true,
             "explained": false,
             "via": null,
-            "occurrences": 1,
+            "occurrences": 2,
             "passed": false
           },
           {
@@ -1604,10 +1686,34 @@
         "skipped": false,
         "reason": null,
         "complete": true,
-        "card_count": 4,
+        "card_count": 2,
         "cards": [
           {
             "task": 0,
+            "status": "In Progress",
+            "fields": [
+              {
+                "field": "status",
+                "text": "In Progress",
+                "applicable": true,
+                "passed": true
+              },
+              {
+                "field": "validation_badge",
+                "text": "Validated",
+                "applicable": true,
+                "passed": true
+              },
+              {
+                "field": "last_update",
+                "text": null,
+                "applicable": true,
+                "passed": false
+              }
+            ]
+          },
+          {
+            "task": 1,
             "status": "Done",
             "fields": [
               {
@@ -1629,88 +1735,16 @@
                 "passed": false
               }
             ]
-          },
-          {
-            "task": 1,
-            "status": "Standby",
-            "fields": [
-              {
-                "field": "status",
-                "text": "Standby",
-                "applicable": true,
-                "passed": true
-              },
-              {
-                "field": "validation_badge",
-                "text": null,
-                "applicable": false,
-                "passed": false
-              },
-              {
-                "field": "last_update",
-                "text": null,
-                "applicable": true,
-                "passed": false
-              }
-            ]
-          },
-          {
-            "task": 2,
-            "status": "In Progress",
-            "fields": [
-              {
-                "field": "status",
-                "text": "In Progress",
-                "applicable": true,
-                "passed": true
-              },
-              {
-                "field": "validation_badge",
-                "text": null,
-                "applicable": false,
-                "passed": false
-              },
-              {
-                "field": "last_update",
-                "text": null,
-                "applicable": true,
-                "passed": false
-              }
-            ]
-          },
-          {
-            "task": 3,
-            "status": "To Do",
-            "fields": [
-              {
-                "field": "status",
-                "text": "To Do",
-                "applicable": true,
-                "passed": true
-              },
-              {
-                "field": "validation_badge",
-                "text": null,
-                "applicable": false,
-                "passed": false
-              },
-              {
-                "field": "last_update",
-                "text": null,
-                "applicable": true,
-                "passed": false
-              }
-            ]
           }
         ],
-        "fields_evaluated": 9,
-        "fields_present": 5,
-        "percent": 55.6,
+        "fields_evaluated": 6,
+        "fields_present": 4,
+        "percent": 66.7,
         "passed": false
       },
       "unit": "%",
       "target": "100 % des champs statut, badge de validation et dernière mise à jour affichés en texte",
-      "message": "5/9 champ(s) présent(s) sur 4 carte(s). Le résultat dépend du jeu de données présent dans la base au moment de la mesure. Source : Interaction_Capability_Measurements.xlsx, feuille Measurements.",
+      "message": "4/6 champ(s) présent(s) sur 2 carte(s). Le résultat dépend du jeu de données présent dans la base au moment de la mesure. Source : Interaction_Capability_Measurements.xlsx, feuille Measurements.",
       "family": "Capacité d’utilisation / Self-descriptiveness",
       "tool": "Playwright",
       "command": "node measurement/usability_measurement.mjs --only sd1"
@@ -2124,7 +2158,7 @@
         "secure": false,
         "same_site": "samesite=strict",
         "attributes": [
-          "expires=wed, 09 dec 2026 01:57:20 gmt",
+          "expires=sat, 12 dec 2026 21:23:20 gmt",
           "httponly",
           "path=/",
           "samesite=strict"
@@ -2145,7 +2179,7 @@
         "probes": {
           "known_other_user": {
             "status_code": 200,
-            "bytes": 291
+            "bytes": 264
           },
           "unknown_user": {
             "status_code": 404,
@@ -2274,11 +2308,11 @@
       "name": "Journal d'audit : acteur + horodatage pour chaque mutation",
       "status": "passed",
       "value": {
-        "total_entries": 3,
-        "sampled": 3,
-        "with_actor": 3,
-        "with_timestamp": 3,
-        "with_transition": 3
+        "total_entries": 1,
+        "sampled": 1,
+        "with_actor": 1,
+        "with_timestamp": 1,
+        "with_transition": 1
       },
       "unit": "%",
       "target": "100 % des mutations",
@@ -2290,13 +2324,13 @@
     {
       "id": "SE-35",
       "name": "Validation d'encadrant traçable (acteur, date, décision)",
-      "status": "failed",
+      "status": "passed",
       "value": {
-        "total_entries": 0,
-        "sampled": 0,
-        "with_actor": 0,
-        "with_timestamp": 0,
-        "with_decision": 0
+        "total_entries": 1,
+        "sampled": 1,
+        "with_actor": 1,
+        "with_timestamp": 1,
+        "with_decision": 1
       },
       "unit": "%",
       "target": "100 %",
@@ -2398,11 +2432,11 @@
           }
         ],
         "cleanup": {
-          "6b0f7b046cffbb17817820f8": {
+          "6b1480c9ba10ddb852b4e515": {
             "tasks": 1,
             "histories": 1
           },
-          "6b0f7b046cffbb1781782106": {
+          "6b1480c9ba10ddb852b4e523": {
             "tasks": 0,
             "histories": 2
           }
@@ -2420,10 +2454,10 @@
       "name": "XSS stocké dans les rapports HTML générés",
       "status": "failed",
       "value": {
-        "payload": "<script>alert('measure-70c472')</script>",
+        "payload": "<script>alert('measure-d14235')</script>",
         "raw_payload_present": true,
         "escaped_payload_present": false,
-        "report_bytes": 3962,
+        "report_bytes": 4773,
         "cleanup": {
           "tasks": 0,
           "histories": 0
@@ -2498,8 +2532,8 @@
       "status": "failed",
       "value": {
         "artifact": "docs/mesures/v0/security/semgrep.json",
-        "results": 3,
-        "flagged_error_or_high": 2
+        "results": 4,
+        "flagged_error_or_high": 3
       },
       "unit": "findings ERROR/HIGH",
       "target": "0 ERROR / HIGH",
@@ -2517,7 +2551,7 @@
           "trivy-backend.json",
           "trivy-frontend.json"
         ],
-        "high_or_critical": 136
+        "high_or_critical": 147
       },
       "unit": "CVE HIGH/CRITICAL",
       "target": "0.0",

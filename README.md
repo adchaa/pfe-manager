@@ -8,7 +8,9 @@ Prerequisite: Docker with the Compose plugin. From the repository root run:
 docker compose --profile measure run --build --rm analyse
 ```
 
-Compose builds the backend and frontend images, starts MongoDB, the backend and the frontend, and waits until they are healthy. It then runs the security tools of the `measure` profile (Semgrep, Trivy on both images, and OWASP ZAP against an HTTPS staging host) and stores their artefacts in [`docs/mesures/v0/security/`](docs/mesures/v0/security/). Only after those tools have finished does it run the analyzer, which writes the JSON result to [`docs/mesures/v0/measurements.json`](docs/mesures/v0/measurements.json).
+Compose builds the backend and frontend images, starts MongoDB, the backend and the frontend, and waits until they are healthy. It then runs the security tools of the `measure` profile (Semgrep, Trivy on both images, OWASP ZAP against an HTTPS staging host, and SonarQube) and stores their artefacts in [`docs/mesures/v0/security/`](docs/mesures/v0/security/). Only after those tools have finished does it run the analyzer, which writes the JSON result to [`docs/mesures/v0/measurements.json`](docs/mesures/v0/measurements.json).
+
+The SonarQube result includes a partial CWE-based view of ISO/IEC 5055. SonarQube is not a conformant ISO/IEC 5055 analyzer; the report includes active-rule coverage to show what the scan can assess.
 
 Open the frontend at <http://localhost:8080>. The stack remains running after the analyzer exits. Stop the containers with:
 
