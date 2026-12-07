@@ -163,8 +163,8 @@ export function AppLayout({
       <main className="pt-16">
 
         {(title || showBackButton || action) && (
-          <div className="border-b border-gray-200 bg-white px-6 py-4">
-            <div className="container mx-auto max-w-7xl flex items-center justify-between">
+          <div className="border-b border-gray-200 bg-white px-4 sm:px-6 py-4">
+            <div className="container mx-auto max-w-7xl flex flex-wrap items-center justify-between gap-3">
               <div className="flex items-center gap-4">
                 {showBackButton && (
                   <Button

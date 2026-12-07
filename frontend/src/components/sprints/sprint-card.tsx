@@ -75,8 +75,8 @@ export function SprintCard({
   return (
     <Card className="hover:shadow-md transition-shadow">
       <CardHeader className="pb-2">
-        <div className="flex justify-between items-start">
-          <div className="flex-1">
+        <div className="flex flex-col gap-2 sm:flex-row sm:justify-between sm:items-start">
+           <div className="flex-1 min-w-0">
             <Link
               to={`/user-stories?sprintId=${sprint._id}&projectId=${projectId}`}
               className="hover:underline"
@@ -106,7 +106,7 @@ export function SprintCard({
             </Select>
           </div>
 
-          <div className="flex gap-1 ml-2">
+          <div className="flex flex-wrap gap-1 sm:ml-2">
             <Button
               variant="ghost"
               size="icon"

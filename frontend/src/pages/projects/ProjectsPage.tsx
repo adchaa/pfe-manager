@@ -177,7 +177,7 @@ export default function ProjectsList() {
       action={actionButton}
     >
       {/* Stats Cards */}
-      <div className="grid grid-cols-3 gap-4 mb-6">
+      <div className="grid grid-cols-3 gap-2 sm:gap-4 mb-6">
         <StatCard label="Total" value={total} />
         <StatCard label="Active" value={active} />
         <StatCard label="Archived" value={archived} />
