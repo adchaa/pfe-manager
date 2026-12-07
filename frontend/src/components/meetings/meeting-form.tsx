@@ -1,5 +1,5 @@
 import { useEffect } from "react"
-import { useForm } from "react-hook-form"
+import { useForm, useWatch } from "react-hook-form"
 import { zodResolver } from "@hookform/resolvers/zod"
 
 import { Button } from "@/components/ui/button"
@@ -90,7 +90,7 @@ export function MeetingForm({
     })
   }, [meeting, form])
 
-  const refs = form.watch("refs") ?? []
+  const refs = useWatch({ control: form.control, name: "refs" }) ?? []
 
   const getOptionsByModel = (model: RefModel) =>
     referenceOptions.filter((option) => option.model === model)

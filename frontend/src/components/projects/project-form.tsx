@@ -1,4 +1,4 @@
-import { useForm } from "react-hook-form"
+import { useForm, useWatch } from "react-hook-form"
 import { zodResolver } from "@hookform/resolvers/zod"
 import { useEffect } from "react"
 import { AxiosError } from "axios"
@@ -77,8 +77,8 @@ export function ProjectForm({
     mode: "onChange",
   })
 
-  const startDate = form.watch("startDate")
-  const endDate = form.watch("endDate")
+  const startDate = useWatch({ control: form.control, name: "startDate" })
+  const endDate = useWatch({ control: form.control, name: "endDate" })
 
   useEffect(() => {
     if (startDate && endDate && new Date(startDate) >= new Date(endDate)) {

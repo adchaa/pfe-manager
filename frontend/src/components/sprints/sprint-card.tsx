@@ -63,7 +63,8 @@ export function SprintCard({
 }: SprintCardProps) {
   const isThisSprintUpdating = isStatusUpdating && currentUpdatingId === sprint._id
 
-  const SelectedValue = () => (
+  // Element JSX (et non composant) : un composant defini dans le rendu serait recree a chaque rendu
+  const selectedValue = (
     <span
       className={statusStyles[sprint.status].trigger + " px-2 py-1 rounded-md text-xs font-medium"}
     >
@@ -92,11 +93,11 @@ export function SprintCard({
             >
               <SelectTrigger className="w-[140px] h-8 border-0 shadow-none p-0 hover:bg-transparent">
                 <SelectValue>
-                  <SelectedValue />
+                  {selectedValue}
                 </SelectValue>
               </SelectTrigger>
               <SelectContent>
-                {Object.entries(SprintStatus).map(([key, value]) => (
+                {Object.values(SprintStatus).map((value) => (
                   <SelectItem key={value} value={value} className={statusStyles[value].item}>
                     {statusStyles[value].label}
                   </SelectItem>
