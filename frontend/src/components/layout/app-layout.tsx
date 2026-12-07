@@ -44,7 +44,7 @@ export function AppLayout({
 
   const handleLogout = () => {
     authService.logout();
-    navigate("/login");
+    void navigate("/login");
   };
 
   const sidebarLinks = [
@@ -127,7 +127,7 @@ export function AppLayout({
             <button
               key={path}
               onClick={() => {
-                navigate(path);
+                void navigate(path);
                 setIsSidebarOpen(false);
               }}
               className={`w-full flex items-center justify-between px-3 py-2.5 rounded-lg text-sm font-medium transition-colors ${

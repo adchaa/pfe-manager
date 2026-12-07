@@ -40,7 +40,7 @@ export default function LoginPage() {
   const { mutate, isPending, error } = useMutation({
     mutationFn: (values: TloginSchema) => authService.login(values),
     onSuccess: () => {
-      navigate("/")
+      void navigate("/")
     },
   })
 
