@@ -1,2 +1,0 @@
-﻿SE-12 (corps de 1 Mo) : 413
-SE-32 (JSON malforme) : 400

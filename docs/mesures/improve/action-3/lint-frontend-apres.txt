@@ -1,5 +1,0 @@
-﻿
-> frontend@0.0.0 lint
-> eslint .
-
-Code de sortie lint : 0 (0 = aucun probleme)
