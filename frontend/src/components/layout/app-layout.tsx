@@ -93,7 +93,12 @@ export function AppLayout({
 
       {/* Sidebar */}
       {isSidebarOpen && (
-        <div className="fixed inset-0 z-40 bg-black/30 backdrop-blur-sm" onClick={() => setIsSidebarOpen(false)} />
+        <button
+          type="button"
+          aria-label="Close menu"
+          className="fixed inset-0 z-40 bg-black/30 backdrop-blur-sm cursor-default"
+          onClick={() => setIsSidebarOpen(false)}
+        />
       )}
       <aside
         className={`fixed top-0 right-0 z-50 h-full w-72 bg-white shadow-2xl flex flex-col transition-transform duration-300 ease-in-out ${
@@ -102,7 +107,7 @@ export function AppLayout({
       >
         <div className="flex items-center justify-between px-5 py-4 border-b border-gray-100">
           <span className="font-semibold text-gray-900">Menu</span>
-          <button onClick={() => setIsSidebarOpen(false)} className="p-1.5 rounded-lg hover:bg-gray-100">
+            <button type="button" aria-label="Close menu" onClick={() => setIsSidebarOpen(false)} className="p-1.5 rounded-lg hover:bg-gray-100">
             <X className="w-4 h-4 text-gray-500" />
           </button>
         </div>
