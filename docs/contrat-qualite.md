@@ -2,7 +2,7 @@
 
 **Application :** gestion de projets académiques. Références : modèle produit ISO/IEC 25010:2023 et modèle qualité à l’utilisation ISO/IEC 25019:2023. [ISO/IEC 25010](https://www.iso.org/standard/78176.html) · [Catalogue ISO/IEC JTC 1/SC 7](https://www.iso.org/committee/45086/x/catalogue/).
 
-Ce contrat reprend toutes les mesures non vides du classeur `Interaction_Capability_Measurements.xlsx`, sans sélection : 16 mesures de capacité d’interaction, 35 mesures de sécurité et 1 mesure de maintenabilité (ISO/IEC 5055). Les cellules de résultats laissées vides dans le classeur sont conservées comme champs à renseigner. Les mesures d’usage sont prévues sur staging.
+Ce contrat reprend toutes les mesures non vides du classeur `Interaction_Capability_Measurements.xlsx`, sans sélection : 16 mesures de capacité d’interaction, 35 mesures de sécurité, 1 mesure de maintenabilité (ISO/IEC 5055) et 1 mesure de testabilité. Les cellules de résultats laissées vides dans le classeur sont conservées comme champs à renseigner. Les mesures d’usage sont prévues sur staging.
 
 ## Capacité d’interaction et qualité à l’utilisation
 
@@ -78,6 +78,16 @@ Mesure, méthode, seuil et source de la feuille `securite-iso25010` (ligne `CODE
 | Maintainability | CODE-02 | Issues SonarQube rattachées aux CWE ISO/IEC 5055 | SonarQube Community Build + mapping CWE ISO/IEC 5055 | 0 issue ouverte rattachée aux CWE ISO/IEC 5055 | ISO/IEC 5055 ; CWE |
 
 La mesure est un aperçu partiel fondé sur les CWE : SonarQube n'est pas un analyseur conforme ISO/IEC 5055, et un CWE partagé ne prouve pas que la règle implémente le motif de détection de la norme. La couverture des règles actives est publiée par caractéristique dans le rapport.
+
+## Testabilité — filet de sécurité
+
+Mesure, méthode, seuil et source de la feuille `securite-iso25010` (ligne `TEST-01`).
+
+| Characteristic | ID | Measurement name | Tool / method | Goal | Source |
+| --- | --- | --- | --- | --- | --- |
+| Testability | TEST-01 | Couverture de ligne globale et des services critiques | Vitest + `@vitest/coverage-v8` ; seuils dans `vitest.config.mts` ; artefact CI | ≥ 30 % global ; ≥ 70 % `task.service` et `meeting.service` ; ≥ 55 % `htmlReport.service` | Cahier §4.2 ; ISO/IEC 25010 §Testability |
+
+La couverture globale de lignes mesurée après la première campagne est de 33,22 %. La cible est fixée à 30 %, soit un plancher de non-régression : les contrôleurs et plusieurs services restent non testés et sont comptés dans le dénominateur, ce qui assume une couverture globale faible mais honnête. Les trois services critiques identifiés en 3.3 sont protégés par des seuils plus élevés : 70 % pour `task.service` (autorisations, transitions de statut) et `meeting.service` (planification, validation), 55 % pour `htmlReport.service` (statistiques et agrégations). Seuls le bootstrap (`server.ts`), les types, le Swagger généré et le seed sont exclus ; aucun service métier n'est exclu. La cible est un plancher destiné à être relevé en phase Improve.
 
 ## Règles de mesure
 
