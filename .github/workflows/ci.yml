@@ -1,10 +1,11 @@
 # Continuous integration — cahier des charges §4.3.
 #
-# The pipeline is split into four stages expressed through `needs`:
+# The pipeline is split into five stages expressed through `needs`:
 #   1. Build            — backend compilation and frontend packaging
 #   2. Tests            — unit tests, then integration tests, then coverage
 #   3. Static analysis  — the automated phase 2 measurement suite
-#   4. Publish          — the versioned build artifact
+#   4. Security gate    — blocking DevSecOps controls (action 10 / 4.7)
+#   5. Publish          — the versioned build artifact
 #
 # Required status checks for `develop` and `main` must reference these job
 # names. Renaming a job changes the branch-protection configuration.
@@ -225,13 +226,73 @@ jobs:
             docs/mesures/v0/measurements.json
             docs/mesures/v0/security/
           if-no-files-found: warn
-
   # ---------------------------------------------------------------------------
-  # Stage 4 — Publish
+  # Stage 4 — Security gate (action 10 / 4.7)
+  # ---------------------------------------------------------------------------
+  security-gate:
+    name: Security gate — DevSecOps
+    needs: [static-analysis]
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Download the phase 2 report
+        uses: actions/download-artifact@v8
+        with:
+          name: phase2-measurements
+          path: phase2
+      - name: Enforce the security controls
+        run: |
+          set -euo pipefail
+          report=phase2/measurements.json
+          if [ ! -f "$report" ]; then
+            echo "::error::phase2-measurements artifact is missing; the security gate cannot be evaluated"
+            exit 1
+          fi
+          python3 - "$report" <<'PY'
+          import json
+          import sys
+
+          # Fails the pipeline when these measurements are not green.
+          BLOCKING = ("SE-14",)
+          # Reported only; move an ID to BLOCKING once its measurement is green.
+          #   SE-01 -> history purge (last step of the project)
+          #   SE-15 -> container images (action 1 / 4.4)
+          #   SE-29 -> non-root containers (action 1 / 4.4)
+          REPORT_ONLY = ("SE-01", "SE-15", "SE-29")
+
+          with open(sys.argv[1], encoding="utf-8") as handle:
+              report = json.load(handle)
+
+          statuses = {item["id"]: item for item in report["measurements"]}
+          failures = []
+
+          for identifier in BLOCKING:
+              item = statuses.get(identifier)
+              if item is None:
+                  print(f"::error::{identifier} is missing from the report")
+                  failures.append(identifier)
+              elif item["status"] != "passed":
+                  print(f"::error::{identifier} {item['status']}: {item.get('name')}")
+                  failures.append(identifier)
+
+          for identifier in REPORT_ONLY:
+              item = statuses.get(identifier)
+              if item is None:
+                  print(f"::warning::{identifier} is missing from the report")
+              elif item["status"] != "passed":
+                  print(f"::warning::{identifier} {item['status']} (report only): {item.get('name')}")
+
+          if failures:
+              sys.exit(1)
+          print("Security gate passed: " + ", ".join(BLOCKING))
+          PY
+  # ---------------------------------------------------------------------------
+  # Stage 5 — Publish
   # ---------------------------------------------------------------------------
   publish-build:
     name: Publish — build artifacts
-    needs: [build-backend, build-frontend, coverage, static-analysis]
+    needs: [build-backend, build-frontend, coverage, static-analysis, security-gate]
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
