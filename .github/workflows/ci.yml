@@ -42,9 +42,9 @@ jobs:
         working-directory: backend
     steps:
       - name: Check out repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
       - name: Set up Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
           node-version: ${{ env.NODE_VERSION }}
           cache: npm
@@ -54,7 +54,7 @@ jobs:
       - name: Compile TypeScript
         run: npm run build
       - name: Upload backend build output
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: backend-dist
           path: backend/dist/
@@ -69,9 +69,9 @@ jobs:
         working-directory: frontend
     steps:
       - name: Check out repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
       - name: Set up Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
           node-version: ${{ env.NODE_VERSION }}
           cache: npm
@@ -84,7 +84,7 @@ jobs:
       - name: Package with Vite
         run: npm exec -- vite build
       - name: Upload frontend build output
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: frontend-dist
           path: frontend/dist/
@@ -103,9 +103,9 @@ jobs:
         working-directory: backend
     steps:
       - name: Check out repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
       - name: Set up Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
           node-version: ${{ env.NODE_VERSION }}
           cache: npm
@@ -125,9 +125,9 @@ jobs:
         working-directory: backend
     steps:
       - name: Check out repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
       - name: Set up Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
           node-version: ${{ env.NODE_VERSION }}
           cache: npm
@@ -147,9 +147,9 @@ jobs:
         working-directory: backend
     steps:
       - name: Check out repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
       - name: Set up Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
           node-version: ${{ env.NODE_VERSION }}
           cache: npm
@@ -162,7 +162,7 @@ jobs:
         run: npm run test:coverage
       - name: Upload coverage report
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: backend-coverage
           path: backend/coverage/
@@ -178,7 +178,7 @@ jobs:
     timeout-minutes: 90
     steps:
       - name: Check out repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           # Gitleaks (SE-01) scans the full history reachable from all refs.
           fetch-depth: 0
@@ -188,6 +188,8 @@ jobs:
       # backend and frontend images, starts MongoDB, the stack and the
       # security tools, then writes docs/mesures/v0/measurements.json.
       - name: Run the phase 2 measurement suite
+        id: measure
+        continue-on-error: true
         env:
           MEASUREMENT_TEST_EMAIL: ${{ secrets.MEASUREMENT_TEST_EMAIL }}
           MEASUREMENT_TEST_PASSWORD: ${{ secrets.MEASUREMENT_TEST_PASSWORD }}
@@ -196,6 +198,12 @@ jobs:
           MEASUREMENT_SUPERVISOR2_EMAIL: ${{ secrets.MEASUREMENT_SUPERVISOR2_EMAIL }}
           MEASUREMENT_SUPERVISOR2_PASSWORD: ${{ secrets.MEASUREMENT_SUPERVISOR2_PASSWORD }}
         run: docker compose --profile measure run --build --rm analyse
+      - name: Show measurement service logs
+        if: steps.measure.outcome == 'failure'
+        run: docker compose --profile measure logs --no-color --tail 400
+      - name: Propagate the measurement failure
+        if: steps.measure.outcome == 'failure'
+        run: exit 1
       - name: Summarize the measurement report
         if: always()
         run: |
@@ -203,7 +211,7 @@ jobs:
             docs/mesures/v0/measurements.json
       - name: Upload the measurement report
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: phase2-measurements
           path: |
@@ -221,7 +229,7 @@ jobs:
     timeout-minutes: 10
     steps:
       - name: Download build outputs
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         with:
           pattern: "*-dist"
           path: artifacts
@@ -234,7 +242,7 @@ jobs:
           tar -czf "release/pfe-manager-${GITHUB_SHA::12}.tar.gz" -C release backend frontend
           ls -lh release
       - name: Upload the release bundle
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: build-artifacts
           path: release/*.tar.gz
