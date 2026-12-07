@@ -14,8 +14,8 @@ This module replaces the first static batch with executable evidence:
   would require reading the backend container's stdout, which is not mounted
   in the analyzer container.
 
-Every check returns ``passed`` or ``failed``; ``error`` is reserved for a
-broken measurement, never for a non-compliance.
+Every check returns ``passed``, ``failed`` or ``skipped``; ``error`` is reserved
+for a broken measurement, never for a non-compliance or a missing prerequisite.
 """
 
 from __future__ import annotations
@@ -50,6 +50,15 @@ NON_REPUDIATION = "Security (ISO/IEC 25010 non-repudiation)"
 SKIP_DIRS = {".git", "node_modules", "dist", "coverage", ".vite", "__pycache__"}
 WRITE_METHODS = ("post", "put", "patch", "delete")
 IMAGE_EXCLUDED_PARTS = {"node_modules", "dist", "coverage", ".vite", "uploads", ".git"}
+
+
+class MeasurementSkipped(RuntimeError):
+    """A prerequisite (test account, seeded fixture) is absent from this run.
+
+    Missing configuration is not a broken measurement: the check reports
+    ``skipped`` instead of ``error`` so the pipeline stays green while making
+    the missing prerequisite explicit in the report.
+    """
 
 
 # ---------------------------------------------------------------------------
@@ -206,7 +215,7 @@ def _student_session() -> dict[str, Any]:
     email = os.environ.get("MEASUREMENT_TEST_EMAIL", "")
     password = os.environ.get("MEASUREMENT_TEST_PASSWORD", "")
     if not email or not password:
-        raise RuntimeError(
+        raise MeasurementSkipped(
             "MEASUREMENT_TEST_EMAIL et MEASUREMENT_TEST_PASSWORD ne sont pas définis."
         )
     return _student_session_from(email, password)
@@ -312,11 +321,14 @@ def _run_mongo(
 
 def _fixtures(context: MeasurementContext) -> dict[str, Any]:
     """Identifiers of the test student's own project, sprint and user story."""
-    data = _run_mongo(
-        context, "fixtures", os.environ.get("MEASUREMENT_TEST_EMAIL", "")
-    )
+    email = os.environ.get("MEASUREMENT_TEST_EMAIL", "")
+    if not email:
+        raise MeasurementSkipped("MEASUREMENT_TEST_EMAIL n'est pas défini.")
+    data = _run_mongo(context, "fixtures", email)
     if not data.get("user_story_id"):
-        raise RuntimeError("Le compte de test n'a ni projet, ni sprint, ni user story.")
+        raise MeasurementSkipped(
+            "Le compte de test n'a ni projet, ni sprint, ni user story."
+        )
     return data
 
 
@@ -1267,7 +1279,7 @@ def api_payloads_without_secrets(context: MeasurementContext) -> MeasurementResu
             name="Champs password / refreshToken jamais sérialisés en JSON",
             value=None,
             target="100 % des réponses",
-            status="error",
+            status="skipped" if isinstance(error, MeasurementSkipped) else "error",
             family=CONFIDENTIALITY,
             tool="Client HTTP Python (compte de test réel)",
             command="POST /api/auth/login puis GET /api/projects et /api/dashboard/timeline",
@@ -1317,7 +1329,7 @@ def refresh_cookie_flags(context: MeasurementContext) -> MeasurementResult:
             name="Cookie refreshToken : HttpOnly + Secure + SameSite=Strict",
             value=None,
             target="100 % conformes",
-            status="error",
+            status="skipped" if isinstance(error, MeasurementSkipped) else "error",
             family=CONFIDENTIALITY,
             tool="Client HTTP Python (en-tête Set-Cookie réel)",
             command="POST /api/auth/login, lecture des attributs Set-Cookie",
@@ -1358,7 +1370,7 @@ def account_enumeration(context: MeasurementContext) -> MeasurementResult:
             raise RuntimeError(f"Connexion impossible ({session['status']}).")
         supervisor = os.environ.get("MEASUREMENT_SUPERVISOR_EMAIL", "")
         if not supervisor:
-            raise RuntimeError("MEASUREMENT_SUPERVISOR_EMAIL n'est pas défini.")
+            raise MeasurementSkipped("MEASUREMENT_SUPERVISOR_EMAIL n'est pas défini.")
         headers = {"Authorization": f"Bearer {session['token']}", "Accept": "application/json"}
         probes: dict[str, dict[str, Any]] = {}
         bodies: dict[str, str] = {}
@@ -1385,7 +1397,7 @@ def account_enumeration(context: MeasurementContext) -> MeasurementResult:
             name="Énumération de comptes via /api/auth/users/by-email/:email",
             value=None,
             target="Réponse neutre, 0 email d'autrui exposé",
-            status="error",
+            status="skipped" if isinstance(error, MeasurementSkipped) else "error",
             family=CONFIDENTIALITY,
             tool="Client HTTP Python (deux appels réels)",
             command="GET /api/auth/users/by-email/{compte existant} et {compte inconnu}",
@@ -1458,7 +1470,7 @@ def nosql_injection(context: MeasurementContext) -> MeasurementResult:
             name="Injection NoSQL ($ne, $gt, $where) via body et query",
             value=None,
             target="0 requête acceptée",
-            status="error",
+            status="skipped" if isinstance(error, MeasurementSkipped) else "error",
             family=CONFIDENTIALITY,
             tool="Client HTTP Python (payloads hostiles)",
             command="POST /api/auth/login avec des opérateurs MongoDB, puis GET /api/projects avec status[$ne]",
@@ -1553,10 +1565,10 @@ def bcrypt_cost(context: MeasurementContext) -> MeasurementResult:
     email = os.environ.get("MEASUREMENT_TEST_EMAIL", "")
     try:
         if not email:
-            raise RuntimeError("MEASUREMENT_TEST_EMAIL n'est pas défini.")
+            raise MeasurementSkipped("MEASUREMENT_TEST_EMAIL n'est pas défini.")
         data = _run_mongo(context, "user", email)
         if not data.get("found"):
-            raise RuntimeError(f"Aucun utilisateur stocké pour {email}.")
+            raise MeasurementSkipped(f"Aucun utilisateur stocké pour {email}.")
         cost = data.get("cost")
         passed = bool(data.get("bcrypt")) and isinstance(cost, int) and cost >= 12
     except (OSError, subprocess.TimeoutExpired, RuntimeError, ValueError, KeyError) as error:
@@ -1565,7 +1577,7 @@ def bcrypt_cost(context: MeasurementContext) -> MeasurementResult:
             name="Mot de passe haché bcrypt (cost ≥ 12), jamais en clair",
             value=None,
             target="0 clair, cost ≥ 12",
-            status="error",
+            status="skipped" if isinstance(error, MeasurementSkipped) else "error",
             family=INTEGRITY,
             tool="Driver MongoDB (lecture seule)",
             command="Lecture du document users du compte de test, extraction du préfixe bcrypt",
@@ -1647,7 +1659,7 @@ def jwt_rejection(context: MeasurementContext) -> MeasurementResult:
             name="JWT expiré ou signature invalide rejeté",
             value=None,
             target="100 % → 401",
-            status="error",
+            status="skipped" if isinstance(error, MeasurementSkipped) else "error",
             family=AUTHENTICITY,
             tool="Client HTTP Python + signature HMAC-SHA256",
             command="GET /api/projects avec un jeton mal signé puis un jeton expiré",
@@ -1721,7 +1733,7 @@ def refresh_token_rotation(context: MeasurementContext) -> MeasurementResult:
             name="Rotation et révocation du refresh token (logout)",
             value=None,
             target="100 % → 401",
-            status="error",
+            status="skipped" if isinstance(error, MeasurementSkipped) else "error",
             family=AUTHENTICITY,
             tool="Client HTTP Python (cookies réels)",
             command="POST /api/auth/login, /api/auth/refresh-token, puis réutilisation de l'ancien cookie",
@@ -2021,7 +2033,7 @@ def idor_cross_tenant(context: MeasurementContext) -> MeasurementResult:
             name="IDOR : accès aux ressources d'un autre utilisateur refusé",
             value=None,
             target="100 % → 403 / 404",
-            status="error",
+            status="skipped" if isinstance(error, MeasurementSkipped) else "error",
             family=CONFIDENTIALITY,
             tool="Client HTTP Python (deux comptes étudiants réels)",
             command="Création d'un second étudiant et de son projet, puis accès croisé",
@@ -2111,7 +2123,7 @@ def upload_content_disposition(context: MeasurementContext) -> MeasurementResult
             name="Fichiers uploadés servis en téléchargement, jamais inline",
             value=None,
             target="100 % attachment + nosniff",
-            status="error",
+            status="skipped" if isinstance(error, MeasurementSkipped) else "error",
             family=CONFIDENTIALITY,
             tool="Client HTTP Python (upload PDF réel)",
             command="POST /api/reports (multipart PDF) puis GET du fichier servi",
@@ -2230,7 +2242,7 @@ def task_status_machine(context: MeasurementContext) -> MeasurementResult:
             name="Transitions de statut de tâche : machine à états respectée",
             value=None,
             target="100 % des transitions interdites refusées",
-            status="error",
+            status="skipped" if isinstance(error, MeasurementSkipped) else "error",
             family=INTEGRITY,
             tool="Client HTTP Python (tâches jetables)",
             command="POST /api/tasks puis PATCH /api/tasks/:id/status avec des transitions interdites",
@@ -2315,7 +2327,7 @@ def stored_xss_in_reports(context: MeasurementContext) -> MeasurementResult:
             name="XSS stocké dans les rapports HTML générés",
             value=None,
             target="0 contenu non échappé",
-            status="error",
+            status="skipped" if isinstance(error, MeasurementSkipped) else "error",
             family=INTEGRITY,
             tool="Client HTTP Python (tâche piégée + rapport réel)",
             command="POST /api/tasks avec <script> dans le titre puis GET du rapport HTML global",

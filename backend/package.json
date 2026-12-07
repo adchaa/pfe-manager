@@ -7,6 +7,8 @@
     "build": "tsc",
     "seed": "ts-node src/util/seed.ts",
     "test": "vitest run",
+    "test:unit": "vitest run tests/unit",
+    "test:integration": "vitest run tests/integration",
     "test:watch": "vitest",
     "test:coverage": "vitest run --coverage"
   },
