@@ -4,7 +4,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Progress } from "@/components/ui/progress";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
-import { GitBranch, CheckCircle2, Calendar, Users } from "lucide-react";
+import { GitBranch, CheckCircle2, Calendar } from "lucide-react";
 import type { DashboardProject } from "@/types/dashboard.types";
 
 interface ProjectSummaryCardProps {
