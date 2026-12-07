@@ -1,0 +1,289 @@
+﻿
+> frontend@0.0.0 lint
+> eslint .
+
+
+C:\Users\MSI\Desktop\qualite projet\pfe-manager\frontend\src\App.tsx
+  4:8  error  'HomePage' is defined but never used  @typescript-eslint/no-unused-vars
+
+C:\Users\MSI\Desktop\qualite projet\pfe-manager\frontend\src\components\dashboard\activity-item.tsx
+  48:30  error  'label' is assigned a value but never used  @typescript-eslint/no-unused-vars
+
+C:\Users\MSI\Desktop\qualite projet\pfe-manager\frontend\src\components\dashboard\progress-card.tsx
+  13:65  error  'color' is defined but never used  @typescript-eslint/no-unused-vars
+
+C:\Users\MSI\Desktop\qualite projet\pfe-manager\frontend\src\components\dashboard\project-card.tsx
+  4:55  error  'GitBranch' is defined but never used     @typescript-eslint/no-unused-vars
+  4:66  error  'CheckCircle2' is defined but never used  @typescript-eslint/no-unused-vars
+
+C:\Users\MSI\Desktop\qualite projet\pfe-manager\frontend\src\components\dashboard\project-summary.tsx
+  7:45  error  'Users' is defined but never used  @typescript-eslint/no-unused-vars
+
+C:\Users\MSI\Desktop\qualite projet\pfe-manager\frontend\src\components\dashboard\timeline-item.tsx
+  11:10  error  'Badge' is defined but never used          @typescript-eslint/no-unused-vars
+  49:17  error  'Icon' is assigned a value but never used  @typescript-eslint/no-unused-vars
+
+C:\Users\MSI\Desktop\qualite projet\pfe-manager\frontend\src\components\htmlreports\TimelineDisplay.tsx
+  17:10  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+C:\Users\MSI\Desktop\qualite projet\pfe-manager\frontend\src\components\htmlreports\global-report-view.tsx
+  22:13  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+C:\Users\MSI\Desktop\qualite projet\pfe-manager\frontend\src\components\htmlreports\sprint-report-view.tsx
+  20:13  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  21:20  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+C:\Users\MSI\Desktop\qualite projet\pfe-manager\frontend\src\components\meetings\meeting-form.tsx
+  93:16  warning  Compilation Skipped: Use of incompatible library
+
+This API returns functions which cannot be memoized without leading to stale UI. To prevent this, by default React Compiler will skip memoizing this component/hook. However, you may see issues if values from this API are passed to other components/hooks that are memoized.
+
+C:\Users\MSI\Desktop\qualite projet\pfe-manager\frontend\src\components\meetings\meeting-form.tsx:93:16
+  91 |   }, [meeting, form])
+  92 |
+> 93 |   const refs = form.watch("refs") ?? []
+     |                ^^^^ React Hook Form's `useForm()` API returns a `watch()` function which cannot be memoized safely.
+  94 |
+  95 |   const getOptionsByModel = (model: RefModel) =>
+  96 |     referenceOptions.filter((option) => option.model === model)  react-hooks/incompatible-library
+
+C:\Users\MSI\Desktop\qualite projet\pfe-manager\frontend\src\components\projects\project-form.tsx
+  80:21  warning  Compilation Skipped: Use of incompatible library
+
+This API returns functions which cannot be memoized without leading to stale UI. To prevent this, by default React Compiler will skip memoizing this component/hook. However, you may see issues if values from this API are passed to other components/hooks that are memoized.
+
+C:\Users\MSI\Desktop\qualite projet\pfe-manager\frontend\src\components\projects\project-form.tsx:80:21
+  78 |   })
+  79 |
+> 80 |   const startDate = form.watch("startDate")
+     |                     ^^^^ React Hook Form's `useForm()` API returns a `watch()` function which cannot be memoized safely.
+  81 |   const endDate = form.watch("endDate")
+  82 |
+  83 |   useEffect(() => {  react-hooks/incompatible-library
+
+C:\Users\MSI\Desktop\qualite projet\pfe-manager\frontend\src\components\reportsVersions\report-edit-dialog.tsx
+  59:31  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  79:40  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  81:44  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+C:\Users\MSI\Desktop\qualite projet\pfe-manager\frontend\src\components\sprints\sprint-card.tsx
+  95:20  error  Error: Cannot create components during render
+
+Components created during render will reset their state each time they are created. Declare components outside of render.
+
+C:\Users\MSI\Desktop\qualite projet\pfe-manager\frontend\src\components\sprints\sprint-card.tsx:95:20
+  93 |               <SelectTrigger className="w-[140px] h-8 border-0 shadow-none p-0 hover:bg-transparent">
+  94 |                 <SelectValue>
+> 95 |                   <SelectedValue />
+     |                    ^^^^^^^^^^^^^ This component is created during render
+  96 |                 </SelectValue>
+  97 |               </SelectTrigger>
+  98 |               <SelectContent>
+
+C:\Users\MSI\Desktop\qualite projet\pfe-manager\frontend\src\components\sprints\sprint-card.tsx:66:25
+  64 |   const isThisSprintUpdating = isStatusUpdating && currentUpdatingId === sprint._id
+  65 |
+> 66 |   const SelectedValue = () => (
+     |                         ^^^^^^^
+> 67 |     <span
+     | ^^^^^^^^^
+> 68 |       className={statusStyles[sprint.status].trigger + " px-2 py-1 rounded-md text-xs font-medium"}
+     | ^^^^^^^^^
+> 69 |     >
+     | ^^^^^^^^^
+> 70 |       {statusStyles[sprint.status].label}
+     | ^^^^^^^^^
+> 71 |     </span>
+     | ^^^^^^^^^
+> 72 |   )
+     | ^^^^ The component is created during render here
+  73 |
+  74 |   return (
+  75 |     <Card className="hover:shadow-md transition-shadow">  react-hooks/static-components
+  99:53  error  'key' is defined but never used                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     @typescript-eslint/no-unused-vars
+
+C:\Users\MSI\Desktop\qualite projet\pfe-manager\frontend\src\components\sprints\sprint-details-dialog.tsx
+  9:20  error  'X' is defined but never used  @typescript-eslint/no-unused-vars
+
+C:\Users\MSI\Desktop\qualite projet\pfe-manager\frontend\src\components\sprints\sprint-form.tsx
+  78:21  warning  Compilation Skipped: Use of incompatible library
+
+This API returns functions which cannot be memoized without leading to stale UI. To prevent this, by default React Compiler will skip memoizing this component/hook. However, you may see issues if values from this API are passed to other components/hooks that are memoized.
+
+C:\Users\MSI\Desktop\qualite projet\pfe-manager\frontend\src\components\sprints\sprint-form.tsx:78:21
+  76 |   })
+  77 |
+> 78 |   const startDate = form.watch("startDate")
+     |                     ^^^^ React Hook Form's `useForm()` API returns a `watch()` function which cannot be memoized safely.
+  79 |   const endDate = form.watch("endDate")
+  80 |
+  81 |   // Validation manuelle des dates (comme dans le projet)  react-hooks/incompatible-library
+
+C:\Users\MSI\Desktop\qualite projet\pfe-manager\frontend\src\components\tasks\task-card.tsx
+  186:20  error  Error: Cannot create components during render
+
+Components created during render will reset their state each time they are created. Declare components outside of render.
+
+C:\Users\MSI\Desktop\qualite projet\pfe-manager\frontend\src\components\tasks\task-card.tsx:186:20
+  184 |               <SelectTrigger className="w-[130px] h-7 border-0 shadow-none p-0 hover:bg-transparent focus:ring-0 disabled:opacity-100">
+  185 |                 <SelectValue>
+> 186 |                   <SelectedValue />
+      |                    ^^^^^^^^^^^^^ This component is created during render
+  187 |                 </SelectValue>
+  188 |               </SelectTrigger>
+  189 |               <SelectContent>
+
+C:\Users\MSI\Desktop\qualite projet\pfe-manager\frontend\src\components\tasks\task-card.tsx:107:25
+  105 |   }
+  106 |
+> 107 |   const SelectedValue = () => (
+      |                         ^^^^^^^
+> 108 |     <span
+      | ^^^^^^^^^
+> 109 |       className={
+      | ^^^^^^^^^
+> 110 |         statusStyles[task.status].trigger +
+      | ^^^^^^^^^
+> 111 |         " px-2 py-1 rounded-md text-xs font-medium"
+      | ^^^^^^^^^
+> 112 |       }
+      | ^^^^^^^^^
+> 113 |     >
+      | ^^^^^^^^^
+> 114 |       {statusStyles[task.status].label}
+      | ^^^^^^^^^
+> 115 |     </span>
+      | ^^^^^^^^^
+> 116 |   )
+      | ^^^^ The component is created during render here
+  117 |
+  118 |   const validationBadgeStyles: Record<
+  119 |     ValidationStatus,  react-hooks/static-components
+
+C:\Users\MSI\Desktop\qualite projet\pfe-manager\frontend\src\components\tasks\task-details-dialog.tsx
+  57:7   error  Error: Calling setState synchronously within an effect can trigger cascading renders
+
+Effects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following:
+* Update external systems with the latest state from React.
+* Subscribe for updates from some external system, calling setState in a callback function when external state changes.
+
+Calling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect).
+
+C:\Users\MSI\Desktop\qualite projet\pfe-manager\frontend\src\components\tasks\task-details-dialog.tsx:57:7
+  55 |   useEffect(() => {
+  56 |     if (open) {
+> 57 |       setViewWorkflow(initialViewWorkflow)
+     |       ^^^^^^^^^^^^^^^ Avoid calling setState() directly within an effect
+  58 |     }
+  59 |   }, [open, initialViewWorkflow])
+  60 |  react-hooks/set-state-in-effect
+  66:36  error  Unexpected any. Specify a different type                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        @typescript-eslint/no-explicit-any
+
+C:\Users\MSI\Desktop\qualite projet\pfe-manager\frontend\src\components\tasks\task-form.tsx
+  50:10  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  56:34  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  59:45  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  70:36  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  73:46  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  95:14  error  'err' is defined but never used           @typescript-eslint/no-unused-vars
+
+C:\Users\MSI\Desktop\qualite projet\pfe-manager\frontend\src\components\tasks\validation-dialog.tsx
+  31:7  error  Error: Calling setState synchronously within an effect can trigger cascading renders
+
+Effects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following:
+* Update external systems with the latest state from React.
+* Subscribe for updates from some external system, calling setState in a callback function when external state changes.
+
+Calling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect).
+
+C:\Users\MSI\Desktop\qualite projet\pfe-manager\frontend\src\components\tasks\validation-dialog.tsx:31:7
+  29 |   useEffect(() => {
+  30 |     if (open) {
+> 31 |       setNote("")
+     |       ^^^^^^^ Avoid calling setState() directly within an effect
+  32 |     }
+  33 |   }, [open, status])
+  34 |  react-hooks/set-state-in-effect
+
+C:\Users\MSI\Desktop\qualite projet\pfe-manager\frontend\src\components\ui\badge.tsx
+  48:17  error  Fast refresh only works when a file only exports components. Use a new file to share constants or functions between components  react-refresh/only-export-components
+
+C:\Users\MSI\Desktop\qualite projet\pfe-manager\frontend\src\components\ui\button.tsx
+  64:18  error  Fast refresh only works when a file only exports components. Use a new file to share constants or functions between components  react-refresh/only-export-components
+
+C:\Users\MSI\Desktop\qualite projet\pfe-manager\frontend\src\components\ui\form.tsx
+  159:3  error  Fast refresh only works when a file only exports components. Use a new file to share constants or functions between components  react-refresh/only-export-components
+
+C:\Users\MSI\Desktop\qualite projet\pfe-manager\frontend\src\lib\error.ts
+  3:44  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+C:\Users\MSI\Desktop\qualite projet\pfe-manager\frontend\src\pages\htmlReports\HtmlReportsPage.tsx
+  26:5  error  Error: Calling setState synchronously within an effect can trigger cascading renders
+
+Effects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following:
+* Update external systems with the latest state from React.
+* Subscribe for updates from some external system, calling setState in a callback function when external state changes.
+
+Calling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect).
+
+C:\Users\MSI\Desktop\qualite projet\pfe-manager\frontend\src\pages\htmlReports\HtmlReportsPage.tsx:26:5
+  24 |
+  25 |   useEffect(() => {
+> 26 |     setIsSprintReport(!!sprintIdFromUrl);
+     |     ^^^^^^^^^^^^^^^^^ Avoid calling setState() directly within an effect
+  27 |   }, [sprintIdFromUrl]);
+  28 |
+  29 |   const {  react-hooks/set-state-in-effect
+
+C:\Users\MSI\Desktop\qualite projet\pfe-manager\frontend\src\pages\meetings\MeetingsPage.tsx
+   4:23  error  'ArrowLeft' is defined but never used            @typescript-eslint/no-unused-vars
+   4:43  error  'LogOut' is defined but never used               @typescript-eslint/no-unused-vars
+  17:10  error  'Button' is defined but never used               @typescript-eslint/no-unused-vars
+  42:10  error  'extractErrorMessage' is defined but never used  @typescript-eslint/no-unused-vars
+
+C:\Users\MSI\Desktop\qualite projet\pfe-manager\frontend\src\pages\projects\ProjectsPage.tsx
+  90:21  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+C:\Users\MSI\Desktop\qualite projet\pfe-manager\frontend\src\pages\signup.tsx
+  45:15  error  'confirmPassword' is assigned a value but never used  @typescript-eslint/no-unused-vars
+
+C:\Users\MSI\Desktop\qualite projet\pfe-manager\frontend\src\pages\sprints\SprintsPage.tsx
+   35:10  error  'SprintActions' is defined but never used  @typescript-eslint/no-unused-vars
+   88:20  error  Unexpected any. Specify a different type   @typescript-eslint/no-explicit-any
+   94:52  error  Unexpected any. Specify a different type   @typescript-eslint/no-explicit-any
+  271:61  error  Unexpected any. Specify a different type   @typescript-eslint/no-explicit-any
+
+C:\Users\MSI\Desktop\qualite projet\pfe-manager\frontend\src\pages\tasks\TasksPage.tsx
+    7:3   error  'ArrowLeft' is defined but never used              @typescript-eslint/no-unused-vars
+   12:3   error  'LogOut' is defined but never used                 @typescript-eslint/no-unused-vars
+  136:5   error  Unnecessary try/catch wrapper                      no-useless-catch
+  191:9   error  'handleLogout' is assigned a value but never used  @typescript-eslint/no-unused-vars
+  608:47  error  Unexpected any. Specify a different type           @typescript-eslint/no-explicit-any
+
+C:\Users\MSI\Desktop\qualite projet\pfe-manager\frontend\src\pages\userStories\UserStoriesPage.tsx
+   80:52  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  177:67  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+C:\Users\MSI\Desktop\qualite projet\pfe-manager\frontend\src\services\auth.service.ts
+  35:14  error  'error' is defined but never used  @typescript-eslint/no-unused-vars
+
+C:\Users\MSI\Desktop\qualite projet\pfe-manager\frontend\src\services\dashboard.service.ts
+  15:53  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  20:36  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  30:38  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+C:\Users\MSI\Desktop\qualite projet\pfe-manager\frontend\src\services\sprint.service.ts
+  23:5   error  Unnecessary try/catch wrapper             no-useless-catch
+  26:21  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  32:5   error  Unnecessary try/catch wrapper             no-useless-catch
+  35:21  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+C:\Users\MSI\Desktop\qualite projet\pfe-manager\frontend\src\types\dashboard.types.ts
+  73:21  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  74:25  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+C:\Users\MSI\Desktop\qualite projet\pfe-manager\frontend\src\types\htmlreport.types.ts
+  229:14  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+Ô£û 64 problems (61 errors, 3 warnings)
+
