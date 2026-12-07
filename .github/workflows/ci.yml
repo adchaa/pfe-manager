@@ -184,6 +184,13 @@ jobs:
           fetch-depth: 0
       - name: Allow SonarQube to start on the runner
         run: sudo sysctl -w vm.max_map_count=262144
+      # The ZAP and SonarScanner images run as unprivileged users, while the
+      # checkout that owns the bind-mounted output directory belongs to the
+      # runner user. Without this, both fail with EACCES when they replace the
+      # committed artefacts. Docker Desktop on Windows hides the problem
+      # because its bind mounts are permissive.
+      - name: Make the measurement output directory writable
+        run: chmod -R a+rwX docs/mesures/v0/security
       # Runs the same single command as the local workflow: it builds the
       # backend and frontend images, starts MongoDB, the stack and the
       # security tools, then writes docs/mesures/v0/measurements.json.
