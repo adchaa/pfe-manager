@@ -22,4 +22,33 @@ The database data stays in a named Docker volume. To remove it too, run `docker 
 
 A `.env` file is optional for the stack itself. Copy `.env.example` to `.env` to set the port and the test accounts used by the protected measurements; without those accounts, the corresponding measurements report `skipped`. The demonstration dataset lives in the local MongoDB volume and is not recreated from Git alone.
 
+## Backend tests
+
+The backend uses Vitest. From `backend/` run:
+
+```sh
+npm ci
+npm test
+npm run test:coverage
+```
+
+Unit tests cover the hotspots `task.service`, `meeting.service`, and `htmlReport.service`. Integration tests exercise the Express application (`app.ts`) and the report routes. `npm test` runs everything; `npm run test:unit` and `npm run test:integration` run each layer separately, as the pipeline does. Coverage is written to `backend/coverage/` (ignored by Git) and is meant to be published as a pipeline artefact; the `json-summary` reporter produces `coverage/coverage-summary.json` for the CI. `npm run test:coverage` fails when coverage drops below the targets declared in [`docs/contrat-qualite.md`](docs/contrat-qualite.md) (`TEST-01`): 30 % of lines globally, 70 % for `task.service` and `meeting.service`, 55 % for `htmlReport.service`.
+
+## Continuous integration
+
+[`.github/workflows/ci.yml`](.github/workflows/ci.yml) runs on every push to `main` and `develop`, on every pull request, and on manual dispatch. Jobs are chained with `needs`, so a failing stage stops the following ones.
+
+| Stage | Jobs | What runs |
+| --- | --- | --- |
+| 1. Build | `Build — backend (TypeScript compilation)`, `Build — frontend (Vite packaging)` | `npm ci`, `tsc` for the backend, `vite build` for the frontend |
+| 2. Tests | `Test — unit (backend)`, `Test — integration (backend)`, `Test — coverage report (backend)` | unit tests first, then integration tests, then the same suite with coverage and the `TEST-01` thresholds |
+| 3. Static analysis | `Static analysis — phase 2 measurements` | `docker compose --profile measure run --build --rm analyse`, the same command as the local measurement run |
+| 4. Publish | `Publish — build artifacts` | bundles `backend/dist` and `frontend/dist` into `pfe-manager-<sha>.tar.gz` |
+
+Published artefacts: `build-artifacts` (release bundle, 14 days), `backend-coverage` (`coverage-summary.json`, `lcov`), and `phase2-measurements` (`docs/mesures/v0/measurements.json` plus the security tool outputs).
+
+The measurement job needs the test accounts for the protected checks. Add `MEASUREMENT_TEST_EMAIL`, `MEASUREMENT_TEST_PASSWORD`, `MEASUREMENT_SUPERVISOR_EMAIL`, `MEASUREMENT_SUPERVISOR_PASSWORD`, `MEASUREMENT_SUPERVISOR2_EMAIL` and `MEASUREMENT_SUPERVISOR2_PASSWORD` as repository secrets; without them, the related measurements report `skipped`. The job fails only when a measurement itself errors, not when a target is `failed`.
+
+The frontend build packages the UI with Vite, like `frontend/Dockerfile`, because the current baseline has pre-existing strict TypeScript errors. That gap is reported, not hidden: the Dockerfile documents it, and the strict check is not used as a blocking gate yet.
+
 See [`measurement/AGENTS.md`](measurement/AGENTS.md) for the measurement list, report format, limits, and the rules for adding a new measurement safely.

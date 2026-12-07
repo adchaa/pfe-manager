@@ -1,0 +1,257 @@
+# Continuous integration — cahier des charges §4.3.
+#
+# The pipeline is split into four stages expressed through `needs`:
+#   1. Build            — backend compilation and frontend packaging
+#   2. Tests            — unit tests, then integration tests, then coverage
+#   3. Static analysis  — the automated phase 2 measurement suite
+#   4. Publish          — the versioned build artifact
+#
+# Required status checks for `develop` and `main` must reference these job
+# names. Renaming a job changes the branch-protection configuration.
+name: CI
+
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+  workflow_dispatch:
+
+# A newer push on the same ref cancels the previous run instead of queueing a
+# stale pipeline behind it.
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+env:
+  # The Dockerfiles and the backend/frontend images pin Node 24.
+  NODE_VERSION: "24"
+
+jobs:
+  # ---------------------------------------------------------------------------
+  # Stage 1 — Build
+  # ---------------------------------------------------------------------------
+  build-backend:
+    name: Build — backend (TypeScript compilation)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: backend
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v7
+      - name: Set up Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+          cache-dependency-path: backend/package-lock.json
+      - name: Install dependencies
+        run: npm ci --no-audit --no-fund
+      - name: Compile TypeScript
+        run: npm run build
+      - name: Upload backend build output
+        uses: actions/upload-artifact@v7
+        with:
+          name: backend-dist
+          path: backend/dist/
+          if-no-files-found: error
+
+  build-frontend:
+    name: Build — frontend (Vite packaging)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v7
+      - name: Set up Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - name: Install dependencies
+        run: npm ci --no-audit --no-fund
+      # Same packaging command as frontend/Dockerfile. The strict TypeScript
+      # check is intentionally not a gate yet: the current baseline has
+      # pre-existing type errors, and the Dockerfile documents the gap.
+      - name: Package with Vite
+        run: npm exec -- vite build
+      - name: Upload frontend build output
+        uses: actions/upload-artifact@v7
+        with:
+          name: frontend-dist
+          path: frontend/dist/
+          if-no-files-found: error
+
+  # ---------------------------------------------------------------------------
+  # Stage 2 — Tests (unit, then integration, then coverage)
+  # ---------------------------------------------------------------------------
+  test-unit:
+    name: Test — unit (backend)
+    needs: build-backend
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: backend
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v7
+      - name: Set up Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+          cache-dependency-path: backend/package-lock.json
+      - name: Install dependencies
+        run: npm ci --no-audit --no-fund
+      - name: Run unit tests
+        run: npm run test:unit
+
+  test-integration:
+    name: Test — integration (backend)
+    needs: test-unit
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: backend
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v7
+      - name: Set up Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+          cache-dependency-path: backend/package-lock.json
+      - name: Install dependencies
+        run: npm ci --no-audit --no-fund
+      - name: Run integration tests
+        run: npm run test:integration
+
+  coverage:
+    name: Test — coverage report (backend)
+    needs: test-integration
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: backend
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v7
+      - name: Set up Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+          cache-dependency-path: backend/package-lock.json
+      - name: Install dependencies
+        run: npm ci --no-audit --no-fund
+      # Fails the pipeline when the TEST-01 thresholds from
+      # docs/contrat-qualite.md are no longer met.
+      - name: Run all tests with coverage
+        run: npm run test:coverage
+      - name: Upload coverage report
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: backend-coverage
+          path: backend/coverage/
+          if-no-files-found: warn
+
+  # ---------------------------------------------------------------------------
+  # Stage 3 — Static analysis
+  # ---------------------------------------------------------------------------
+  static-analysis:
+    name: Static analysis — phase 2 measurements
+    needs: coverage
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v7
+        with:
+          # Gitleaks (SE-01) scans the full history reachable from all refs.
+          fetch-depth: 0
+      - name: Allow SonarQube to start on the runner
+        run: sudo sysctl -w vm.max_map_count=262144
+      # The ZAP and SonarScanner images run as unprivileged users, while the
+      # checkout that owns the bind-mounted output directory belongs to the
+      # runner user. Without this, both fail with EACCES when they replace the
+      # committed artefacts. Docker Desktop on Windows hides the problem
+      # because its bind mounts are permissive.
+      - name: Make the measurement output directory writable
+        run: chmod -R a+rwX docs/mesures/v0/security
+      # Runs the same single command as the local workflow: it builds the
+      # backend and frontend images, starts MongoDB, the stack and the
+      # security tools, then writes docs/mesures/v0/measurements.json.
+      - name: Run the phase 2 measurement suite
+        id: measure
+        continue-on-error: true
+        env:
+          MEASUREMENT_TEST_EMAIL: ${{ secrets.MEASUREMENT_TEST_EMAIL }}
+          MEASUREMENT_TEST_PASSWORD: ${{ secrets.MEASUREMENT_TEST_PASSWORD }}
+          MEASUREMENT_SUPERVISOR_EMAIL: ${{ secrets.MEASUREMENT_SUPERVISOR_EMAIL }}
+          MEASUREMENT_SUPERVISOR_PASSWORD: ${{ secrets.MEASUREMENT_SUPERVISOR_PASSWORD }}
+          MEASUREMENT_SUPERVISOR2_EMAIL: ${{ secrets.MEASUREMENT_SUPERVISOR2_EMAIL }}
+          MEASUREMENT_SUPERVISOR2_PASSWORD: ${{ secrets.MEASUREMENT_SUPERVISOR2_PASSWORD }}
+        run: docker compose --profile measure run --build --rm analyse
+      - name: Show measurement service logs
+        if: steps.measure.outcome == 'failure'
+        run: docker compose --profile measure logs --no-color --tail 400
+      - name: Propagate the measurement failure
+        if: steps.measure.outcome == 'failure'
+        run: exit 1
+      - name: Summarize the measurement report
+        if: always()
+        run: |
+          jq '{status: .run.status, total: .progress.total, counts: .progress.counts}' \
+            docs/mesures/v0/measurements.json
+      - name: Upload the measurement report
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: phase2-measurements
+          path: |
+            docs/mesures/v0/measurements.json
+            docs/mesures/v0/security/
+          if-no-files-found: warn
+
+  # ---------------------------------------------------------------------------
+  # Stage 4 — Publish
+  # ---------------------------------------------------------------------------
+  publish-build:
+    name: Publish — build artifacts
+    needs: [build-backend, build-frontend, coverage, static-analysis]
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Download build outputs
+        uses: actions/download-artifact@v8
+        with:
+          pattern: "*-dist"
+          path: artifacts
+      - name: Bundle the release
+        run: |
+          set -euo pipefail
+          mkdir -p release
+          cp -r artifacts/backend-dist release/backend
+          cp -r artifacts/frontend-dist release/frontend
+          tar -czf "release/pfe-manager-${GITHUB_SHA::12}.tar.gz" -C release backend frontend
+          ls -lh release
+      - name: Upload the release bundle
+        uses: actions/upload-artifact@v7
+        with:
+          name: build-artifacts
+          path: release/*.tar.gz
+          if-no-files-found: error
+          retention-days: 14
