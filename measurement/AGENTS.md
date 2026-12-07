@@ -185,6 +185,7 @@ Checklist before declaring done:
 - `SE-10` uploads a minimal PDF through the real multipart endpoint, re-reads the served file with the test user token, checks the `Content-Disposition` / `X-Content-Type-Options` headers, then deletes the report record and the stored file.
 - `SE-19` creates throwaway tasks through the real task endpoints and drives the status transitions (`TODO -> DONE`, `TODO -> INPROGRESS`, `INPROGRESS -> TODO`); illegal transitions must be refused, the legal one is the witness.
 - `SE-20` creates a task whose title carries a `<script>` payload, generates the real global HTML report and looks for the raw or the escaped payload in the response.
+- `SE-03`, `SE-05`, `SE-07`, `SE-08`, `SE-10`, `SE-11`, `SE-18`, `SE-19`, `SE-20`, `SE-22` and `SE-26` report `skipped`, not `error`, when `MEASUREMENT_TEST_*` accounts or the seeded project/sprint/user story are absent. Missing configuration is a prerequisite gap; a supplied account that fails a check stays `failed` or `error`. This keeps the CI static-analysis stage green on a fork without the measurement secrets, while the report states exactly which rows could not run.
 
 ## Human measures and unmeasurable tools
 
