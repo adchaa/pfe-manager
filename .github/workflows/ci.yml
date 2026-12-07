@@ -236,57 +236,15 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
+      - name: Check out the gate script
+        uses: actions/checkout@v7
       - name: Download the phase 2 report
         uses: actions/download-artifact@v8
         with:
           name: phase2-measurements
           path: phase2
       - name: Enforce the security controls
-        run: |
-          set -euo pipefail
-          report=phase2/measurements.json
-          if [ ! -f "$report" ]; then
-            echo "::error::phase2-measurements artifact is missing; the security gate cannot be evaluated"
-            exit 1
-          fi
-          python3 - "$report" <<'PY'
-          import json
-          import sys
-
-          # Fails the pipeline when these measurements are not green.
-          BLOCKING = ("SE-14",)
-          # Reported only; move an ID to BLOCKING once its measurement is green.
-          #   SE-01 -> history purge (last step of the project)
-          #   SE-15 -> container images (action 1 / 4.4)
-          #   SE-29 -> non-root containers (action 1 / 4.4)
-          REPORT_ONLY = ("SE-01", "SE-15", "SE-29")
-
-          with open(sys.argv[1], encoding="utf-8") as handle:
-              report = json.load(handle)
-
-          statuses = {item["id"]: item for item in report["measurements"]}
-          failures = []
-
-          for identifier in BLOCKING:
-              item = statuses.get(identifier)
-              if item is None:
-                  print(f"::error::{identifier} is missing from the report")
-                  failures.append(identifier)
-              elif item["status"] != "passed":
-                  print(f"::error::{identifier} {item['status']}: {item.get('name')}")
-                  failures.append(identifier)
-
-          for identifier in REPORT_ONLY:
-              item = statuses.get(identifier)
-              if item is None:
-                  print(f"::warning::{identifier} is missing from the report")
-              elif item["status"] != "passed":
-                  print(f"::warning::{identifier} {item['status']} (report only): {item.get('name')}")
-
-          if failures:
-              sys.exit(1)
-          print("Security gate passed: " + ", ".join(BLOCKING))
-          PY
+        run: python3 measurement/gate.py phase2/measurements.json
   # ---------------------------------------------------------------------------
   # Stage 5 — Publish
   # ---------------------------------------------------------------------------
