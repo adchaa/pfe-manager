@@ -1,4 +1,4 @@
-import { useForm } from "react-hook-form"
+import { useForm, type Resolver } from "react-hook-form"
 import { zodResolver } from "@hookform/resolvers/zod"
 import { useEffect } from "react"
 
@@ -16,6 +16,7 @@ import { Textarea } from "@/components/ui/textarea"
 
 import { createTaskSchema, updateTaskSchema } from "@/schemas/tasks.schema"
 import type { Task } from "@/types/task.types"
+import { populatedUser, refId } from "@/lib/populated"
 import { toast } from "sonner"
 import projectService from "@/services/project.service"
 
@@ -47,16 +48,13 @@ export function TaskForm({
   const form = useForm<TaskFormValues>({
     resolver: zodResolver(
       isEditing ? updateTaskSchema : createTaskSchema,
-    ) as any,
+    ) as Resolver<TaskFormValues>,
     defaultValues: {
       title: task?.title || "",
       description: task?.description || "",
-      userStoryId:
-        typeof task?.userStoryId === "object"
-          ? (task.userStoryId as any)._id
-          : task?.userStoryId || userStoryId,
+      userStoryId: refId(task?.userStoryId) || userStoryId,
       estimatedHours: task?.estimatedHours || 0,
-      supervisorEmail: (task?.assignedId as any)?.email || "",
+      supervisorEmail: populatedUser(task?.assignedId)?.email || "",
     },
   })
 
@@ -65,12 +63,9 @@ export function TaskForm({
       form.reset({
         title: task.title || "",
         description: task.description || "",
-        userStoryId:
-          typeof task.userStoryId === "object"
-            ? (task.userStoryId as any)._id
-            : task.userStoryId,
+        userStoryId: refId(task.userStoryId) ?? "",
         estimatedHours: task.estimatedHours || 0,
-        supervisorEmail: (task.assignedId as any)?.email || "",
+        supervisorEmail: populatedUser(task.assignedId)?.email || "",
       })
     }
   }, [task, form])
@@ -92,7 +87,7 @@ export function TaskForm({
       }
 
       await onSubmit(data)
-    } catch (err) {
+    } catch {
       form.setError("supervisorEmail", {
         type: "manual",
         message: "User not found or connection error.",
