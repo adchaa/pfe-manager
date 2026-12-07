@@ -1,0 +1,4 @@
+﻿backend@1.0.0 C:\Users\MSI\Desktop\qualite projet\pfe-manager\backend
+`-- jsonwebtoken@9.0.2
+  `-- jws@3.2.3
+
