@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react"
+import { useState } from "react"
 
 import { Button } from "@/components/ui/button"
 import {
@@ -26,11 +26,14 @@ export function ValidationDialog({
 }: ValidationDialogProps) {
   const [note, setNote] = useState("")
 
-  useEffect(() => {
-    if (open) {
-      setNote("")
-    }
-  }, [open, status])
+  // Reinitialise la note a chaque ouverture (ou changement de statut) pendant le rendu,
+  // au lieu d'un setState dans un useEffect qui provoque un rendu en cascade
+  const resetKey = `${open}-${status}`
+  const [lastResetKey, setLastResetKey] = useState(resetKey)
+  if (resetKey !== lastResetKey) {
+    setLastResetKey(resetKey)
+    if (open) setNote("")
+  }
 
   const isRejected = status === ValidationStatus.REJECTED
 

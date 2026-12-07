@@ -20,21 +20,13 @@ class SprintService {
   }
 
   async createSprint(data: CreateSprintDto): Promise<Sprint> {
-    try {
-      const response = await api.post<SprintResponse>("/sprints", data)
-      return response.data.data
-    } catch (error: any) {
-      throw error
-    }
+    const response = await api.post<SprintResponse>("/sprints", data)
+    return response.data.data
   }
 
   async updateSprint(id: string, data: UpdateSprintDto): Promise<Sprint> {
-    try {
-      const response = await api.put<SprintResponse>(`/sprints/${id}`, data)
-      return response.data.data
-    } catch (error: any) {
-      throw error
-    }
+    const response = await api.put<SprintResponse>(`/sprints/${id}`, data)
+    return response.data.data
   }
 
   async deleteSprint(id: string): Promise<DeleteSprintResponse> {

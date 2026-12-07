@@ -10,7 +10,7 @@ interface ProgressCardProps {
   color?: string;
 }
 
-export function ProgressCard({ title, value, total, percentage, color }: ProgressCardProps) {
+export function ProgressCard({ title, value, total, percentage }: ProgressCardProps) {
   return (
     <Card>
       <CardHeader className="pb-2">

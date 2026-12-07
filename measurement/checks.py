@@ -11,7 +11,7 @@ import urllib.error
 import urllib.request
 from pathlib import Path
 
-from .core import MeasurementContext, MeasurementResult, measurement, result
+from .core import MeasurementContext, MeasurementResult, measure_run, measurement, result
 
 
 def command(
@@ -349,7 +349,7 @@ def code_size_iso5055(context: MeasurementContext) -> MeasurementResult:
 @measurement
 def sonar_iso5055(context: MeasurementContext) -> MeasurementResult:
     """CODE-02: Count SonarQube issues matched to ISO 5055 CWEs by characteristic."""
-    artifact = "docs/mesures/v0/security/sonarqube.json"
+    artifact = f"docs/mesures/{measure_run()}/security/sonarqube.json"
     try:
         report = json.loads((context.root / artifact).read_text(encoding="utf-8"))
         standard = json.loads(

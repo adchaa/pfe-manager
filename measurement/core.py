@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import os
+import re
 from dataclasses import asdict, dataclass
 from pathlib import Path
 from typing import Callable
@@ -66,3 +68,13 @@ def result(
         tool=tool,
         command=command,
     )
+
+
+def measure_run() -> str:
+    """Nom de la campagne de mesure : docs/mesures/<MEASURE_RUN>/ (v0 par défaut).
+
+    Lu au moment de la mesure (jamais à l'import). Seuls lettres, chiffres, '.', '_'
+    et '-' sont acceptés, pour qu'aucune valeur ne sorte de docs/mesures/.
+    """
+    run = os.environ.get("MEASURE_RUN", "").strip() or "v0"
+    return run if re.fullmatch(r"[A-Za-z0-9._-]+", run) and run not in (".", "..") else "v0"

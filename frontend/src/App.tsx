@@ -1,7 +1,6 @@
 import { BrowserRouter as Router, Routes, Route } from "react-router-dom"
 import LoginPage from "@/pages/login"
 import SignupPage from "@/pages/signup"
-import HomePage from "@/pages/index"
 import SprintsPage from "@/pages/sprints/SprintsPage"
 
 import { AuthGuard } from "@/components/auth-guard"

@@ -8,6 +8,7 @@ import { Progress } from "@/components/ui/progress";
 import { useNavigate } from "react-router-dom";
 import authService from "@/services/auth.service";
 import type { GlobalReport, TeamMember } from "@/types/htmlreport.types";
+import type { Project } from "@/types/project.types";
 import { StatusDistribution } from "./status-distribution";
 import { TimelineView } from "./TimelineDisplay";
 import { SprintsSummary } from "./sprints-summary";
@@ -19,7 +20,7 @@ interface GlobalReportViewProps {
   report?: GlobalReport;
   isLoading: boolean;
   error: Error | null;
-  project?: any;
+  project?: Pick<Project, "title">;
 }
 
 export function GlobalReportView({ report, isLoading, error, project }: GlobalReportViewProps) {
@@ -27,11 +28,11 @@ export function GlobalReportView({ report, isLoading, error, project }: GlobalRe
 
   const handleLogout = () => {
     authService.logout();
-    navigate("/login");
+    void navigate("/login");
   };
 
   const handleBack = () => {
-    navigate("/projects");
+    void navigate("/projects");
   };
 
   if (isLoading) {

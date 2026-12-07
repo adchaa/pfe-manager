@@ -45,7 +45,7 @@ const getActorName = (event: TimelineEvent): string => {
 };
 
 export function ActivityItem({ event }: ActivityItemProps) {
-  const { icon: Icon, color, label } = getActivityConfig(event.type);
+  const { icon: Icon, color } = getActivityConfig(event.type);
   const message = getActivityMessage(event);
   const actor = getActorName(event);
 

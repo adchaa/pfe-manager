@@ -1,4 +1,3 @@
-import { useState, useEffect } from "react";
 import { useSearchParams, useNavigate } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
 import { AlertCircle, Loader2 } from "lucide-react";
@@ -20,11 +19,8 @@ export default function HtmlReportsPage() {
   const projectIdFromUrl = searchParams.get("projectId");
   const sprintIdFromUrl = searchParams.get("sprintId");
 
-  const [isSprintReport, setIsSprintReport] = useState<boolean>(false);
-
-  useEffect(() => {
-    setIsSprintReport(!!sprintIdFromUrl);
-  }, [sprintIdFromUrl]);
+  // Valeur derivee de l'URL : pas besoin d'un state synchronise par useEffect
+  const isSprintReport = !!sprintIdFromUrl;
 
   const {
     data: project,
@@ -167,9 +163,9 @@ export default function HtmlReportsPage() {
       showBackButton
       onBack={() => {
         if (!isSprintReport) {
-          navigate("/projects");
+          void navigate("/projects");
         } else {
-          navigate(-1);
+          void navigate(-1);
         }
       }}
     >

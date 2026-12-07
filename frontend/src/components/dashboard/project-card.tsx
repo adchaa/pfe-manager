@@ -1,7 +1,6 @@
 // src/components/projects/project-card.tsx
-import React from "react";
 import { Link } from "react-router-dom";
-import { Calendar, Eye, Edit, Archive, Trash2, Users, GitBranch, CheckCircle2, FileText, CalendarDays } from "lucide-react";
+import { Calendar, Eye, Edit, Archive, Trash2, Users, FileText, CalendarDays } from "lucide-react";
 import { format } from "date-fns";
 
 import { Button } from "@/components/ui/button";
