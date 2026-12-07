@@ -152,7 +152,7 @@ export default function ProjectsList() {
     return (
       <AppLayout title="Projects" subtitle="Loading projects...">
         <div className="flex items-center justify-center h-64">
-          <div className="text-gray-400">Loading projects...</div>
+          <div className="text-muted-foreground">Loading projects...</div>
         </div>
       </AppLayout>
     )
@@ -186,7 +186,7 @@ export default function ProjectsList() {
       {/* Project Cards */}
       <div className="space-y-3">
         {projects?.length === 0 && (
-          <div className="text-center py-16 text-gray-400 text-sm">
+          <div className="text-center py-16 text-muted-foreground text-sm">
             No projects yet. Create your first project!
           </div>
         )}

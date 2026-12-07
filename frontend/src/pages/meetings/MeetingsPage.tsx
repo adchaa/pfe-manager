@@ -182,7 +182,7 @@ export default function MeetingsPage() {
   //   return (
   //     <div className="container mx-auto py-8 px-4 max-w-5xl">
   //       <div className="flex items-center justify-center h-64">
-  //         <Loader2 className="h-8 w-8 animate-spin text-gray-400" />
+  //         <Loader2 className="h-8 w-8 animate-spin text-muted-foreground" />
   //       </div>
   //     </div>
   //   )
@@ -192,8 +192,8 @@ export default function MeetingsPage() {
     return (
       <AppLayout title="Meetings" subtitle="Loading your data...">
         <div className="flex items-center justify-center h-96">
-          <Loader2 className="h-8 w-8 animate-spin text-gray-400" />
-          <span className="ml-2 text-gray-400">Loading Meetings...</span>
+          <Loader2 className="h-8 w-8 animate-spin text-muted-foreground" />
+          <span className="ml-2 text-muted-foreground">Loading Meetings...</span>
         </div>
       </AppLayout>
     )

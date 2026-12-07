@@ -114,7 +114,7 @@ export function ProjectCard({
         {/* Équipe */}
         <div className="space-y-2">
           <div className="flex items-center gap-2">
-            <Users className="h-3.5 w-3.5 text-gray-400" />
+            <Users className="h-3.5 w-3.5 text-muted-foreground" />
             <span className="text-xs font-medium text-gray-600">Team</span>
           </div>
           <div className="grid grid-cols-2 gap-2">
@@ -128,7 +128,7 @@ export function ProjectCard({
                 <p className="text-xs font-medium text-gray-700 truncate">
                   {project.academicSupervisor.firstName} {project.academicSupervisor.lastName}
                 </p>
-                <p className="text-[10px] text-gray-400">Academic</p>
+                <p className="text-[10px] text-muted-foreground">Academic</p>
               </div>
             </div>
             <div className="flex items-center gap-2">
@@ -141,7 +141,7 @@ export function ProjectCard({
                 <p className="text-xs font-medium text-gray-700 truncate">
                   {project.companySupervisor.firstName} {project.companySupervisor.lastName}
                 </p>
-                <p className="text-[10px] text-gray-400">Company</p>
+                <p className="text-[10px] text-muted-foreground">Company</p>
               </div>
             </div>
           </div>
@@ -155,7 +155,7 @@ export function ProjectCard({
               <p className="text-xs font-medium text-gray-700">
                 {project.student.firstName} {project.student.lastName}
               </p>
-              <p className="text-[10px] text-gray-400">Student</p>
+              <p className="text-[10px] text-muted-foreground">Student</p>
             </div>
           </div>
         </div>

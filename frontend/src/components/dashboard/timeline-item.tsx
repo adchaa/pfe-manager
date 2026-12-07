@@ -61,7 +61,7 @@ export function TimelineItem({ event }: TimelineItemProps) {
       <div className="flex-1 pb-4">
         <div className="flex items-center justify-between">
           <p className="text-sm font-medium text-gray-900">{message}</p>
-          <time className="text-xs text-gray-400">
+          <time className="text-xs text-muted-foreground">
             {format(new Date(event.date), "dd MMM yyyy")}
           </time>
         </div>
@@ -71,7 +71,7 @@ export function TimelineItem({ event }: TimelineItemProps) {
           </p>
         )}
         {event.notes && (
-          <p className="text-xs text-gray-400 mt-1 italic">"{event.notes}"</p>
+          <p className="text-xs text-muted-foreground mt-1 italic">"{event.notes}"</p>
         )}
       </div>
     </div>

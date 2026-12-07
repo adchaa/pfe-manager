@@ -141,8 +141,8 @@ export default function SprintsPage() {
     return (
       <AppLayout title="Sprints" subtitle="Loading project...">
         <div className="flex items-center justify-center h-64">
-          <Loader2 className="h-8 w-8 animate-spin text-gray-400" />
-          <span className="ml-2 text-gray-400">Loading project...</span>
+          <Loader2 className="h-8 w-8 animate-spin text-muted-foreground" />
+          <span className="ml-2 text-muted-foreground">Loading project...</span>
         </div>
       </AppLayout>
     )

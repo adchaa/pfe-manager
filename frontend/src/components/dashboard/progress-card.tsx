@@ -22,7 +22,7 @@ export function ProgressCard({ title, value, total, percentage }: ProgressCardPr
           <p className="text-sm text-gray-500">of {total}</p>
         </div>
         <Progress value={percentage} className="mt-2" />
-        <p className="text-xs text-gray-400 mt-2">{percentage}% completed</p>
+        <p className="text-xs text-muted-foreground mt-2">{percentage}% completed</p>
       </CardContent>
     </Card>
   );

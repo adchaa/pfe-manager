@@ -115,7 +115,7 @@ export function AppLayout({
             <p className="text-sm font-semibold text-gray-900 truncate">
               {currentUser?.firstName} {currentUser?.lastName}
             </p>
-            <p className="text-xs text-gray-400 truncate">{currentUser?.email}</p>
+            <p className="text-xs text-muted-foreground truncate">{currentUser?.email}</p>
             <span className="inline-block mt-0.5 text-xs font-medium text-indigo-600 bg-indigo-50 px-2 py-0.5 rounded-full">
               {currentUser?.role}
             </span>
@@ -140,7 +140,7 @@ export function AppLayout({
                 <Icon className="w-4 h-4" />
                 {label}
               </div>
-              <ChevronRight className={`w-3.5 h-3.5 ${isActive(path) ? "text-white/60" : "text-gray-400"}`} />
+              <ChevronRight className={`w-3.5 h-3.5 ${isActive(path) ? "text-white/60" : "text-muted-foreground"}`} />
             </button>
           ))}
         </nav>

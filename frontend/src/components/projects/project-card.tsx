@@ -47,10 +47,10 @@ export function ProjectCard({
           </div>
 
           {project.description && (
-            <p className="text-sm text-gray-400 line-clamp-2">{project.description}</p>
+            <p className="text-sm text-muted-foreground line-clamp-2">{project.description}</p>
           )}
 
-          <div className="flex items-center gap-1 text-sm text-gray-400 mt-2">
+          <div className="flex items-center gap-1 text-sm text-muted-foreground mt-2">
             <Calendar className="w-4 h-4" />
             {new Date(project.startDate).toLocaleDateString("en-GB", {
               day: "numeric",

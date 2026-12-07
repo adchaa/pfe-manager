@@ -234,7 +234,7 @@ function SprintValidationStats({ statistics }: { statistics: SprintReport['stati
       <div className="bg-yellow-50 p-4 rounded-lg">
         <div className="flex items-center gap-2">
           <AlertCircle className="h-5 w-5 text-yellow-600" />
-          <p className="text-sm text-yellow-600 font-medium">Pending Validations</p>
+          <p className="text-sm text-yellow-800 font-medium">Pending Validations</p>
         </div>
         <p className="text-2xl font-bold mt-2">{statistics.pendingValidations}</p>
       </div>

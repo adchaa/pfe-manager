@@ -88,7 +88,7 @@ export function ReportForm({ onSubmit, onCancel, isPending, error }: ReportFormP
               className="border-2 border-dashed rounded-lg p-6 flex flex-col items-center gap-2 cursor-pointer hover:border-primary transition-colors"
               onClick={() => fileInputRef.current?.click()}
             >
-              <Upload className="h-8 w-8 text-gray-400" />
+              <Upload className="h-8 w-8 text-muted-foreground" />
               <p className="text-sm text-gray-500">Click to select a PDF file</p>
               <input
                 ref={fileInputRef}
@@ -106,7 +106,7 @@ export function ReportForm({ onSubmit, onCancel, isPending, error }: ReportFormP
               <button
                 type="button"
                 onClick={handleRemoveFile}
-                className="ml-2 text-gray-400 hover:text-red-500 transition-colors"
+                className="ml-2 text-muted-foreground hover:text-red-500 transition-colors"
                 title="Remove file"
               >
                 <X className="h-4 w-4" />

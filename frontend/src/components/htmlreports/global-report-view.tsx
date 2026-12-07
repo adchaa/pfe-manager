@@ -346,7 +346,7 @@ function GlobalMetricsCards({
         </p>
       </div>
       <div className="bg-yellow-50 p-4 rounded-lg">
-        <p className="text-sm text-yellow-600 font-medium">
+          <p className="text-sm text-yellow-800 font-medium">
           Pending Validations
         </p>
         <p className="text-2xl font-bold">{stats.pendingValidations}</p>

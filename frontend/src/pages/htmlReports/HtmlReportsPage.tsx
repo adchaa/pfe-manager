@@ -109,8 +109,8 @@ export default function HtmlReportsPage() {
     return (
       <AppLayout title="Loading..." showBackButton onBack={() => navigate("/projects")}>
         <div className="flex items-center justify-center h-64">
-          <Loader2 className="h-8 w-8 animate-spin text-gray-400" />
-          <span className="ml-2 text-gray-400">Loading project...</span>
+          <Loader2 className="h-8 w-8 animate-spin text-muted-foreground" />
+          <span className="ml-2 text-muted-foreground">Loading project...</span>
         </div>
       </AppLayout>
     );
@@ -137,8 +137,8 @@ export default function HtmlReportsPage() {
     return (
       <AppLayout title="Loading Sprints..." showBackButton onBack={() => navigate(-1)}>
         <div className="flex items-center justify-center h-64">
-          <Loader2 className="h-8 w-8 animate-spin text-gray-400" />
-          <span className="ml-2 text-gray-400">Loading sprints...</span>
+          <Loader2 className="h-8 w-8 animate-spin text-muted-foreground" />
+          <span className="ml-2 text-muted-foreground">Loading sprints...</span>
         </div>
       </AppLayout>
     );

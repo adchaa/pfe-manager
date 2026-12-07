@@ -421,7 +421,7 @@ export default function TasksPage() {
               <p className="text-gray-500 font-medium">
                 No tasks found for this story.
               </p>
-              <p className="text-sm text-gray-400">
+              <p className="text-sm text-muted-foreground">
                 Click "Add New Task" to get started.
               </p>
             </div>

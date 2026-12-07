@@ -11,7 +11,7 @@ export function ReportEmptyState({ isStudent, onUpload }: ReportEmptyStateProps)
   return (
     <Card>
       <CardContent className="flex flex-col items-center justify-center py-12">
-        <FileText className="h-12 w-12 text-gray-400 mb-4" />
+        <FileText className="h-12 w-12 text-muted-foreground mb-4" />
         <p className="text-gray-500 mb-4">No reports uploaded yet</p>
         {isStudent && (
           <Button variant="outline" onClick={onUpload}>
