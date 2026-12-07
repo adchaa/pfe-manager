@@ -11,6 +11,14 @@ const errors = {
     code: 3002,
     message: "Bad request",
   },
+  PAYLOAD_TOO_LARGE: {
+    code: 3003,
+    message: "Request body too large",
+  },
+  MALFORMED_JSON: {
+    code: 3004,
+    message: "Malformed JSON body",
+  },
   AUTH: {
     INVALID_CREDENTIAL: {
       code: 4000,

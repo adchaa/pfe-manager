@@ -6,7 +6,7 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog"
 import { Badge } from "@/components/ui/badge"
-import { Calendar, X } from "lucide-react"
+import { Calendar } from "lucide-react"
 import { format } from "date-fns"
 import type { Sprint } from "@/types/sprint.types"
 import { SprintStatus } from "@/types/enums"

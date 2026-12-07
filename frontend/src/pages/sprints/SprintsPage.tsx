@@ -32,12 +32,11 @@ import { SprintForm } from "@/components/sprints/sprint-form"
 import { SprintCard } from "@/components/sprints/sprint-card"
 import { SprintHeader } from "@/components/sprints/sprint-header"
 import { SprintEmptyState } from "@/components/sprints/sprint-empty-state"
-import { SprintActions } from "@/components/sprints/sprint-actions"
 import { SprintDetailsDialog } from "@/components/sprints/sprint-details-dialog"
 import { ProjectDetailsDialog } from "@/components/projects/project-details-dialog"
 import { extractErrorMessage } from "@/lib/error"
 import { SprintStatus, UserRole } from "@/types/enums"
-import type { Sprint } from "@/types/sprint.types"
+import type { CreateSprintDto, Sprint, UpdateSprintDto } from "@/types/sprint.types"
 import type { Project } from "@/types/project.types"
 
 export default function SprintsPage() {
@@ -80,28 +79,28 @@ export default function SprintsPage() {
 
   const createSprint = useMutation({
     mutationFn: sprintService.createSprint,
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ["sprints", project?._id] })
+    onSuccess: async () => {
+      await queryClient.invalidateQueries({ queryKey: ["sprints", project?._id] })
       setIsCreateDialogOpen(false)
       setCreateError(null)
     },
-    onError: (err: any) => {
-      setCreateError(err.response?.data?.message || "Error creating sprint")
+    onError: (err) => {
+      setCreateError(extractErrorMessage(err) || "Error creating sprint")
     },
   })
 
   const updateSprint = useMutation({
-    mutationFn: ({ id, data }: { id: string; data: any }) => sprintService.updateSprint(id, data),
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ["sprints", project?._id] })
+    mutationFn: ({ id, data }: { id: string; data: UpdateSprintDto }) => sprintService.updateSprint(id, data),
+    onSuccess: async () => {
+      await queryClient.invalidateQueries({ queryKey: ["sprints", project?._id] })
       setEditingSprint(null)
     },
   })
 
   const deleteSprint = useMutation({
     mutationFn: sprintService.deleteSprint,
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ["sprints", project?._id] })
+    onSuccess: async () => {
+      await queryClient.invalidateQueries({ queryKey: ["sprints", project?._id] })
       setDeletingSprint(null)
     },
   })
@@ -112,8 +111,8 @@ export default function SprintsPage() {
     onMutate: ({ id }) => {
       setUpdatingStatusId(id)
     },
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ["sprints", project?._id] })
+    onSuccess: async () => {
+      await queryClient.invalidateQueries({ queryKey: ["sprints", project?._id] })
     },
     onSettled: () => {
       setUpdatingStatusId(null)
@@ -121,11 +120,11 @@ export default function SprintsPage() {
   })
 
   const handleGenerateSprintReport = (sprintId: string) => {
-    navigate(`/html-reports?projectId=${project?._id}&sprintId=${sprintId}`)
+    void navigate(`/html-reports?projectId=${project?._id}&sprintId=${sprintId}`)
   }
 
   const handleManageMeetings = () => {
-    navigate(`/meetings?projectId=${project?._id}`)
+    void navigate(`/meetings?projectId=${project?._id}`)
   }
 
   const actionButton = isStudent && (
@@ -268,7 +267,7 @@ export default function SprintsPage() {
           )}
           <SprintForm
             projectId={project._id}
-            onSubmit={(data) => createSprint.mutate(data as any)}
+            onSubmit={(data) => createSprint.mutate(data as CreateSprintDto)}
             onCancel={() => {
               setIsCreateDialogOpen(false)
               setCreateError(null)

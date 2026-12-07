@@ -9,6 +9,8 @@ import { Progress } from "@/components/ui/progress";
 import { useNavigate } from "react-router-dom";
 import authService from "@/services/auth.service";
 import type { SprintReport } from "@/types/htmlreport.types";
+import type { Project } from "@/types/project.types";
+import type { Sprint } from "@/types/sprint.types";
 import { StatusDistribution } from "./status-distribution";
 import { UserStoryList } from "./user-story-list";
 import { TaskHistory } from "./task-history";
@@ -17,8 +19,8 @@ interface SprintReportViewProps {
   report?: SprintReport;
   isLoading: boolean;
   error: Error | null;
-  project?: any;
-  selectedSprint?: any;
+  project?: Pick<Project, "_id">;
+  selectedSprint?: Pick<Sprint, "title" | "order">;
 }
 
 export function SprintReportView({ report, isLoading, error, project, selectedSprint }: SprintReportViewProps) {
@@ -26,11 +28,11 @@ export function SprintReportView({ report, isLoading, error, project, selectedSp
 
   const handleLogout = () => {
     authService.logout();
-    navigate("/login");
+    void navigate("/login");
   };
 
   const handleBack = () => {
-    navigate(`/sprints?projectId=${project?._id}`);
+    void navigate(`/sprints?projectId=${project?._id}`);
   };
 
   if (isLoading) {

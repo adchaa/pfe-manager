@@ -51,7 +51,7 @@ export default function ReportsPage() {
     mutationFn: ({ file, notes }: { file: File; notes?: string }) =>
       reportService.uploadReport(file, notes),
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ["reports"] })
+      void queryClient.invalidateQueries({ queryKey: ["reports"] })
       setUploadOpen(false)
     },
   })
@@ -60,7 +60,7 @@ export default function ReportsPage() {
     mutationFn: ({ reportId, data }: { reportId: string; data: TUpdateReportSchema }) =>
       reportService.updateReport(reportId, data),
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ["reports"] })
+      void queryClient.invalidateQueries({ queryKey: ["reports"] })
       setEditReport(null)
     },
   })
@@ -68,7 +68,7 @@ export default function ReportsPage() {
   const deleteMutation = useMutation({
     mutationFn: (reportId: string) => reportService.deleteReport(reportId),
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ["reports"] })
+      void queryClient.invalidateQueries({ queryKey: ["reports"] })
       setDeletingReport(null)
     },
   })

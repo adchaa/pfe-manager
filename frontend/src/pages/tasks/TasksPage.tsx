@@ -4,12 +4,10 @@ import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query"
 import {
   AlertCircle,
   Loader2,
-  ArrowLeft,
   Target,
   Calendar,
   Clock,
   Plus,
-  LogOut,
 } from "lucide-react"
 
 import { Button } from "@/components/ui/button"
@@ -48,9 +46,10 @@ import { TaskStatus, ValidationStatus } from "@/types/enums"
 import type { CreateTaskDto, Task, UpdateTaskDto } from "@/types/task.types"
 import type { CreateValidationDto } from "@/types/validation.types"
 import { toast } from "sonner"
-import authService, { useAuthPermissions } from "@/services/auth.service"
+import { useAuthPermissions } from "@/services/auth.service"
 import { AppLayout } from "@/components/layout/app-layout"
 import { extractErrorMessage } from "@/lib/error"
+import { populatedTitle } from "@/lib/populated"
 
 export default function TasksPage() {
   const navigate = useNavigate()
@@ -83,19 +82,22 @@ export default function TasksPage() {
 
   const createTask = useMutation({
     mutationFn: taskService.createTask,
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ["tasks", usIdFromUrl] })
+    // l'erreur est déjà affichée par task-form (toast "User Lookup Failed")
+    meta: { handledLocally: true },
+    onSuccess: async () => {
+      await queryClient.invalidateQueries({ queryKey: ["tasks", usIdFromUrl] })
       setIsCreateDialogOpen(false)
       setCustomError(null)
       toast.success("Task created successfully")
     },
   })
 
+
   const updateTask = useMutation({
     mutationFn: ({ id, data }: { id: string; data: UpdateTaskDto }) =>
       taskService.updateTask(id, data),
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ["tasks", usIdFromUrl] })
+    onSuccess: async () => {
+      await queryClient.invalidateQueries({ queryKey: ["tasks", usIdFromUrl] })
       setEditingTask(null)
       setCustomError(null)
       toast.success("Task updated successfully")
@@ -106,15 +108,16 @@ export default function TasksPage() {
       })
     },
   })
+  
 
   const validationMutation = useMutation({
     mutationFn: (payload: CreateValidationDto) =>
       validationService.createValidation(payload),
-    onSuccess: (_data, variables) => {
-      queryClient.invalidateQueries({ queryKey: ["tasks", usIdFromUrl] })
-      queryClient.invalidateQueries({
-        queryKey: ["task-validations", variables.taskId],
-      })
+    onSuccess: async (_data, variables) => {
+      await Promise.all([
+        queryClient.invalidateQueries({ queryKey: ["tasks", usIdFromUrl] }),
+        queryClient.invalidateQueries({ queryKey: ["task-validations", variables.taskId] }),
+      ])
       toast.success(
         variables.status === ValidationStatus.VALIDATED
           ? "Task validated successfully"
@@ -133,35 +136,31 @@ export default function TasksPage() {
     },
     taskId?: string,
   ) => {
-    try {
-      const user = await projectService.getUserByEmail(values.supervisorEmail)
+    const user = await projectService.getUserByEmail(values.supervisorEmail)
 
-      if (!user || !user._id) {
-        throw new Error("User not found")
-      }
+    if (!user || !user._id) {
+      throw new Error("User not found")
+    }
 
-      const payload: CreateTaskDto = {
-        title: values.title,
-        description: values.description || "",
-        userStoryId: values.userStoryId,
-        estimatedHours: Number(values.estimatedHours),
-        assignedId: user._id,
-      }
+    const payload: CreateTaskDto = {
+      title: values.title,
+      description: values.description || "",
+      userStoryId: values.userStoryId,
+      estimatedHours: Number(values.estimatedHours),
+      assignedId: user._id,
+    }
 
-      if (taskId) {
-        await updateTask.mutateAsync({ id: taskId, data: payload })
-      } else {
-        await createTask.mutateAsync(payload)
-      }
-    } catch (err) {
-      throw err
+    if (taskId) {
+      await updateTask.mutateAsync({ id: taskId, data: payload })
+    } else {
+      await createTask.mutateAsync(payload)
     }
   }
 
-  const deleteTask = useMutation({
+ const deleteTask = useMutation({
     mutationFn: taskService.deleteTask,
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ["tasks", usIdFromUrl] })
+    onSuccess: async () => {
+      await queryClient.invalidateQueries({ queryKey: ["tasks", usIdFromUrl] })
       setDeletingTask(null)
       toast.success("Task deleted successfully")
     },
@@ -180,19 +179,14 @@ export default function TasksPage() {
     onMutate: ({ id }) => {
       setUpdatingStatusId(id)
     },
-    onSuccess: () => {
+    onSuccess: async () => {
       toast.success("Status updated successfully")
-      queryClient.invalidateQueries({ queryKey: ["tasks", usIdFromUrl] })
+      await queryClient.invalidateQueries({ queryKey: ["tasks", usIdFromUrl] })
     },
     onSettled: () => {
       setUpdatingStatusId(null)
     },
   })
-  const handleLogout = () => {
-    authService.logout()
-    navigate("/login")
-  }
-
   const handleValidate = (taskId: string, note?: string) => {
     validationMutation.mutate({
       taskId,
@@ -605,7 +599,7 @@ export default function TasksPage() {
                       Sprint
                     </h4>
                     <p className="font-medium">
-                      {(userStory.sprintId as any)?.title || "Active Sprint"}
+                      {populatedTitle(userStory.sprintId) || "Active Sprint"}
                     </p>
                   </div>
                 </div>

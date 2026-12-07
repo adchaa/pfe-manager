@@ -8,7 +8,6 @@ import {
   type LucideIcon 
 } from "lucide-react";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
-import { Badge } from "@/components/ui/badge";
 import type { TimelineEvent } from "@/types/dashboard.types";
 
 interface TimelineItemProps {
@@ -46,7 +45,7 @@ const getEventMessage = (event: TimelineEvent): string => {
 };
 
 export function TimelineItem({ event }: TimelineItemProps) {
-  const { icon: Icon, color } = getEventIcon(event.type);
+  const { color } = getEventIcon(event.type);
   const message = getEventMessage(event);
   const user = event.plannedBy || event.changedBy || event.validator || event.uploadedBy;
   const initials = user ? `${user.firstName?.[0] || ""}${user.lastName?.[0] || ""}`.toUpperCase() : "?";

@@ -132,12 +132,15 @@ docker compose --profile measure run --build --rm analyse
 
 This starts MongoDB, backend, and frontend, waits for health checks, runs the analyzer, and writes `docs/mesures/v0/measurements.json`. The stack stays up afterwards; stop it with `docker compose down` (add `-v` to drop MongoDB data).
 
-> The Compose command overwrites the committed `v0` baseline. When iterating on a new check, write somewhere else and leave `docs/mesures/v0/measurements.json` untouched. Arguments after the service name override its `command` while keeping the image entrypoint:
+> The Compose command overwrites the committed `v0` baseline. To measure the current code without touching it, set `MEASURE_RUN`: every tool (runner, Semgrep, Trivy, ZAP, SonarQube) then writes to `docs/mesures/<MEASURE_RUN>/` and the checks read their artefacts from there. Without the variable the run is the `v0` baseline, unchanged.
 >
 > ```sh
-> docker compose --profile measure run --build --rm analyse \
->   --root /workspace --output /workspace/docs/mesures/dev/measurements.json
+> MEASURE_RUN=dev docker compose --profile measure run --build --rm analyse
 > ```
+>
+> PowerShell: `$env:MEASURE_RUN = "dev"; docker compose --profile measure run --build --rm analyse; Remove-Item Env:MEASURE_RUN`
+>
+> `measure_run()` in `core.py` reads the variable at measurement time (never at import) and only accepts `[A-Za-z0-9._-]+`, falling back to `v0`, so no value can escape `docs/mesures/`.
 
 Quick local run (tools must be installed; service-dependent checks will report `error`, which is expected without the stack):
 

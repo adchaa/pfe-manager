@@ -1,0 +1,2607 @@
+{
+  "schema_version": "1.0.0",
+  "run": {
+    "status": "completed",
+    "started_at": "2026-12-07T15:36:49+00:00",
+    "completed_at": "2026-12-07T15:40:20+00:00",
+    "commit": "4b1c412afea42063caf291545421b994718d7f1b",
+    "tag": null,
+    "application_worktree_clean": true
+  },
+  "progress": {
+    "total": 53,
+    "completed": 53,
+    "percent": 100.0,
+    "counts": {
+      "passed": 25,
+      "failed": 28,
+      "skipped": 0,
+      "error": 0
+    }
+  },
+  "measurements": [
+    {
+      "id": "STACK-01",
+      "name": "Running frontend, backend API, and API proxy",
+      "status": "passed",
+      "value": {
+        "frontend": {
+          "status_code": 200,
+          "content_type": "text/html",
+          "index_served": true
+        },
+        "backend_api": {
+          "invalid_login_payload_status": 400,
+          "rejected_by_validation": true
+        },
+        "frontend_api_proxy": {
+          "invalid_login_payload_status": 400,
+          "rejected_by_validation": true
+        }
+      },
+      "target": "Frontend 200; backend rejects invalid login payload; same rejection through frontend proxy",
+      "message": "MongoDB readiness is enforced by the Compose health dependency before the analyzer starts.",
+      "family": "Product quality / integration",
+      "tool": "Python HTTP client",
+      "command": "GET /; POST /api/auth/login with {} directly and through frontend proxy"
+    },
+    {
+      "id": "SE-14",
+      "name": "High and critical npm dependency vulnerabilities",
+      "status": "passed",
+      "value": {
+        "high": 0,
+        "critical": 0,
+        "projects": {
+          "backend": {
+            "high": 0,
+            "critical": 0,
+            "status": "passed"
+          },
+          "frontend": {
+            "high": 0,
+            "critical": 0,
+            "status": "passed"
+          }
+        }
+      },
+      "unit": "reported vulnerabilities",
+      "target": "0 high and 0 critical",
+      "message": "Uses each committed lockfile; registry advisories may change between runs.",
+      "family": "Security (ISO/IEC 25010 integrity)",
+      "tool": "npm audit",
+      "command": "npm audit --package-lock-only --audit-level=high --json (backend and frontend)"
+    },
+    {
+      "id": "SE-01",
+      "name": "Secrets in Git history",
+      "status": "failed",
+      "value": {
+        "finding_count": 2,
+        "findings": [
+          {
+            "rule": "generic-api-key",
+            "file": "measurement/sonarqube_scan.py",
+            "line": 150,
+            "commit": "2a4607180906085b1fb5c6bfa22536a239973884"
+          },
+          {
+            "rule": "generic-api-key",
+            "file": "docs/mesures/dev/measurements.json",
+            "line": 1806,
+            "commit": "7d7f529ccb9f416e48ac4151c405165d0e3acdd6"
+          }
+        ]
+      },
+      "unit": "findings",
+      "target": "0 findings across all refs",
+      "message": "Scans Git patches reachable from all refs using Gitleaks default rules; findings are redacted.",
+      "family": "Security (ISO/IEC 25010 confidentiality)",
+      "tool": "Gitleaks",
+      "command": "gitleaks git --log-opts=--all --report-format=json --redact <repository>"
+    },
+    {
+      "id": "WEB-01",
+      "name": "Login journey, accessibility, responsiveness, and LCP",
+      "status": "passed",
+      "value": {
+        "journey": {
+          "passed": true,
+          "login_heading_visible": true,
+          "labeled_email_and_password": true,
+          "submit_button_text": "Login",
+          "invalid_fields_after_empty_submit": 2,
+          "signup_link_present": true
+        },
+        "accessibility": {
+          "ruleset": "axe-core WCAG 2.0/2.1/2.2 A and AA tags",
+          "total_violations": 0,
+          "serious_critical_violations": 0,
+          "findings": []
+        },
+        "responsive": {
+          "viewport_width": 320,
+          "document_width": 320,
+          "horizontal_overflow_320px": false
+        },
+        "performance": {
+          "lcp_ms": 184
+        },
+        "environment": {
+          "browser": "Chromium",
+          "page": "/login",
+          "viewport": "1280x800 then 320x720"
+        }
+      },
+      "target": "Journey passes; 0 serious/critical axe violations; no overflow at 320px; LCP <= 2500ms",
+      "message": "Tests the live frontend container. Protected workflows need a seeded test account and are not covered yet.",
+      "family": "Interaction capability / web quality",
+      "tool": "Playwright + axe-core",
+      "command": "Playwright Chromium against http://frontend"
+    },
+    {
+      "id": "CODE-01",
+      "name": "Taille du code source TypeScript (ISO 5055)",
+      "status": "passed",
+      "value": {
+        "backend": {
+          "files": 78,
+          "lines": 9328
+        },
+        "frontend": {
+          "files": 120,
+          "lines": 12102
+        },
+        "total_files": 198,
+        "total_lines": 21430
+      },
+      "unit": "lignes de code",
+      "target": "~21 300 lignes de code TypeScript (estimation phase Define)",
+      "message": "Mesuré: 21430 lignes de code réparties sur 198 fichiers TypeScript.",
+      "family": "ISO 5055 (Code Size & Architecture)",
+      "tool": "Pathlib line counter",
+      "command": "Line count over backend/src (*.ts) and frontend/src (*.ts, *.tsx)"
+    },
+    {
+      "id": "CODE-02",
+      "name": "SonarQube issues mapped to ISO/IEC 5055",
+      "status": "passed",
+      "value": {
+        "project_key": "quality-project",
+        "language": "TypeScript",
+        "open_sonar_issues": 13,
+        "issues_with_iso5055_cwe": 0,
+        "issues_by_characteristic": {
+          "Security": 0,
+          "Reliability": 0,
+          "Performance Efficiency": 0,
+          "Maintainability": 0
+        },
+        "active_rule_coverage": {
+          "Security": {
+            "standard_cwes": 73,
+            "with_active_sonar_rule": 12
+          },
+          "Reliability": {
+            "standard_cwes": 74,
+            "with_active_sonar_rule": 3
+          },
+          "Performance Efficiency": {
+            "standard_cwes": 18,
+            "with_active_sonar_rule": 0
+          },
+          "Maintainability": {
+            "standard_cwes": 29,
+            "with_active_sonar_rule": 4
+          }
+        },
+        "density_per_kloc": {
+          "Security": 0.0,
+          "Reliability": 0.0,
+          "Performance Efficiency": 0.0,
+          "Maintainability": 0.0
+        }
+      },
+      "unit": "open issues mapped to standard CWEs",
+      "target": "0 open SonarQube issues mapped to ISO/IEC 5055 CWEs",
+      "message": "Partial CWE-based view only: SonarQube is not ISO/IEC 5055 conformant, and a shared CWE does not prove the Sonar rule implements the standard's detection pattern. Active-rule coverage is reported per characteristic.",
+      "family": "ISO 5055 (Security, Reliability, Performance Efficiency, Maintainability)",
+      "tool": "SonarQube Community Build + ISO 5055 CWE mapping",
+      "command": "SonarScanner CLI on backend/src and frontend/src; SonarQube Web API issues and active rules"
+    },
+    {
+      "id": "SE-06",
+      "name": "En-têtes HTTP de sécurité (CSP, nosniff, HSTS)",
+      "status": "failed",
+      "value": {
+        "headers_present": [
+          "X-Powered-By",
+          "Access-Control-Allow-Origin",
+          "Vary",
+          "Access-Control-Allow-Credentials",
+          "Content-Type",
+          "Content-Length",
+          "ETag",
+          "Date",
+          "Connection"
+        ],
+        "nosniff": false,
+        "csp": false
+      },
+      "target": "Présence obligatoire de X-Content-Type-Options et Content-Security-Policy",
+      "message": "Vérifie la mise en place de la protection HTTP (Helmet) sur Express.",
+      "family": "Security (ISO/IEC 25010 confidentiality)",
+      "tool": "HTTP header inspector",
+      "command": "GET http://backend:3000/api/auth/login"
+    },
+    {
+      "id": "SE-21",
+      "name": "Protection des routes privées (Rejet 401)",
+      "status": "passed",
+      "value": {
+        "routes": {
+          "/api/projects": 401,
+          "/api/tasks": 401,
+          "/api/sprints": 401,
+          "/api/meetings": 401,
+          "/api/reports": 401,
+          "/api/dashboard": 401,
+          "/api/validations": 401,
+          "/api/user-stories": 401
+        },
+        "unprotected_count": 0
+      },
+      "target": "100% des routes privées protégées rejettent sans token (401 Unauthorized)",
+      "message": "8/8 routes privées correctement protégées.",
+      "family": "Security (ISO/IEC 25010 authenticity)",
+      "tool": "HTTP route auditor",
+      "command": "GET http://backend:3000/api/* sans en-tête Authorization"
+    },
+    {
+      "id": "DORA-01",
+      "name": "Métriques de processus DevOps (4 indicateurs DORA)",
+      "status": "failed",
+      "value": {
+        "commits_analyzed": 28,
+        "ci_cd_detected": false,
+        "ci_workflow_files": [],
+        "deployment_frequency": {
+          "value": "Manuel / ponctuel (< 1/mois)",
+          "level": "Low"
+        },
+        "lead_time_for_changes": {
+          "value": "307.4h (~12.8 jours)",
+          "hours": 307.4,
+          "level": "Low"
+        },
+        "change_failure_rate": {
+          "value": "50%",
+          "level": "Low"
+        },
+        "mean_time_to_recovery": {
+          "value": "> 24h (manuel)",
+          "level": "Low"
+        },
+        "overall_maturity": "Low"
+      },
+      "target": "Maturité globale High ou Elite (atteinte en phase Improve via CI/CD)",
+      "message": "Calcul automatique : 28 commits analysés, Lead Time = 307.4h (~12.8 jours), CI/CD = Non.",
+      "family": "Process quality / DORA",
+      "tool": "Git Log Analyzer & CI Scanner",
+      "command": "git log --reverse --format=%h|%ct et scan de .github/workflows/"
+    },
+    {
+      "id": "OP-1",
+      "name": "LCP de chaque écran principal",
+      "status": "passed",
+      "value": {
+        "mode": "op1",
+        "authenticated": true,
+        "auth_error": null,
+        "skipped": false,
+        "reason": null,
+        "complete": true,
+        "screen_count": 10,
+        "max_lcp_ms": 192,
+        "screens": [
+          {
+            "name": "login",
+            "path": "/login",
+            "final_path": "/login",
+            "redirected_to_login": false,
+            "lcp_ms": 76,
+            "passed": true
+          },
+          {
+            "name": "signup",
+            "path": "/signup",
+            "final_path": "/signup",
+            "redirected_to_login": false,
+            "lcp_ms": 44,
+            "passed": true
+          },
+          {
+            "name": "dashboard",
+            "path": "/dashboard",
+            "final_path": "/dashboard",
+            "redirected_to_login": false,
+            "lcp_ms": 100,
+            "passed": true
+          },
+          {
+            "name": "projects",
+            "path": "/projects",
+            "final_path": "/projects",
+            "redirected_to_login": false,
+            "lcp_ms": 104,
+            "passed": true
+          },
+          {
+            "name": "reports",
+            "path": "/reports",
+            "final_path": "/reports",
+            "redirected_to_login": false,
+            "lcp_ms": 64,
+            "passed": true
+          },
+          {
+            "name": "sprints",
+            "path": "/sprints?projectId=6b0f44273560e136f6e6af04",
+            "final_path": "/sprints",
+            "redirected_to_login": false,
+            "lcp_ms": 148,
+            "passed": true
+          },
+          {
+            "name": "meetings",
+            "path": "/meetings?projectId=6b0f44273560e136f6e6af04",
+            "final_path": "/meetings",
+            "redirected_to_login": false,
+            "lcp_ms": 92,
+            "passed": true
+          },
+          {
+            "name": "html-reports",
+            "path": "/html-reports?projectId=6b0f44273560e136f6e6af04",
+            "final_path": "/html-reports",
+            "redirected_to_login": false,
+            "lcp_ms": 96,
+            "passed": true
+          },
+          {
+            "name": "user-stories",
+            "path": "/user-stories?sprintId=6b0f44273560e136f6e6af0e",
+            "final_path": "/user-stories",
+            "redirected_to_login": false,
+            "lcp_ms": 100,
+            "passed": true
+          },
+          {
+            "name": "tasks",
+            "path": "/tasks?userStoryId=6b0f44273560e136f6e6af15",
+            "final_path": "/tasks",
+            "redirected_to_login": false,
+            "lcp_ms": 192,
+            "passed": true
+          }
+        ],
+        "passed": true
+      },
+      "unit": "milliseconds",
+      "target": "LCP ≤ 2500 ms sur chaque écran mesuré",
+      "message": "10 écran(s) mesuré(s), LCP maximum = 192 ms. Source : Interaction_Capability_Measurements.xlsx, feuille Measurements.",
+      "family": "Capacité d’interaction / Operability",
+      "tool": "Playwright + PerformanceObserver",
+      "command": "node measurement/interaction_measurement.mjs --only op1"
+    },
+    {
+      "id": "EP-2",
+      "name": "Champs requis avec erreur inline liée au champ",
+      "status": "passed",
+      "value": {
+        "mode": "ep2",
+        "authenticated": true,
+        "auth_error": null,
+        "skipped": false,
+        "reason": null,
+        "complete": true,
+        "forms": [
+          {
+            "name": "login",
+            "path": "/login",
+            "invalid_fields": 2,
+            "linked_fields": 2,
+            "percent": 100,
+            "fields": [
+              {
+                "name": "email",
+                "tag": "input",
+                "described_by": [
+                  "_r_0_-form-item-description",
+                  "_r_0_-form-item-message"
+                ],
+                "messages": [
+                  "invalid Email"
+                ],
+                "linked": true
+              },
+              {
+                "name": "password",
+                "tag": "input",
+                "described_by": [
+                  "_r_1_-form-item-description",
+                  "_r_1_-form-item-message"
+                ],
+                "messages": [
+                  "The password is required"
+                ],
+                "linked": true
+              }
+            ],
+            "passed": true
+          },
+          {
+            "name": "signup",
+            "path": "/signup",
+            "invalid_fields": 5,
+            "linked_fields": 5,
+            "percent": 100,
+            "fields": [
+              {
+                "name": "firstName",
+                "tag": "input",
+                "described_by": [
+                  "_r_0_-form-item-description",
+                  "_r_0_-form-item-message"
+                ],
+                "messages": [
+                  "The first name is required"
+                ],
+                "linked": true
+              },
+              {
+                "name": "lastName",
+                "tag": "input",
+                "described_by": [
+                  "_r_1_-form-item-description",
+                  "_r_1_-form-item-message"
+                ],
+                "messages": [
+                  "The last name is required"
+                ],
+                "linked": true
+              },
+              {
+                "name": "email",
+                "tag": "input",
+                "described_by": [
+                  "_r_2_-form-item-description",
+                  "_r_2_-form-item-message"
+                ],
+                "messages": [
+                  "invalid Email"
+                ],
+                "linked": true
+              },
+              {
+                "name": "password",
+                "tag": "input",
+                "described_by": [
+                  "_r_4_-form-item-description",
+                  "_r_4_-form-item-message"
+                ],
+                "messages": [
+                  "The password must contain at least 6 characters"
+                ],
+                "linked": true
+              },
+              {
+                "name": "confirmPassword",
+                "tag": "input",
+                "described_by": [
+                  "_r_5_-form-item-description",
+                  "_r_5_-form-item-message"
+                ],
+                "messages": [
+                  "The password must contain at least 6 characters"
+                ],
+                "linked": true
+              }
+            ],
+            "passed": true
+          },
+          {
+            "name": "project",
+            "path": "/projects",
+            "skipped": true,
+            "reason": "Bouton « New Project » désactivé pour ce compte."
+          },
+          {
+            "name": "sprint",
+            "path": "/sprints",
+            "invalid_fields": 1,
+            "linked_fields": 1,
+            "percent": 100,
+            "fields": [
+              {
+                "name": "title",
+                "tag": "input",
+                "described_by": [
+                  "_r_e_-form-item-description",
+                  "_r_e_-form-item-message"
+                ],
+                "messages": [
+                  "The title is required"
+                ],
+                "linked": true
+              }
+            ],
+            "passed": true
+          },
+          {
+            "name": "meeting",
+            "path": "/meetings?projectId=6b0f44273560e136f6e6af04",
+            "invalid_fields": 2,
+            "linked_fields": 2,
+            "percent": 100,
+            "fields": [
+              {
+                "name": "title",
+                "tag": "input",
+                "described_by": [
+                  "_r_f_-form-item-description",
+                  "_r_f_-form-item-message"
+                ],
+                "messages": [
+                  "The title is required"
+                ],
+                "linked": true
+              },
+              {
+                "name": "plannedDate",
+                "tag": "input",
+                "described_by": [
+                  "_r_g_-form-item-description",
+                  "_r_g_-form-item-message"
+                ],
+                "messages": [
+                  "The date is required"
+                ],
+                "linked": true
+              }
+            ],
+            "passed": true
+          },
+          {
+            "name": "user-story",
+            "path": "/user-stories?sprintId=6b0f44273560e136f6e6af0e",
+            "invalid_fields": 1,
+            "linked_fields": 1,
+            "percent": 100,
+            "fields": [
+              {
+                "name": "title",
+                "tag": "input",
+                "described_by": [
+                  "_r_9_-form-item-description",
+                  "_r_9_-form-item-message"
+                ],
+                "messages": [
+                  "Title is required"
+                ],
+                "linked": true
+              }
+            ],
+            "passed": true
+          },
+          {
+            "name": "task",
+            "path": "/tasks?userStoryId=6b0f44273560e136f6e6af15",
+            "invalid_fields": 3,
+            "linked_fields": 3,
+            "percent": 100,
+            "fields": [
+              {
+                "name": "title",
+                "tag": "input",
+                "described_by": [
+                  "_r_10_-form-item-description",
+                  "_r_10_-form-item-message"
+                ],
+                "messages": [
+                  "Title is required"
+                ],
+                "linked": true
+              },
+              {
+                "name": "description",
+                "tag": "textarea",
+                "described_by": [
+                  "_r_11_-form-item-description",
+                  "_r_11_-form-item-message"
+                ],
+                "messages": [
+                  "Description is required"
+                ],
+                "linked": true
+              },
+              {
+                "name": "supervisorEmail",
+                "tag": "input",
+                "described_by": [
+                  "_r_13_-form-item-description",
+                  "_r_13_-form-item-message"
+                ],
+                "messages": [
+                  "Invalid email format"
+                ],
+                "linked": true
+              }
+            ],
+            "passed": true
+          }
+        ],
+        "attempted_forms": 6,
+        "total_invalid_fields": 14,
+        "total_linked_fields": 14,
+        "percent": 100,
+        "passed": true
+      },
+      "unit": "%",
+      "target": "100 % des champs invalidés avec un message inline lié par aria-describedby",
+      "message": "14/14 champ(s) invalidé(s) avec message lié, sur 6 formulaire(s). Source : Interaction_Capability_Measurements.xlsx, feuille Measurements.",
+      "family": "Capacité d’interaction / User error protection",
+      "tool": "Playwright + react-hook-form",
+      "command": "node measurement/interaction_measurement.mjs --only ep2"
+    },
+    {
+      "id": "IN-1",
+      "name": "Ratio de contraste du texte",
+      "status": "failed",
+      "value": {
+        "mode": "in1",
+        "authenticated": true,
+        "auth_error": null,
+        "skipped": false,
+        "reason": null,
+        "complete": true,
+        "screen_count": 10,
+        "violation_count": 20,
+        "screens": [
+          {
+            "name": "login",
+            "path": "/login",
+            "final_path": "/login",
+            "redirected_to_login": false,
+            "min_contrast_ratio": 4.74,
+            "contrast_checks": 9,
+            "violation_count": 0,
+            "violations": [],
+            "passed": true
+          },
+          {
+            "name": "signup",
+            "path": "/signup",
+            "final_path": "/signup",
+            "redirected_to_login": false,
+            "min_contrast_ratio": 4.74,
+            "contrast_checks": 17,
+            "violation_count": 0,
+            "violations": [],
+            "passed": true
+          },
+          {
+            "name": "dashboard",
+            "path": "/dashboard",
+            "final_path": "/dashboard",
+            "redirected_to_login": false,
+            "min_contrast_ratio": 2.39,
+            "contrast_checks": 42,
+            "violation_count": 9,
+            "violations": [
+              {
+                "target": [
+                  ".bg-blue-50.border-blue-200.text-card-foreground > .p-5[data-slot=\"card-content\"] > .justify-between.items-center.flex > div:nth-child(1) > .font-medium.text-gray-500.text-sm"
+                ],
+                "impact": "serious",
+                "failure_summary": "Fix any of the following:\n  Element has insufficient color contrast of 4.44 (foreground color: #6a7282, background color: #eff6ff, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1"
+              },
+              {
+                "target": [
+                  ".bg-blue-50.border-blue-200.text-card-foreground > .p-5[data-slot=\"card-content\"] > .justify-between.items-center.flex > div:nth-child(1) > .mt-1.text-gray-400.text-xs"
+                ],
+                "impact": "serious",
+                "failure_summary": "Fix any of the following:\n  Element has insufficient color contrast of 2.39 (foreground color: #99a1af, background color: #eff6ff, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
+              },
+              {
+                "target": [
+                  ".bg-green-50.border-green-200.text-card-foreground > .p-5[data-slot=\"card-content\"] > .justify-between.items-center.flex > div:nth-child(1) > .mt-1.text-gray-400.text-xs"
+                ],
+                "impact": "serious",
+                "failure_summary": "Fix any of the following:\n  Element has insufficient color contrast of 2.48 (foreground color: #99a1af, background color: #f0fdf4, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
+              },
+              {
+                "target": [
+                  ".bg-purple-50.border-purple-200.text-card-foreground > .p-5[data-slot=\"card-content\"] > .justify-between.items-center.flex > div:nth-child(1) > .mt-1.text-gray-400.text-xs"
+                ],
+                "impact": "serious",
+                "failure_summary": "Fix any of the following:\n  Element has insufficient color contrast of 2.42 (foreground color: #99a1af, background color: #faf5ff, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
+              },
+              {
+                "target": [
+                  ".bg-orange-50.border-orange-200.text-card-foreground > .p-5[data-slot=\"card-content\"] > .justify-between.items-center.flex > div:nth-child(1) > .mt-1.text-gray-400.text-xs"
+                ],
+                "impact": "serious",
+                "failure_summary": "Fix any of the following:\n  Element has insufficient color contrast of 2.45 (foreground color: #99a1af, background color: #fff7ed, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
+              },
+              {
+                "target": [
+                  ".hover\\:bg-background\\/50"
+                ],
+                "impact": "serious",
+                "failure_summary": "Fix any of the following:\n  Element has insufficient color contrast of 4.34 (foreground color: #737373, background color: #f5f5f5, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1"
+              },
+              {
+                "target": [
+                  ".mt-1.justify-between.text-gray-400 > span:nth-child(1)"
+                ],
+                "impact": "serious",
+                "failure_summary": "Fix any of the following:\n  Element has insufficient color contrast of 2.6 (foreground color: #99a1af, background color: #ffffff, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
+              },
+              {
+                "target": [
+                  ".mt-1.justify-between.text-gray-400 > span:nth-child(2)"
+                ],
+                "impact": "serious",
+                "failure_summary": "Fix any of the following:\n  Element has insufficient color contrast of 2.6 (foreground color: #99a1af, background color: #ffffff, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
+              },
+              {
+                "target": [
+                  ".size-full"
+                ],
+                "impact": "serious",
+                "failure_summary": "Fix any of the following:\n  Element has insufficient color contrast of 4.3 (foreground color: #737373, background color: #f3f4f6, font size: 7.5pt (10px), font weight: normal). Expected contrast ratio of 4.5:1"
+              }
+            ],
+            "passed": false
+          },
+          {
+            "name": "projects",
+            "path": "/projects",
+            "final_path": "/projects",
+            "redirected_to_login": false,
+            "min_contrast_ratio": 2.6,
+            "contrast_checks": 17,
+            "violation_count": 5,
+            "violations": [
+              {
+                "target": [
+                  ".rounded-2xl.p-5.border:nth-child(1) > .mb-1.text-xs.text-gray-400"
+                ],
+                "impact": "serious",
+                "failure_summary": "Fix any of the following:\n  Element has insufficient color contrast of 2.6 (foreground color: #99a1af, background color: #ffffff, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
+              },
+              {
+                "target": [
+                  ".rounded-2xl.p-5.border:nth-child(2) > .mb-1.text-xs.text-gray-400"
+                ],
+                "impact": "serious",
+                "failure_summary": "Fix any of the following:\n  Element has insufficient color contrast of 2.6 (foreground color: #99a1af, background color: #ffffff, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
+              },
+              {
+                "target": [
+                  ".rounded-2xl.p-5.border:nth-child(3) > .mb-1.text-xs.text-gray-400"
+                ],
+                "impact": "serious",
+                "failure_summary": "Fix any of the following:\n  Element has insufficient color contrast of 2.6 (foreground color: #99a1af, background color: #ffffff, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
+              },
+              {
+                "target": [
+                  ".line-clamp-2"
+                ],
+                "impact": "serious",
+                "failure_summary": "Fix any of the following:\n  Element has insufficient color contrast of 2.6 (foreground color: #99a1af, background color: #ffffff, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1"
+              },
+              {
+                "target": [
+                  ".gap-1.mt-2.text-gray-400"
+                ],
+                "impact": "serious",
+                "failure_summary": "Fix any of the following:\n  Element has insufficient color contrast of 2.6 (foreground color: #99a1af, background color: #ffffff, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1"
+              }
+            ],
+            "passed": false
+          },
+          {
+            "name": "reports",
+            "path": "/reports",
+            "final_path": "/reports",
+            "redirected_to_login": false,
+            "min_contrast_ratio": 4.62,
+            "contrast_checks": 6,
+            "violation_count": 0,
+            "violations": [],
+            "passed": true
+          },
+          {
+            "name": "sprints",
+            "path": "/sprints?projectId=6b0f44273560e136f6e6af04",
+            "final_path": "/sprints",
+            "redirected_to_login": false,
+            "min_contrast_ratio": 4.62,
+            "contrast_checks": 17,
+            "violation_count": 0,
+            "violations": [],
+            "passed": true
+          },
+          {
+            "name": "meetings",
+            "path": "/meetings?projectId=6b0f44273560e136f6e6af04",
+            "final_path": "/meetings",
+            "redirected_to_login": false,
+            "min_contrast_ratio": 4.53,
+            "contrast_checks": 13,
+            "violation_count": 0,
+            "violations": [],
+            "passed": true
+          },
+          {
+            "name": "html-reports",
+            "path": "/html-reports?projectId=6b0f44273560e136f6e6af04",
+            "final_path": "/html-reports",
+            "redirected_to_login": false,
+            "min_contrast_ratio": 2.84,
+            "contrast_checks": 102,
+            "violation_count": 3,
+            "violations": [
+              {
+                "target": [
+                  ".text-yellow-600"
+                ],
+                "impact": "serious",
+                "failure_summary": "Fix any of the following:\n  Element has insufficient color contrast of 2.84 (foreground color: #d08700, background color: #fefce8, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1"
+              },
+              {
+                "target": [
+                  ".bg-blue-50.p-4.rounded-lg > .text-muted-foreground.text-sm"
+                ],
+                "impact": "serious",
+                "failure_summary": "Fix any of the following:\n  Element has insufficient color contrast of 4.35 (foreground color: #737373, background color: #eff6ff, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1"
+              },
+              {
+                "target": [
+                  ".bg-orange-50 > .text-muted-foreground.text-sm"
+                ],
+                "impact": "serious",
+                "failure_summary": "Fix any of the following:\n  Element has insufficient color contrast of 4.46 (foreground color: #737373, background color: #fff7ed, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1"
+              }
+            ],
+            "passed": false
+          },
+          {
+            "name": "user-stories",
+            "path": "/user-stories?sprintId=6b0f44273560e136f6e6af0e",
+            "final_path": "/user-stories",
+            "redirected_to_login": false,
+            "min_contrast_ratio": 4.53,
+            "contrast_checks": 18,
+            "violation_count": 0,
+            "violations": [],
+            "passed": true
+          },
+          {
+            "name": "tasks",
+            "path": "/tasks?userStoryId=6b0f44273560e136f6e6af15",
+            "final_path": "/tasks",
+            "redirected_to_login": false,
+            "min_contrast_ratio": 2.48,
+            "contrast_checks": 39,
+            "violation_count": 3,
+            "violations": [
+              {
+                "target": [
+                  ".flex-wrap > .text-gray-400.text-xs"
+                ],
+                "impact": "serious",
+                "failure_summary": "Fix any of the following:\n  Element has insufficient color contrast of 2.48 (foreground color: #99a1af, background color: #f8fafc, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
+              },
+              {
+                "target": [
+                  ".text-amber-600.text-\\[9px\\].mb-1"
+                ],
+                "impact": "serious",
+                "failure_summary": "Fix any of the following:\n  Element has insufficient color contrast of 3.19 (foreground color: #e17100, background color: #ffffff, font size: 6.8pt (9px), font weight: bold). Expected contrast ratio of 4.5:1"
+              },
+              {
+                "target": [
+                  ".text-green-600.text-\\[9px\\].mb-1"
+                ],
+                "impact": "serious",
+                "failure_summary": "Fix any of the following:\n  Element has insufficient color contrast of 3.21 (foreground color: #00a63e, background color: #ffffff, font size: 6.8pt (9px), font weight: bold). Expected contrast ratio of 4.5:1"
+              }
+            ],
+            "passed": false
+          }
+        ],
+        "passed": false
+      },
+      "unit": "contrast ratio",
+      "target": "0 violation color-contrast ; ≥ 4.5:1 normal et ≥ 3:1 grand texte",
+      "message": "20 violation(s) de contraste sur 10 écran(s). Source : Interaction_Capability_Measurements.xlsx, feuille Measurements.",
+      "family": "Capacité d’interaction / Inclusivity",
+      "tool": "Playwright + axe-core",
+      "command": "node measurement/interaction_measurement.mjs --only in1"
+    },
+    {
+      "id": "IN-2",
+      "name": "Score Lighthouse Accessibility",
+      "status": "passed",
+      "value": {
+        "mode": "in2",
+        "skipped": false,
+        "complete": true,
+        "scope": "Écrans publics (/login, /signup) ; les écrans protégés nécessitent une injection de session.",
+        "screen_count": 2,
+        "minimum_score": 98,
+        "screens": [
+          {
+            "name": "login",
+            "path": "/login",
+            "score": 98,
+            "passed": true
+          },
+          {
+            "name": "signup",
+            "path": "/signup",
+            "score": 98,
+            "passed": true
+          }
+        ],
+        "passed": true
+      },
+      "unit": "score",
+      "target": "Score Lighthouse Accessibility ≥ 90 sur chaque écran mesuré",
+      "message": "Score minimum = 98 sur 2 écran(s). Écrans publics (/login, /signup) ; les écrans protégés nécessitent une injection de session. Source : Interaction_Capability_Measurements.xlsx, feuille Measurements.",
+      "family": "Capacité d’interaction / Inclusivity",
+      "tool": "Lighthouse",
+      "command": "node measurement/interaction_measurement.mjs --only in2"
+    },
+    {
+      "id": "IN-4",
+      "name": "Débordement horizontal à 320 px",
+      "status": "failed",
+      "value": {
+        "mode": "in4",
+        "authenticated": true,
+        "auth_error": null,
+        "skipped": false,
+        "reason": null,
+        "complete": true,
+        "screen_count": 10,
+        "overflow_count": 2,
+        "screens": [
+          {
+            "name": "login",
+            "path": "/login",
+            "final_path": "/login",
+            "redirected_to_login": false,
+            "viewport_width": 320,
+            "document_width": 320,
+            "horizontal_overflow": false,
+            "passed": true
+          },
+          {
+            "name": "signup",
+            "path": "/signup",
+            "final_path": "/signup",
+            "redirected_to_login": false,
+            "viewport_width": 320,
+            "document_width": 320,
+            "horizontal_overflow": false,
+            "passed": true
+          },
+          {
+            "name": "dashboard",
+            "path": "/dashboard",
+            "final_path": "/dashboard",
+            "redirected_to_login": false,
+            "viewport_width": 320,
+            "document_width": 320,
+            "horizontal_overflow": false,
+            "passed": true
+          },
+          {
+            "name": "projects",
+            "path": "/projects",
+            "final_path": "/projects",
+            "redirected_to_login": false,
+            "viewport_width": 320,
+            "document_width": 539,
+            "horizontal_overflow": true,
+            "passed": false
+          },
+          {
+            "name": "reports",
+            "path": "/reports",
+            "final_path": "/reports",
+            "redirected_to_login": false,
+            "viewport_width": 320,
+            "document_width": 320,
+            "horizontal_overflow": false,
+            "passed": true
+          },
+          {
+            "name": "sprints",
+            "path": "/sprints?projectId=6b0f44273560e136f6e6af04",
+            "final_path": "/sprints",
+            "redirected_to_login": false,
+            "viewport_width": 320,
+            "document_width": 345,
+            "horizontal_overflow": true,
+            "passed": false
+          },
+          {
+            "name": "meetings",
+            "path": "/meetings?projectId=6b0f44273560e136f6e6af04",
+            "final_path": "/meetings",
+            "redirected_to_login": false,
+            "viewport_width": 320,
+            "document_width": 320,
+            "horizontal_overflow": false,
+            "passed": true
+          },
+          {
+            "name": "html-reports",
+            "path": "/html-reports?projectId=6b0f44273560e136f6e6af04",
+            "final_path": "/html-reports",
+            "redirected_to_login": false,
+            "viewport_width": 320,
+            "document_width": 320,
+            "horizontal_overflow": false,
+            "passed": true
+          },
+          {
+            "name": "user-stories",
+            "path": "/user-stories?sprintId=6b0f44273560e136f6e6af0e",
+            "final_path": "/user-stories",
+            "redirected_to_login": false,
+            "viewport_width": 320,
+            "document_width": 320,
+            "horizontal_overflow": false,
+            "passed": true
+          },
+          {
+            "name": "tasks",
+            "path": "/tasks?userStoryId=6b0f44273560e136f6e6af15",
+            "final_path": "/tasks",
+            "redirected_to_login": false,
+            "viewport_width": 320,
+            "document_width": 320,
+            "horizontal_overflow": false,
+            "passed": true
+          }
+        ],
+        "passed": false
+      },
+      "unit": "failures",
+      "target": "0 débordement horizontal à 320 px sur chaque écran mesuré",
+      "message": "2 débordement(s) sur 10 écran(s). Source : Interaction_Capability_Measurements.xlsx, feuille Measurements.",
+      "family": "Capacité d’interaction / Inclusivity",
+      "tool": "Playwright",
+      "command": "node measurement/interaction_measurement.mjs --only in4"
+    },
+    {
+      "id": "AC-3",
+      "name": "Scénarios E2E UI passants",
+      "status": "passed",
+      "value": {
+        "mode": "ac3",
+        "authenticated": true,
+        "auth_error": null,
+        "skipped": false,
+        "reason": null,
+        "complete": true,
+        "total": 9,
+        "passed_count": 9,
+        "percent": 100,
+        "scenarios": [
+          {
+            "name": "authenticated-session",
+            "passed": true
+          },
+          {
+            "name": "login-page",
+            "path": "/login",
+            "final_path": "/login",
+            "heading_visible": true,
+            "error_texts": [],
+            "passed": true
+          },
+          {
+            "name": "signup-page",
+            "path": "/signup",
+            "final_path": "/signup",
+            "heading_visible": true,
+            "error_texts": [],
+            "passed": true
+          },
+          {
+            "name": "dashboard",
+            "path": "/dashboard",
+            "final_path": "/dashboard",
+            "heading_visible": true,
+            "error_texts": [],
+            "passed": true
+          },
+          {
+            "name": "projects",
+            "path": "/projects",
+            "final_path": "/projects",
+            "heading_visible": true,
+            "error_texts": [],
+            "passed": true
+          },
+          {
+            "name": "reports",
+            "path": "/reports",
+            "final_path": "/reports",
+            "heading_visible": true,
+            "error_texts": [],
+            "passed": true
+          },
+          {
+            "name": "sprints",
+            "path": "/sprints?projectId=6b0f44273560e136f6e6af04",
+            "final_path": "/sprints",
+            "heading_visible": true,
+            "error_texts": [],
+            "passed": true
+          },
+          {
+            "name": "meetings",
+            "path": "/meetings?projectId=6b0f44273560e136f6e6af04",
+            "final_path": "/meetings",
+            "heading_visible": true,
+            "error_texts": [],
+            "passed": true
+          },
+          {
+            "name": "logout",
+            "passed": true
+          }
+        ],
+        "passed": true
+      },
+      "unit": "%",
+      "target": "100 % des scénarios E2E exécutés passent",
+      "message": "9/9 scénario(s) passent. Scénarios en lecture seule (navigation, visibilité, déconnexion) ; aucune création de données. Source : Interaction_Capability_Measurements.xlsx, feuille Measurements.",
+      "family": "Capacité d’interaction / Overall acceptance",
+      "tool": "Playwright E2E",
+      "command": "node measurement/interaction_measurement.mjs --only ac3"
+    },
+    {
+      "id": "AR-1",
+      "name": "Vocabulaire de l’interface aligné sur le cahier",
+      "status": "failed",
+      "value": {
+        "mode": "ar1",
+        "authenticated": true,
+        "auth_error": null,
+        "skipped": false,
+        "reason": null,
+        "complete": true,
+        "language_note": "Comparaison littérale avec le vocabulaire du cahier (français). L’interface mesurée est en anglais.",
+        "vocabulary": [
+          {
+            "term": "Projet",
+            "screen": "/projects",
+            "matched": false,
+            "excerpt": null
+          },
+          {
+            "term": "Sprint",
+            "screen": "/sprints",
+            "matched": true,
+            "excerpt": "etudiant\ndashboard\nprojects\nsprints\nmeetings\nlogout\ndashboard\nprojec"
+          },
+          {
+            "term": "User Story",
+            "screen": "/user-stories",
+            "matched": true,
+            "excerpt": "sprints\nmeetings\nlogout\nback\nuser stories\nsprint de demonstration 1\nv"
+          },
+          {
+            "term": "Tâche",
+            "screen": "/tasks",
+            "matched": true,
+            "excerpt": "de demonstration : suivi des taches\nview us details\nnew task\ndone\nsta"
+          },
+          {
+            "term": "Réunion",
+            "screen": "/meetings",
+            "matched": false,
+            "excerpt": null
+          },
+          {
+            "term": "Rapport",
+            "screen": "/reports",
+            "matched": false,
+            "excerpt": null
+          },
+          {
+            "term": "Validation",
+            "screen": "/tasks",
+            "matched": false,
+            "excerpt": null
+          }
+        ],
+        "statuses": [
+          {
+            "label": "To Do",
+            "present": true
+          },
+          {
+            "label": "In Progress",
+            "present": true
+          },
+          {
+            "label": "Standby",
+            "present": true
+          },
+          {
+            "label": "Done",
+            "present": true
+          }
+        ],
+        "evaluated": 11,
+        "matched": 7,
+        "percent": 63.6,
+        "passed": false
+      },
+      "unit": "%",
+      "target": "100 % des 7 termes du cahier et 4/4 statuts affichés",
+      "message": "7/11 libellé(s) conforme(s) au vocabulaire du cahier. Comparaison littérale avec le vocabulaire du cahier (français). L’interface mesurée est en anglais. Le résultat dépend du jeu de données présent dans la base au moment de la mesure. Source : Interaction_Capability_Measurements.xlsx, feuille Measurements.",
+      "family": "Capacité d’utilisation / Appropriateness recognizability",
+      "tool": "Playwright",
+      "command": "node measurement/usability_measurement.mjs --only ar1"
+    },
+    {
+      "id": "OP-2",
+      "name": "Interactions pour changer le statut d’une tâche",
+      "status": "passed",
+      "value": {
+        "mode": "op2",
+        "authenticated": true,
+        "skipped": false,
+        "reason": null,
+        "complete": true,
+        "task_count": 4,
+        "current_status": "Done",
+        "option_count": 4,
+        "options": [
+          "To Do",
+          "In Progress",
+          "Standby",
+          "Done"
+        ],
+        "other_statuses": 3,
+        "steps": 2,
+        "method": "Coût minimal d’une transition non critique : ouverture du sélecteur + sélection. La sélection finale n’est pas exécutée pour rester en lecture seule. Les transitions Standby et la sortie de Done ouvrent en plus une boîte de dialogue.",
+        "passed": true
+      },
+      "unit": "interactions",
+      "target": "≤ 2 interactions pour changer le statut d’une tâche",
+      "message": "2 interaction(s) pour passer de « Done » à un autre statut (4 statuts proposés). Coût minimal d’une transition non critique : ouverture du sélecteur + sélection. La sélection finale n’est pas exécutée pour rester en lecture seule. Les transitions Standby et la sortie de Done ouvrent en plus une boîte de dialogue. Le résultat dépend du jeu de données présent dans la base au moment de la mesure. Source : Interaction_Capability_Measurements.xlsx, feuille Measurements.",
+      "family": "Capacité d’utilisation / Operability",
+      "tool": "Playwright",
+      "command": "node measurement/usability_measurement.mjs --only op2"
+    },
+    {
+      "id": "EP-1",
+      "name": "Actions interdites par rôle masquées ou désactivées",
+      "status": "passed",
+      "value": {
+        "mode": "ep1",
+        "skipped": false,
+        "reason": null,
+        "complete": true,
+        "accounts": [
+          {
+            "account": "etudiant.mesure@example.test",
+            "role": "ETUDIANT",
+            "cases": [
+              {
+                "name": "ETUDIANT — « New Project » sur /projects",
+                "expected": "visible",
+                "observed": "visible désactivé",
+                "skipped": true,
+                "reason": "Un projet actif existe déjà : le bouton est désactivé et expliqué, ce n’est pas une règle de rôle.",
+                "passed": false
+              },
+              {
+                "name": "ETUDIANT — « New Sprint » sur /sprints",
+                "expected": "visible",
+                "observed": "visible",
+                "passed": true
+              },
+              {
+                "name": "ETUDIANT — « New User Story » sur /user-stories?sprintId=6b0f44273560e136f6e6af0e",
+                "expected": "visible",
+                "observed": "visible",
+                "passed": true
+              },
+              {
+                "name": "ETUDIANT — « New Task » sur /tasks?userStoryId=6b0f44273560e136f6e6af15",
+                "expected": "visible",
+                "observed": "visible",
+                "passed": true
+              },
+              {
+                "name": "ETUDIANT — « Plan meeting » sur /meetings?projectId=6b0f44273560e136f6e6af04",
+                "expected": "visible",
+                "observed": "visible",
+                "passed": true
+              },
+              {
+                "name": "ETUDIANT — sélecteur de statut de tâche",
+                "expected": "activé",
+                "observed": "activé",
+                "passed": true
+              },
+              {
+                "name": "ETUDIANT — aucun bouton Validate sur une tâche non Done",
+                "passed": true,
+                "details": null
+              },
+              {
+                "name": "ETUDIANT — bouton Validate présent sur une tâche Done",
+                "expected": "absent",
+                "passed": true,
+                "details": null
+              }
+            ]
+          },
+          {
+            "account": "encadrant.universitaire@example.test",
+            "role": "ENCADRANT_UNIVERSITAIRE",
+            "cases": [
+              {
+                "name": "ENCADRANT_UNIVERSITAIRE — « New Project » sur /projects",
+                "expected": "absent",
+                "observed": "absent",
+                "passed": true
+              },
+              {
+                "name": "ENCADRANT_UNIVERSITAIRE — « New Sprint » sur /sprints",
+                "expected": "absent",
+                "observed": "absent",
+                "passed": true
+              },
+              {
+                "name": "ENCADRANT_UNIVERSITAIRE — « New User Story » sur /user-stories?sprintId=6b0f44273560e136f6e6af0e",
+                "expected": "absent",
+                "observed": "absent",
+                "passed": true
+              },
+              {
+                "name": "ENCADRANT_UNIVERSITAIRE — « New Task » sur /tasks?userStoryId=6b0f44273560e136f6e6af15",
+                "expected": "absent",
+                "observed": "absent",
+                "passed": true
+              },
+              {
+                "name": "ENCADRANT_UNIVERSITAIRE — « Plan meeting » sur /meetings?projectId=6b0f44273560e136f6e6af04",
+                "expected": "absent",
+                "observed": "absent",
+                "passed": true
+              },
+              {
+                "name": "ENCADRANT_UNIVERSITAIRE — sélecteur de statut de tâche",
+                "expected": "désactivé",
+                "observed": "désactivé",
+                "passed": true
+              },
+              {
+                "name": "ENCADRANT_UNIVERSITAIRE — aucun bouton Validate sur une tâche non Done",
+                "passed": true,
+                "details": null
+              },
+              {
+                "name": "ENCADRANT_UNIVERSITAIRE — bouton Validate présent sur une tâche Done",
+                "expected": "présent",
+                "passed": true,
+                "details": null
+              }
+            ]
+          },
+          {
+            "account": "encadrant.entreprise@example.test",
+            "role": "ENCADRANT_ENTREPRISE",
+            "cases": [
+              {
+                "name": "ENCADRANT_ENTREPRISE — « New Project » sur /projects",
+                "expected": "absent",
+                "observed": "absent",
+                "passed": true
+              },
+              {
+                "name": "ENCADRANT_ENTREPRISE — « New Sprint » sur /sprints",
+                "expected": "absent",
+                "observed": "absent",
+                "passed": true
+              },
+              {
+                "name": "ENCADRANT_ENTREPRISE — « New User Story » sur /user-stories?sprintId=6b0f44273560e136f6e6af0e",
+                "expected": "absent",
+                "observed": "absent",
+                "passed": true
+              },
+              {
+                "name": "ENCADRANT_ENTREPRISE — « New Task » sur /tasks?userStoryId=6b0f44273560e136f6e6af15",
+                "expected": "absent",
+                "observed": "absent",
+                "passed": true
+              },
+              {
+                "name": "ENCADRANT_ENTREPRISE — « Plan meeting » sur /meetings?projectId=6b0f44273560e136f6e6af04",
+                "expected": "absent",
+                "observed": "absent",
+                "passed": true
+              },
+              {
+                "name": "ENCADRANT_ENTREPRISE — sélecteur de statut de tâche",
+                "expected": "désactivé",
+                "observed": "désactivé",
+                "passed": true
+              },
+              {
+                "name": "ENCADRANT_ENTREPRISE — aucun bouton Validate sur une tâche non Done",
+                "passed": true,
+                "details": null
+              },
+              {
+                "name": "ENCADRANT_ENTREPRISE — bouton Validate présent sur une tâche Done",
+                "expected": "présent",
+                "passed": true,
+                "details": null
+              }
+            ]
+          }
+        ],
+        "accounts_tested": 3,
+        "attempted_cases": 23,
+        "passed_cases": 23,
+        "percent": 100,
+        "passed": true
+      },
+      "unit": "%",
+      "target": "100 % des cas rôle × écran conformes (création réservée à l’étudiant, validation sur Done uniquement)",
+      "message": "23/23 cas conformes sur 3 compte(s) de test. Le résultat dépend du jeu de données présent dans la base au moment de la mesure. Source : Interaction_Capability_Measurements.xlsx, feuille Measurements.",
+      "family": "Capacité d’utilisation / User error protection",
+      "tool": "Playwright",
+      "command": "node measurement/usability_measurement.mjs --only ep1"
+    },
+    {
+      "id": "UE-1",
+      "name": "Confirmation visible après une action d’écriture",
+      "status": "passed",
+      "value": {
+        "mode": "ue1",
+        "skipped": false,
+        "reason": null,
+        "complete": true,
+        "actions": [
+          {
+            "name": "create-meeting",
+            "resource": "réunion",
+            "reversible": true,
+            "dialog_closed": true,
+            "item_in_list": true,
+            "toast": false,
+            "confirmed": true,
+            "passed": true
+          },
+          {
+            "name": "logout",
+            "resource": "session",
+            "reversible": true,
+            "counted": false,
+            "confirmed": true,
+            "passed": true,
+            "detail": "Redirection vers /login."
+          }
+        ],
+        "cleanup": {
+          "deleted": 1,
+          "error": null
+        },
+        "attempted_actions": 1,
+        "confirmed_actions": 1,
+        "percent": 100,
+        "passed": true
+      },
+      "unit": "%",
+      "target": "100 % des actions d’écriture avec confirmation visible",
+      "message": "1/1 action(s) d’écriture confirmée(s) visiblement. La réunion de test est supprimée en fin de mesure. Le résultat dépend du jeu de données présent dans la base au moment de la mesure. Source : Interaction_Capability_Measurements.xlsx, feuille Measurements.",
+      "family": "Capacité d’utilisation / User engagement",
+      "tool": "Playwright",
+      "command": "node measurement/usability_measurement.mjs --only ue1"
+    },
+    {
+      "id": "IN-3",
+      "name": "Statuts affichés par texte ou icône, pas par la couleur seule",
+      "status": "passed",
+      "value": {
+        "mode": "in3",
+        "authenticated": true,
+        "skipped": false,
+        "reason": null,
+        "complete": true,
+        "statuses": [
+          {
+            "label": "To Do",
+            "text": "To Do",
+            "passed": true
+          },
+          {
+            "label": "In Progress",
+            "text": "In Progress",
+            "passed": true
+          },
+          {
+            "label": "Standby",
+            "text": "Standby",
+            "passed": true
+          },
+          {
+            "label": "Done",
+            "text": "Done",
+            "passed": true
+          }
+        ],
+        "status_count": 4,
+        "card_count": 4,
+        "card_statuses": [
+          {
+            "text": "Done",
+            "passed": true
+          },
+          {
+            "text": "Standby",
+            "passed": true
+          },
+          {
+            "text": "In Progress",
+            "passed": true
+          },
+          {
+            "text": "To Do",
+            "passed": true
+          }
+        ],
+        "passed": true
+      },
+      "unit": "statuses",
+      "target": "4/4 statuts affichés par texte ou icône",
+      "message": "4/4 statut(s) affichés en texte sur 4 carte(s). Seuls les écrans de l’interface sont couverts ; les rapports HTML ne sont pas inspectés. Le résultat dépend du jeu de données présent dans la base au moment de la mesure. Source : Interaction_Capability_Measurements.xlsx, feuille Measurements.",
+      "family": "Capacité d’utilisation / Inclusivity",
+      "tool": "Playwright",
+      "command": "node measurement/usability_measurement.mjs --only in3"
+    },
+    {
+      "id": "UA-1",
+      "name": "Termes non évidents expliqués par tooltip ou aide",
+      "status": "failed",
+      "value": {
+        "mode": "ua1",
+        "authenticated": true,
+        "skipped": false,
+        "reason": null,
+        "complete": true,
+        "terms": [
+          {
+            "name": "Standby",
+            "present": true,
+            "explained": false,
+            "via": null,
+            "occurrences": 4,
+            "passed": false
+          },
+          {
+            "name": "hors réunion",
+            "present": false,
+            "explained": false,
+            "via": null,
+            "occurrences": 0,
+            "skipped": true,
+            "reason": "Terme non affiché sur les écrans accessibles avec le jeu de données actuel."
+          },
+          {
+            "name": "validé",
+            "present": true,
+            "explained": false,
+            "via": null,
+            "occurrences": 1,
+            "passed": false
+          },
+          {
+            "name": "invalidé",
+            "present": false,
+            "explained": false,
+            "via": null,
+            "occurrences": 0,
+            "skipped": true,
+            "reason": "Terme non affiché sur les écrans accessibles avec le jeu de données actuel."
+          },
+          {
+            "name": "en attente",
+            "present": true,
+            "explained": false,
+            "via": null,
+            "occurrences": 1,
+            "passed": false
+          }
+        ],
+        "attempted_terms": 3,
+        "explained_terms": 0,
+        "percent": 0,
+        "passed": false
+      },
+      "unit": "%",
+      "target": "100 % des 5 termes non évidents expliqués (tooltip, aria-describedby ou aide)",
+      "message": "0/3 terme(s) non évident(s) expliqué(s). Le résultat dépend du jeu de données présent dans la base au moment de la mesure. Source : Interaction_Capability_Measurements.xlsx, feuille Measurements.",
+      "family": "Capacité d’utilisation / User assistance",
+      "tool": "Playwright",
+      "command": "node measurement/usability_measurement.mjs --only ua1"
+    },
+    {
+      "id": "SD-1",
+      "name": "Carte de tâche autodescriptive (statut, validation, mise à jour)",
+      "status": "failed",
+      "value": {
+        "mode": "sd1",
+        "authenticated": true,
+        "skipped": false,
+        "reason": null,
+        "complete": true,
+        "card_count": 4,
+        "cards": [
+          {
+            "task": 0,
+            "status": "Done",
+            "fields": [
+              {
+                "field": "status",
+                "text": "Done",
+                "applicable": true,
+                "passed": true
+              },
+              {
+                "field": "validation_badge",
+                "text": "Not validated yet",
+                "applicable": true,
+                "passed": true
+              },
+              {
+                "field": "last_update",
+                "text": null,
+                "applicable": true,
+                "passed": false
+              }
+            ]
+          },
+          {
+            "task": 1,
+            "status": "Standby",
+            "fields": [
+              {
+                "field": "status",
+                "text": "Standby",
+                "applicable": true,
+                "passed": true
+              },
+              {
+                "field": "validation_badge",
+                "text": null,
+                "applicable": false,
+                "passed": false
+              },
+              {
+                "field": "last_update",
+                "text": null,
+                "applicable": true,
+                "passed": false
+              }
+            ]
+          },
+          {
+            "task": 2,
+            "status": "In Progress",
+            "fields": [
+              {
+                "field": "status",
+                "text": "In Progress",
+                "applicable": true,
+                "passed": true
+              },
+              {
+                "field": "validation_badge",
+                "text": null,
+                "applicable": false,
+                "passed": false
+              },
+              {
+                "field": "last_update",
+                "text": null,
+                "applicable": true,
+                "passed": false
+              }
+            ]
+          },
+          {
+            "task": 3,
+            "status": "To Do",
+            "fields": [
+              {
+                "field": "status",
+                "text": "To Do",
+                "applicable": true,
+                "passed": true
+              },
+              {
+                "field": "validation_badge",
+                "text": null,
+                "applicable": false,
+                "passed": false
+              },
+              {
+                "field": "last_update",
+                "text": null,
+                "applicable": true,
+                "passed": false
+              }
+            ]
+          }
+        ],
+        "fields_evaluated": 9,
+        "fields_present": 5,
+        "percent": 55.6,
+        "passed": false
+      },
+      "unit": "%",
+      "target": "100 % des champs statut, badge de validation et dernière mise à jour affichés en texte",
+      "message": "5/9 champ(s) présent(s) sur 4 carte(s). Le résultat dépend du jeu de données présent dans la base au moment de la mesure. Source : Interaction_Capability_Measurements.xlsx, feuille Measurements.",
+      "family": "Capacité d’utilisation / Self-descriptiveness",
+      "tool": "Playwright",
+      "command": "node measurement/usability_measurement.mjs --only sd1"
+    },
+    {
+      "id": "SE-02",
+      "name": "Secrets dans l'image Docker et le contexte de build",
+      "status": "passed",
+      "value": {
+        "dockerignore": {
+          "patterns": [
+            ".git",
+            "**/node_modules",
+            "**/dist",
+            "**/coverage",
+            "**/.vite",
+            "**/.env",
+            "**/uploads",
+            "docs",
+            "Interaction_Capability_Measurements.xlsx",
+            "Projet_Fin_Module_DevOps_x_Qualite_3INLOG_VersionFinale.txt"
+          ],
+          "covered": {
+            "git": true,
+            "env": true,
+            "node_modules": true
+          }
+        },
+        "env_files_present": [
+          ".env"
+        ],
+        "scans": {
+          "backend": {
+            "present": true,
+            "raw_findings": 0,
+            "image_findings": 0
+          },
+          "frontend": {
+            "present": true,
+            "raw_findings": 0,
+            "image_findings": 0
+          }
+        },
+        "finding_count": 0,
+        "findings": []
+      },
+      "unit": "secrets",
+      "target": "0 secret",
+      "message": "Gitleaks analyse les répertoires copiés dans les images (backend/, frontend/), hors fichiers exclus par .dockerignore. node_modules est réinstallé depuis le lockfile et n'est pas copié.",
+      "family": "Security (ISO/IEC 25010 confidentiality)",
+      "tool": "Gitleaks (dir) + .dockerignore",
+      "command": "gitleaks dir backend frontend --report-format=json --redact, puis lecture de .dockerignore"
+    },
+    {
+      "id": "SE-04",
+      "name": "JWT et objet utilisateur absents du localStorage",
+      "status": "failed",
+      "value": {
+        "token_present": true,
+        "user_present": true,
+        "user_role": "ETUDIANT",
+        "local_storage_keys": [
+          "token",
+          "user"
+        ],
+        "session_storage_keys": []
+      },
+      "unit": "occurrences",
+      "target": "0 occurrence",
+      "message": "La preuve vient du navigateur après authentification, pas d'une recherche dans le code source.",
+      "family": "Security (ISO/IEC 25010 confidentiality)",
+      "tool": "Playwright Chromium (connexion réelle)",
+      "command": "Connexion via le frontend puis lecture de localStorage et sessionStorage dans le navigateur"
+    },
+    {
+      "id": "SE-09",
+      "name": "Stack trace et détails internes absents des erreurs en production",
+      "status": "passed",
+      "value": {
+        "probes": {
+          "empty_login": {
+            "status_code": 400,
+            "stack_field": null,
+            "stack_lines_in_body": false,
+            "leaked": false
+          },
+          "malformed_json": {
+            "status_code": 400,
+            "stack_field": null,
+            "stack_lines_in_body": false,
+            "leaked": false
+          }
+        },
+        "leaked_probes": []
+      },
+      "unit": "fuites",
+      "target": "0 champ stack",
+      "message": "Le backend tourne avec NODE_ENV=production : le handler doit renvoyer stack=null et aucune ligne « at ».",
+      "family": "Security (ISO/IEC 25010 confidentiality)",
+      "tool": "Client HTTP Python",
+      "command": "POST /api/auth/login avec un corps vide puis un JSON malformé, lecture de la réponse"
+    },
+    {
+      "id": "SE-12",
+      "name": "Taille de requête bornée (déni de service)",
+      "status": "passed",
+      "value": {
+        "body_bytes": 1000046,
+        "status_code": 413,
+        "expected_status": 413,
+        "rejected": true,
+        "explicit_limit_in_source": true,
+        "transport_error": null
+      },
+      "unit": "%",
+      "target": "100 % → 413",
+      "message": "Une réponse 413 prouve la limite ; une autre réponse 4xx/5xx ou une coupure montre que le corps est refusé mais pas avec le statut attendu par le contrat.",
+      "family": "Security (ISO/IEC 25010 confidentiality)",
+      "tool": "Client HTTP Python (corps de 1 Mo)",
+      "command": "POST /api/auth/login avec un corps JSON de 1 Mo"
+    },
+    {
+      "id": "SE-16",
+      "name": "Build reproductible à partir du lockfile",
+      "status": "passed",
+      "value": {
+        "lockfiles": {
+          "backend": true,
+          "frontend": true,
+          "measurement": true
+        },
+        "tracked": {
+          "backend": true,
+          "frontend": true,
+          "measurement": true
+        },
+        "dockerfiles": {
+          "backend": {
+            "present": true,
+            "npm_ci": true,
+            "npm_install": false
+          },
+          "frontend": {
+            "present": true,
+            "npm_ci": true,
+            "npm_install": false
+          },
+          "measurement": {
+            "present": true,
+            "npm_ci": true,
+            "npm_install": false
+          }
+        },
+        "missing_lockfiles": [],
+        "untracked_lockfiles": [],
+        "non_ci_dockerfiles": []
+      },
+      "unit": "projets non conformes",
+      "target": "100 %",
+      "message": "`npm ci` échoue si le lockfile ne correspond pas ; `npm install` peut le réécrire.",
+      "family": "Security (ISO/IEC 25010 integrity)",
+      "tool": "npm ci + package-lock.json (git ls-files)",
+      "command": "Présence des package-lock.json, suivi Git et lecture des Dockerfiles"
+    },
+    {
+      "id": "SE-17",
+      "name": "Validation Zod sur les endpoints d'écriture",
+      "status": "failed",
+      "value": {
+        "write_routes": 25,
+        "validated": 14,
+        "percent": 56.0,
+        "by_method": {
+          "post": {
+            "routes": 10,
+            "validated": 9
+          },
+          "delete": {
+            "routes": 6,
+            "validated": 0
+          },
+          "patch": {
+            "routes": 5,
+            "validated": 1
+          },
+          "put": {
+            "routes": 4,
+            "validated": 4
+          }
+        },
+        "missing": [
+          {
+            "file": "backend/src/routers/meeting.routes.ts",
+            "method": "delete",
+            "path": "/:id",
+            "line": 21,
+            "validated": false
+          },
+          {
+            "file": "backend/src/routers/meeting.routes.ts",
+            "method": "patch",
+            "path": "/:id",
+            "line": 26,
+            "validated": false
+          },
+          {
+            "file": "backend/src/routers/meeting.routes.ts",
+            "method": "patch",
+            "path": "/:id/validate",
+            "line": 32,
+            "validated": false
+          },
+          {
+            "file": "backend/src/routers/project.routes.ts",
+            "method": "delete",
+            "path": "/:id",
+            "line": 33,
+            "validated": false
+          },
+          {
+            "file": "backend/src/routers/project.routes.ts",
+            "method": "patch",
+            "path": "/:id/archive",
+            "line": 39,
+            "validated": false
+          },
+          {
+            "file": "backend/src/routers/report.routes.ts",
+            "method": "post",
+            "path": "/",
+            "line": 19,
+            "validated": false
+          },
+          {
+            "file": "backend/src/routers/report.routes.ts",
+            "method": "patch",
+            "path": "/:reportId",
+            "line": 25,
+            "validated": false
+          },
+          {
+            "file": "backend/src/routers/report.routes.ts",
+            "method": "delete",
+            "path": "/:reportId",
+            "line": 37,
+            "validated": false
+          },
+          {
+            "file": "backend/src/routers/sprint.routes.ts",
+            "method": "delete",
+            "path": "/:id",
+            "line": 31,
+            "validated": false
+          },
+          {
+            "file": "backend/src/routers/tasks.routes.ts",
+            "method": "delete",
+            "path": "/:id",
+            "line": 48,
+            "validated": false
+          },
+          {
+            "file": "backend/src/routers/userStory.routes.ts",
+            "method": "delete",
+            "path": "/:id",
+            "line": 31,
+            "validated": false
+          }
+        ]
+      },
+      "unit": "%",
+      "target": "100 %",
+      "message": "Tous les verbes d'écriture (POST, PUT, PATCH, DELETE) sont inclus ; une route est validée si validateRequest figure dans sa chaîne.",
+      "family": "Security (ISO/IEC 25010 integrity)",
+      "tool": "Script d'inventaire des routes (Python)",
+      "command": "Inventaire des appels router.<verbe>( dans backend/src/routers"
+    },
+    {
+      "id": "SE-23",
+      "name": "Rôle non choisi par le client à l'inscription (escalade de privilèges)",
+      "status": "failed",
+      "value": {
+        "schema_accepts_privileged_role": true,
+        "schema_issues": [],
+        "controller_forces_etudiant": false,
+        "user_built_from_raw_body": true
+      },
+      "unit": "règles violées",
+      "target": "100 % refusé / ignoré",
+      "message": "Le test exécute le schéma réel avec un rôle privilégié ; le contrôleur doit ensuite imposer ETUDIANT. Aucun compte n'est créé.",
+      "family": "Security (ISO/IEC 25010 authenticity)",
+      "tool": "Node + Zod (signupSchema réel)",
+      "command": "Exécution du vrai signupSchema avec role=ENCADRANT_UNIVERSITAIRE + lecture de auth.controller.ts"
+    },
+    {
+      "id": "SE-24",
+      "name": "Secret JWT ≥ 32 octets, refus de démarrer sinon",
+      "status": "failed",
+      "value": {
+        "short_secret_exit_code": 0,
+        "short_secret_refused": false,
+        "long_secret_exit_code": 0,
+        "short_secret_output": "{\"ok\":true,\"node_env\":\"production\"}"
+      },
+      "unit": "%",
+      "target": "100 %",
+      "message": "Le module réel est exécuté : un secret court doit provoquer un arrêt non nul, un secret de 32 octets doit démarrer.",
+      "family": "Security (ISO/IEC 25010 authenticity)",
+      "tool": "Node + Zod (config/env.ts réel)",
+      "command": "Exécution du vrai config/env.ts avec JWT_SECRET=short puis JWT_SECRET de 32 octets"
+    },
+    {
+      "id": "SE-25",
+      "name": "Politique de mot de passe ≥ 12 caractères + complexité",
+      "status": "failed",
+      "value": {
+        "weak_length_accepted": true,
+        "weak_complexity_accepted": true,
+        "strong_accepted": true,
+        "weak_length_issues": [],
+        "weak_complexity_issues": [],
+        "strong_issues": []
+      },
+      "unit": "%",
+      "target": "100 %",
+      "message": "Le schéma réel est exécuté sur trois mots de passe ; aucun compte n'est créé.",
+      "family": "Security (ISO/IEC 25010 authenticity)",
+      "tool": "Node + Zod (signupSchema réel)",
+      "command": "Exécution du vrai signupSchema sur 11 caractères, 12 caractères sans complexité et 13 caractères conformes"
+    },
+    {
+      "id": "SE-31",
+      "name": "Délais d'attente et résistance au slowloris",
+      "status": "failed",
+      "value": {
+        "held_open_seconds": 35.02,
+        "closed_or_answered": false,
+        "configured_timeouts": {},
+        "node_defaults_ms": {
+          "requestTimeout": 300000,
+          "headersTimeout": 60000,
+          "keepAliveTimeout": 5000
+        },
+        "transport_error": null
+      },
+      "unit": "secondes",
+      "target": "≤ 30 s",
+      "message": "Le serveur doit fermer ou répondre en ≤ 30 s ; un timeout à 35 s signifie que la connexion reste ouverte (slowloris).",
+      "family": "Security (ISO/IEC 25010 resistance)",
+      "tool": "Socket TCP brut (test slowloris)",
+      "command": "Connexion TCP à backend:3000, envoi d'en-têtes HTTP partiels, attente ≤ 30 s"
+    },
+    {
+      "id": "SE-34",
+      "name": "Logs sans secret ni donnée personnelle en clair",
+      "status": "failed",
+      "value": {
+        "log_calls": 12,
+        "finding_count": 1,
+        "findings": [
+          {
+            "file": "backend/src/controllers/sprint.controller.ts",
+            "line": 26,
+            "fields": [
+              "req.body"
+            ],
+            "call": "req.body"
+          }
+        ],
+        "runtime_log_capture": false
+      },
+      "unit": "fuites",
+      "target": "0 fuite",
+      "message": "Périmètre : code backend. La capture des logs d'exécution exigerait l'accès au stdout du conteneur backend, non monté dans le conteneur d'analyse ; cette limite est consignée dans le rapport.",
+      "family": "Security (ISO/IEC 25010 accountability)",
+      "tool": "Analyse statique des appels de journalisation (Python)",
+      "command": "Analyse des appels console.* et logger.* dans backend/src"
+    },
+    {
+      "id": "SE-03",
+      "name": "Champs password / refreshToken jamais sérialisés en JSON",
+      "status": "passed",
+      "value": {
+        "probes": {
+          "/api/projects": {
+            "status_code": 200,
+            "json": true
+          },
+          "/api/dashboard/timeline": {
+            "status_code": 200,
+            "json": true
+          }
+        },
+        "finding_count": 0,
+        "findings": []
+      },
+      "unit": "champs exposés",
+      "target": "100 % des réponses",
+      "message": "Les réponses réelles sont parcourues récursivement ; toute clé password ou refreshToken est une fuite.",
+      "family": "Security (ISO/IEC 25010 confidentiality)",
+      "tool": "Client HTTP Python (compte de test réel)",
+      "command": "POST /api/auth/login puis GET /api/projects et /api/dashboard/timeline, analyse récursive des clés JSON"
+    },
+    {
+      "id": "SE-05",
+      "name": "Cookie refreshToken : HttpOnly + Secure + SameSite=Strict",
+      "status": "failed",
+      "value": {
+        "cookie_present": true,
+        "http_only": true,
+        "secure": false,
+        "same_site": "samesite=strict",
+        "attributes": [
+          "expires=mon, 14 dec 2026 15:40:12 gmt",
+          "httponly",
+          "path=/",
+          "samesite=strict"
+        ]
+      },
+      "unit": "attributs manquants",
+      "target": "100 % conformes",
+      "message": "Le backend tourne en NODE_ENV=production ; Secure est donc exigible sur le cookie de refresh.",
+      "family": "Security (ISO/IEC 25010 confidentiality)",
+      "tool": "Client HTTP Python (en-tête Set-Cookie réel)",
+      "command": "POST /api/auth/login avec le compte de test, lecture de Set-Cookie"
+    },
+    {
+      "id": "SE-08",
+      "name": "Énumération de comptes via /api/auth/users/by-email/:email",
+      "status": "failed",
+      "value": {
+        "probes": {
+          "known_other_user": {
+            "status_code": 200,
+            "bytes": 291
+          },
+          "unknown_user": {
+            "status_code": 404,
+            "bytes": 105
+          }
+        },
+        "known_other_user_exposed": true
+      },
+      "unit": "réponses non neutres",
+      "target": "Réponse neutre, 0 email d'autrui exposé",
+      "message": "Un statut ou un corps différent révèle l'existence d'un compte ; la réponse ne doit pas contenir l'email d'autrui.",
+      "family": "Security (ISO/IEC 25010 confidentiality)",
+      "tool": "Client HTTP Python (deux appels réels)",
+      "command": "GET /api/auth/users/by-email/ avec un compte existant puis un compte inconnu, comparaison des statuts et du corps"
+    },
+    {
+      "id": "SE-11",
+      "name": "Injection NoSQL ($ne, $gt, $where) via body et query",
+      "status": "passed",
+      "value": {
+        "body_statuses": {
+          "login_ne": 400,
+          "login_gt": 400,
+          "login_where": 400,
+          "login_password_operator": 400
+        },
+        "query_status": 200,
+        "accepted": []
+      },
+      "unit": "payloads acceptés",
+      "target": "0 requête acceptée",
+      "message": "Zod doit refuser tout type non chaîne ; une query hostile ne doit jamais produire de 500.",
+      "family": "Security (ISO/IEC 25010 confidentiality)",
+      "tool": "Client HTTP Python (payloads hostiles)",
+      "command": "POST /api/auth/login avec $ne, $gt et $where dans le corps ; GET /api/projects?status[$ne]=DONE"
+    },
+    {
+      "id": "SE-13",
+      "name": "HTTPS forcé et HSTS sur l'environnement de staging",
+      "status": "failed",
+      "value": {
+        "status_code": 200,
+        "location": null,
+        "strict_transport_security": null,
+        "max_age": null,
+        "redirect_to_https": false
+      },
+      "unit": "règles non satisfaites",
+      "target": "301 → HTTPS, max-age ≥ 31536000",
+      "message": "L'environnement de référence est servi en HTTP local, sans TLS : la même requête doit être rejouée sur le staging HTTPS pour confirmer le résultat.",
+      "family": "Security (ISO/IEC 25010 confidentiality)",
+      "tool": "Client HTTP Python",
+      "command": "GET de l'URL frontend de référence, lecture de Location et Strict-Transport-Security"
+    },
+    {
+      "id": "SE-18",
+      "name": "Mot de passe haché bcrypt (cost ≥ 12), jamais en clair",
+      "status": "failed",
+      "value": {
+        "bcrypt": true,
+        "cost": 10,
+        "prefix": "$2b$10$",
+        "hash_length": 60
+      },
+      "unit": "cost",
+      "target": "0 clair, cost ≥ 12",
+      "message": "Le hash lui-même n'est jamais écrit dans le rapport.",
+      "family": "Security (ISO/IEC 25010 integrity)",
+      "tool": "Driver MongoDB (lecture seule)",
+      "command": "Lecture du hash stocké pour le compte de test ; seuls le préfixe et le coût sont rapportés"
+    },
+    {
+      "id": "SE-22",
+      "name": "JWT expiré ou signature invalide rejeté",
+      "status": "passed",
+      "value": {
+        "control_status": 200,
+        "wrong_signature_status": 401,
+        "expired_status": 401
+      },
+      "target": "100 % → 401",
+      "message": "Le jeton de contrôle valide prouve que le secret utilisé est le bon ; les deux autres doivent renvoyer 401.",
+      "family": "Security (ISO/IEC 25010 authenticity)",
+      "tool": "Client HTTP Python + signature HMAC-SHA256",
+      "command": "GET /api/projects avec trois jetons : contrôle valide, signature erronée, exp dépassé"
+    },
+    {
+      "id": "SE-26",
+      "name": "Rotation et révocation du refresh token (logout)",
+      "status": "passed",
+      "value": {
+        "first_refresh_status": 200,
+        "rotated_cookie_issued": true,
+        "reuse_old_status": 401,
+        "rotated_cookie_status": 200
+      },
+      "target": "100 % → 401",
+      "message": "Un refresh token déjà consommé doit être supprimé ; seul le nouveau doit fonctionner.",
+      "family": "Security (ISO/IEC 25010 authenticity)",
+      "tool": "Client HTTP Python (cookies réels)",
+      "command": "POST /api/auth/refresh-token deux fois avec l'ancien cookie puis une fois avec le nouveau"
+    },
+    {
+      "id": "SE-32",
+      "name": "Entrées malformées : aucune erreur 500 non maîtrisée",
+      "status": "passed",
+      "value": {
+        "schema_cases": 30,
+        "schema_throws": 0,
+        "schema_failures": [],
+        "live_statuses": {
+          "malformed_json": 400,
+          "wrong_types": 400,
+          "empty_body": 400
+        }
+      },
+      "unit": "réponses 500",
+      "target": "0 crash / 0 réponse 500",
+      "message": "Les schémas doivent échouer proprement et le serveur ne doit jamais répondre 500 à une entrée client.",
+      "family": "Security (ISO/IEC 25010 resistance)",
+      "tool": "Node (schémas Zod réels) + client HTTP Python",
+      "command": "Exécution des vrais signupSchema/loginSchema sur 15 entrées hostiles, puis requêtes HTTP malformées"
+    },
+    {
+      "id": "SE-33",
+      "name": "Journal d'audit : acteur + horodatage pour chaque mutation",
+      "status": "passed",
+      "value": {
+        "total_entries": 3,
+        "sampled": 3,
+        "with_actor": 3,
+        "with_timestamp": 3,
+        "with_transition": 3
+      },
+      "unit": "%",
+      "target": "100 % des mutations",
+      "message": "Le journal existant est audité ; prouver que chaque mutation écrit une entrée exigerait d'en produire puis de les supprimer, hors du périmètre lecture seule.",
+      "family": "Security (ISO/IEC 25010 accountability)",
+      "tool": "Driver MongoDB (lecture seule)",
+      "command": "Lecture de 50 entrées taskhistories au maximum : changedBy et createdAt"
+    },
+    {
+      "id": "SE-35",
+      "name": "Validation d'encadrant traçable (acteur, date, décision)",
+      "status": "failed",
+      "value": {
+        "total_entries": 0,
+        "sampled": 0,
+        "with_actor": 0,
+        "with_timestamp": 0,
+        "with_decision": 0
+      },
+      "unit": "%",
+      "target": "100 %",
+      "message": "Chaque validation doit porter l'encadrant, la date et la décision ; une collection vide ne prouve rien.",
+      "family": "Security (ISO/IEC 25010 non-repudiation)",
+      "tool": "Driver MongoDB (lecture seule)",
+      "command": "Lecture de 50 validations au maximum : validatorId, createdAt et status"
+    },
+    {
+      "id": "SE-07",
+      "name": "IDOR : accès aux ressources d'un autre utilisateur refusé",
+      "status": "passed",
+      "value": {
+        "probes": {
+          "task_of_other_student": {
+            "status_code": 403,
+            "refused": true
+          },
+          "project_of_other_student": {
+            "status_code": 403,
+            "refused": true
+          },
+          "html_report_of_other_student": {
+            "status_code": 403,
+            "refused": true
+          },
+          "delete_project_of_other_student": {
+            "status_code": 403,
+            "refused": true
+          },
+          "owner_still_sees_project": {
+            "status_code": 200
+          }
+        },
+        "cleanup": {
+          "project": {
+            "projects": 1,
+            "sprints": 0,
+            "stories": 0,
+            "tasks": 0,
+            "histories": 0
+          },
+          "user": {
+            "deleted": 1,
+            "refresh_tokens": 1
+          }
+        }
+      },
+      "unit": "accès non refusés",
+      "target": "100 % → 403 / 404",
+      "message": "Le second étudiant et son projet sont créés puis supprimés en finally ; le propriétaire revoit son projet intact.",
+      "family": "Security (ISO/IEC 25010 confidentiality)",
+      "tool": "Client HTTP Python (deux comptes étudiants réels)",
+      "command": "GET/DELETE du projet d'un autre étudiant, GET de son rapport HTML, GET de la tâche d'autrui"
+    },
+    {
+      "id": "SE-10",
+      "name": "Fichiers uploadés servis en téléchargement, jamais inline",
+      "status": "failed",
+      "value": {
+        "file": {
+          "status_code": 200,
+          "content_type": "application/pdf",
+          "content_disposition": null,
+          "x_content_type_options": null
+        },
+        "cleanup": {
+          "report_status": 204,
+          "file": "supprimé"
+        }
+      },
+      "unit": "en-têtes manquants",
+      "target": "100 % attachment + nosniff",
+      "message": "Un PDF stocké puis relu doit être servi en attachment et interdit au navigateur de renifler le type ; le fichier et l'enregistrement sont supprimés en finally.",
+      "family": "Security (ISO/IEC 25010 confidentiality)",
+      "tool": "Client HTTP Python (upload PDF réel)",
+      "command": "POST /api/reports avec un PDF minimal, GET /api/reports/report-file/<nom>, lecture des en-têtes"
+    },
+    {
+      "id": "SE-19",
+      "name": "Transitions de statut de tâche : machine à états respectée",
+      "status": "failed",
+      "value": {
+        "transitions": [
+          {
+            "transition": "TODO -> DONE (saut d'état)",
+            "status": 200,
+            "refused": false
+          },
+          {
+            "transition": "TODO -> INPROGRESS (autorisée)",
+            "status": 200,
+            "refused": false
+          },
+          {
+            "transition": "INPROGRESS -> TODO (retour arrière)",
+            "status": 200,
+            "refused": false
+          }
+        ],
+        "cleanup": {
+          "6b16d3604162d4a78ac4e6c1": {
+            "tasks": 1,
+            "histories": 1
+          },
+          "6b16d3604162d4a78ac4e6cf": {
+            "tasks": 0,
+            "histories": 2
+          }
+        }
+      },
+      "unit": "transitions interdites acceptées",
+      "target": "100 % des transitions interdites refusées",
+      "message": "Les tâches jetables et leur historique sont supprimés en finally ; la transition légale sert de témoin.",
+      "family": "Security (ISO/IEC 25010 integrity)",
+      "tool": "Client HTTP Python (tâches jetables)",
+      "command": "PATCH /api/tasks/:id/status : TO_DO→DONE, TO_DO→IN_PROGRESS, IN_PROGRESS→TO_DO"
+    },
+    {
+      "id": "SE-20",
+      "name": "XSS stocké dans les rapports HTML générés",
+      "status": "failed",
+      "value": {
+        "payload": "<script>alert('measure-936f1c')</script>",
+        "raw_payload_present": true,
+        "escaped_payload_present": false,
+        "report_bytes": 3962,
+        "cleanup": {
+          "tasks": 0,
+          "histories": 0
+        }
+      },
+      "unit": "contenus non échappés",
+      "target": "0 contenu non échappé",
+      "message": "La tâche piégée et son historique sont supprimés en finally ; l'absence de la charge brute prouve l'échappement.",
+      "family": "Security (ISO/IEC 25010 integrity)",
+      "tool": "Client HTTP Python (tâche piégée + rapport réel)",
+      "command": "Titre de tâche <script>Alert</script>, génération du rapport global, recherche de la charge brute"
+    },
+    {
+      "id": "SE-27",
+      "name": "Rate limiting sur /api/auth/login (force brute)",
+      "status": "failed",
+      "value": {
+        "attempts": 8,
+        "statuses": [
+          401,
+          401,
+          401,
+          401,
+          401,
+          401,
+          401,
+          401
+        ],
+        "rate_limited": false
+      },
+      "unit": "tentatives",
+      "target": "≤ 5/min/IP, 429 dès la 6e",
+      "message": "L'adresse email utilisée n'existe pas : aucun compte réel n'est verrouillé.",
+      "family": "Security (ISO/IEC 25010 resistance)",
+      "tool": "Client HTTP Python (8 tentatives réelles)",
+      "command": "Huit POST /api/auth/login erronés depuis la même adresse, lecture des statuts"
+    },
+    {
+      "id": "SE-28",
+      "name": "Verrouillage progressif après échecs répétés",
+      "status": "failed",
+      "value": {
+        "attempts": 10,
+        "statuses": [
+          401,
+          401,
+          401,
+          401,
+          401,
+          401,
+          401,
+          401,
+          401,
+          401
+        ],
+        "lock_signal": false,
+        "cleanup": {
+          "deleted": 1,
+          "refresh_tokens": 0
+        }
+      },
+      "unit": "échecs avant blocage",
+      "target": "Blocage 15 min",
+      "message": "Le compte sonde est supprimé en finally ; aucun compte réel n'est utilisé.",
+      "family": "Security (ISO/IEC 25010 resistance)",
+      "tool": "Client HTTP Python + driver MongoDB (nettoyage)",
+      "command": "POST /api/auth/signup (compte sonde), 10 POST /api/auth/login erronés, puis suppression du compte"
+    },
+    {
+      "id": "SE-29",
+      "name": "Analyse statique de sécurité (SAST)",
+      "status": "failed",
+      "value": {
+        "artifact": "docs/mesures/dev/security/semgrep.json",
+        "results": 6,
+        "flagged_error_or_high": 3
+      },
+      "unit": "findings ERROR/HIGH",
+      "target": "0 ERROR / HIGH",
+      "message": "Résultat issu du vrai Semgrep exécuté dans le run `measure`, pas d'un proxy statique.",
+      "family": "Security (ISO/IEC 25010 resistance)",
+      "tool": "Semgrep p/owasp-top-ten + p/nodejs + p/typescript",
+      "command": "semgrep scan --config p/owasp-top-ten --config p/nodejs --config p/typescript --json ; artéfact semgrep.json"
+    },
+    {
+      "id": "SE-15",
+      "name": "CVE HIGH/CRITICAL de l'image Docker",
+      "status": "failed",
+      "value": {
+        "scanned_artifacts": [
+          "trivy-backend.json",
+          "trivy-frontend.json"
+        ],
+        "high_or_critical": 121
+      },
+      "unit": "CVE HIGH/CRITICAL",
+      "target": "0.0",
+      "message": "Résultat issu du vrai Trivy sur les images Docker backend/frontend, pas du seul `npm audit`.",
+      "family": "Security (ISO/IEC 25010 integrity)",
+      "tool": "Trivy --severity HIGH,CRITICAL --exit-code 1",
+      "command": "trivy image --severity HIGH,CRITICAL --format=json ... ; run `measure`, images backend/frontend via socket Docker"
+    },
+    {
+      "id": "SE-30",
+      "name": "Scan dynamique de sécurité (DAST)",
+      "status": "failed",
+      "value": {
+        "artifact": "docs/mesures/dev/security/zap.json",
+        "high": 0,
+        "medium": 2,
+        "ignored_self_alerts": 1
+      },
+      "unit": "High/Medium",
+      "target": "0 High, 0 Medium",
+      "message": "Résultat issu du vrai ZAP baseline sur staging HTTPS ; SE-13 (HTTPS/HSTS) n'est pas équivalent.",
+      "family": "Security (ISO/IEC 25010 resistance)",
+      "tool": "OWASP ZAP baseline sur staging HTTPS",
+      "command": "zap-baseline.py -t https://staging.local:8443 -J zap.json -r zap.html -I"
+    }
+  ]
+}

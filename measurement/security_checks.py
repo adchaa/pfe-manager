@@ -38,7 +38,7 @@ from pathlib import Path
 from typing import Any, Iterator
 
 from .checks import command, compact_output
-from .core import MeasurementContext, MeasurementResult, measurement, result
+from .core import MeasurementContext, MeasurementResult, measure_run, measurement, result
 
 CONFIDENTIALITY = "Security (ISO/IEC 25010 confidentiality)"
 INTEGRITY = "Security (ISO/IEC 25010 integrity)"
@@ -2507,7 +2507,7 @@ def login_lockout(context: MeasurementContext) -> MeasurementResult:
 
 def _security_artifact(context: MeasurementContext, name: str) -> Any:
     """Return the parsed JSON artifact produced by a `measure` profile tool."""
-    path = context.root / "docs" / "mesures" / "v0" / "security" / name
+    path = context.root / "docs" / "mesures" / measure_run() / "security" / name
     if not path.exists():
         raise FileNotFoundError(f"Artefact manquant : {path}")
     return json.loads(path.read_text(encoding="utf-8", errors="replace"))
@@ -2516,7 +2516,7 @@ def _security_artifact(context: MeasurementContext, name: str) -> Any:
 @measurement
 def semgrep_sast(context: MeasurementContext) -> MeasurementResult:
     """SE-29: Semgrep p/owasp-top-ten + p/nodejs + p/typescript => 0 ERROR / HIGH."""
-    artifact = "docs/mesures/v0/security/semgrep.json"
+    artifact = f"docs/mesures/{measure_run()}/security/semgrep.json"
     try:
         data = _security_artifact(context, "semgrep.json")
         results = data.get("results", []) if isinstance(data, dict) else []
@@ -2605,7 +2605,7 @@ def trivy_docker_image(context: MeasurementContext) -> MeasurementResult:
 @measurement
 def zap_baseline_staging(context: MeasurementContext) -> MeasurementResult:
     """SE-30: OWASP ZAP baseline on staging HTTPS => 0 High, 0 Medium."""
-    artifact = "docs/mesures/v0/security/zap.json"
+    artifact = f"docs/mesures/{measure_run()}/security/zap.json"
     try:
         data = _security_artifact(context, "zap.json")
         sites = data.get("site", []) if isinstance(data, dict) else []
