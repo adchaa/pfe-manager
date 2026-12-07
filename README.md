@@ -32,6 +32,6 @@ npm test
 npm run test:coverage
 ```
 
-Unit tests cover the hotspots `task.service`, `meeting.service`, and `htmlReport.service`. Integration tests exercise the Express application (`app.ts`) and the report routes. Coverage is written to `backend/coverage/` (ignored by Git) and is meant to be published as a pipeline artefact.
+Unit tests cover the hotspots `task.service`, `meeting.service`, and `htmlReport.service`. Integration tests exercise the Express application (`app.ts`) and the report routes. Coverage is written to `backend/coverage/` (ignored by Git) and is meant to be published as a pipeline artefact; the `json-summary` reporter produces `coverage/coverage-summary.json` for the CI. `npm run test:coverage` fails when coverage drops below the targets declared in [`docs/contrat-qualite.md`](docs/contrat-qualite.md) (`TEST-01`): 30 % of lines globally, 70 % for `task.service` and `meeting.service`, 55 % for `htmlReport.service`.
 
 See [`measurement/AGENTS.md`](measurement/AGENTS.md) for the measurement list, report format, limits, and the rules for adding a new measurement safely.

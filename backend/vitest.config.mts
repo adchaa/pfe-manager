@@ -12,8 +12,17 @@ export default defineConfig({
     },
     coverage: {
       provider: "v8",
-      reporter: ["text", "lcov"],
+      reporter: ["text", "lcov", "json-summary"],
       reportsDirectory: "coverage",
+      thresholds: {
+        lines: 30,
+        statements: 30,
+        functions: 30,
+        branches: 20,
+        "src/services/task.service.ts": { lines: 70 },
+        "src/services/meeting.service.ts": { lines: 70 },
+        "src/services/htmlReport.service.ts": { lines: 55 },
+      },
       include: ["src/**/*.ts"],
       exclude: [
         "src/server.ts",
