@@ -1,0 +1,151 @@
+# Continuous delivery.
+#
+# On every push to the deployment branch this workflow:
+#   1. builds the backend and frontend images and pushes them to GHCR;
+#   2. runs the deploy job on a self-hosted runner installed on the server,
+#      which pulls the new images and restarts the stack with
+#      `docker compose up -d --wait`.
+#
+# The server is on a private network, so GitHub never connects to it: the
+# self-hosted runner opens outbound HTTPS to GitHub and polls for jobs.
+# No inbound port and no SSH key are needed.
+#
+# TEMPORARY: the deployment branch is `feature/cd` so the pipeline can be
+# tested. Switch it back to `main` once the test is done. On `main`, a merge
+# already went through a pull request whose CI run was green. The images are
+# tagged with the full commit SHA (for rollback) and `latest`.
+#
+# Optional repository variable:
+#   DEPLOY_PATH   directory on the server (default /opt/pfe-manager)
+name: CD
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+# Never cancel a deployment halfway through: the next one waits.
+concurrency:
+  group: cd-${{ github.ref }}
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+  packages: write
+
+env:
+  REGISTRY: ghcr.io
+  IMAGE_PREFIX: pfe-manager
+
+jobs:
+  # ---------------------------------------------------------------------------
+  # Build and publish the two application images to the GitHub registry
+  # ---------------------------------------------------------------------------
+  build-and-push:
+    name: Build and push ${{ matrix.image }}
+    # TEMPORARY: `feature/cd` for the test. Put `main` back afterwards.
+    if: github.ref_name == 'feature/cd'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - image: backend
+            dockerfile: backend/Dockerfile
+          - image: frontend
+            dockerfile: frontend/Dockerfile
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v7
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v3
+      - name: Log in to the container registry
+        uses: docker/login-action@v3
+        with:
+          registry: ${{ env.REGISTRY }}
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      # GHCR image names must be lowercase; the account name is not.
+      - name: Compute the lowercase image name
+        id: image
+        run: |
+          owner="$(echo '${{ github.repository_owner }}' | tr '[:upper:]' '[:lower:]')"
+          echo "name=${REGISTRY}/${owner}/${IMAGE_PREFIX}-${{ matrix.image }}" >> "$GITHUB_OUTPUT"
+      - name: Extract image metadata
+        id: meta
+        uses: docker/metadata-action@v5
+        with:
+          images: ${{ steps.image.outputs.name }}
+          tags: |
+            type=raw,value=${{ github.sha }}
+            type=raw,value=latest
+      - name: Build and push
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: ${{ matrix.dockerfile }}
+          push: true
+          tags: ${{ steps.meta.outputs.tags }}
+          labels: ${{ steps.meta.outputs.labels }}
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+
+  # ---------------------------------------------------------------------------
+  # Pull the published images on the server and restart the stack
+  # ---------------------------------------------------------------------------
+  deploy:
+    name: Deploy to the server
+    needs: build-and-push
+    # TEMPORARY: `feature/cd` for the test. Put `main` back afterwards.
+    if: github.ref_name == 'feature/cd'
+    # The runner is installed on the server itself, so the deployment runs
+    # there. The server only makes outbound connections to GitHub.
+    runs-on: [self-hosted, linux, pfe-manager]
+    timeout-minutes: 15
+    # Configure the `production` environment with required reviewers if you
+    # want a manual approval before every deployment.
+    environment: production
+    env:
+      DEPLOY_PATH: ${{ vars.DEPLOY_PATH || '/opt/pfe-manager' }}
+      IMAGE_TAG: ${{ github.sha }}
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v7
+      - name: Log in to the container registry
+        uses: docker/login-action@v3
+        with:
+          registry: ${{ env.REGISTRY }}
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - name: Compute the lowercase image owner
+        run: echo "IMAGE_OWNER=$(echo '${{ github.repository_owner }}' | tr '[:upper:]' '[:lower:]')" >> "$GITHUB_ENV"
+      - name: Pull the new images and restart the stack
+        run: |
+          set -euo pipefail
+          mkdir -p "$DEPLOY_PATH"
+          install -m 644 compose.prod.yaml "$DEPLOY_PATH/compose.prod.yaml"
+          cd "$DEPLOY_PATH"
+          docker compose -f compose.prod.yaml pull backend frontend
+          docker compose -f compose.prod.yaml up -d --remove-orphans
+          # podman-compose has no `up --wait`, so poll the health statuses.
+          if command -v podman >/dev/null 2>&1; then ENGINE=podman; else ENGINE=docker; fi
+          deadline=$((SECONDS + 180))
+          while :; do
+            pending=0
+            for name in pfe-manager-database pfe-manager-backend pfe-manager-frontend; do
+              state=$($ENGINE inspect -f '{{if .State.Health}}{{.State.Health.Status}}{{else}}{{.State.Status}}{{end}}' "$name" 2>/dev/null || echo missing)
+              if [ "$state" != healthy ] && [ "$state" != running ]; then
+                echo "$name: $state"
+                pending=1
+              fi
+            done
+            [ "$pending" -eq 0 ] && { echo "Stack is healthy."; break; }
+            if [ "$SECONDS" -ge "$deadline" ]; then
+              echo "Stack did not become healthy in time."
+              docker compose -f compose.prod.yaml ps
+              exit 1
+            fi
+            sleep 5
+          done
+          docker compose -f compose.prod.yaml ps
