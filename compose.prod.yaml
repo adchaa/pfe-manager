@@ -19,6 +19,7 @@
 services:
   database:
     image: mongo:8.0@sha256:479e85ced54ffb8a40dade1dcde2da2a9ae858515b9415e9cc54bfb8f0575d01
+    container_name: pfe-manager-database
     restart: unless-stopped
     environment:
       MONGO_INITDB_ROOT_USERNAME: ${MONGO_ROOT_USERNAME:?set MONGO_ROOT_USERNAME in .env}
@@ -34,6 +35,7 @@ services:
 
   backend:
     image: ${IMAGE_REGISTRY:-ghcr.io}/${IMAGE_OWNER:-adchaa}/pfe-manager-backend:${IMAGE_TAG:-latest}
+    container_name: pfe-manager-backend
     restart: unless-stopped
     environment:
       NODE_ENV: production
@@ -53,6 +55,7 @@ services:
 
   frontend:
     image: ${IMAGE_REGISTRY:-ghcr.io}/${IMAGE_OWNER:-adchaa}/pfe-manager-frontend:${IMAGE_TAG:-latest}
+    container_name: pfe-manager-frontend
     restart: unless-stopped
     depends_on:
       backend:

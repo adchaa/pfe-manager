@@ -127,5 +127,25 @@ jobs:
           install -m 644 compose.prod.yaml "$DEPLOY_PATH/compose.prod.yaml"
           cd "$DEPLOY_PATH"
           docker compose -f compose.prod.yaml pull backend frontend
-          docker compose -f compose.prod.yaml up -d --wait --wait-timeout 180 --remove-orphans
+          docker compose -f compose.prod.yaml up -d --remove-orphans
+          # podman-compose has no `up --wait`, so poll the health statuses.
+          if command -v podman >/dev/null 2>&1; then ENGINE=podman; else ENGINE=docker; fi
+          deadline=$((SECONDS + 180))
+          while :; do
+            pending=0
+            for name in pfe-manager-database pfe-manager-backend pfe-manager-frontend; do
+              state=$($ENGINE inspect -f '{{if .State.Health}}{{.State.Health.Status}}{{else}}{{.State.Status}}{{end}}' "$name" 2>/dev/null || echo missing)
+              if [ "$state" != healthy ] && [ "$state" != running ]; then
+                echo "$name: $state"
+                pending=1
+              fi
+            done
+            [ "$pending" -eq 0 ] && { echo "Stack is healthy."; break; }
+            if [ "$SECONDS" -ge "$deadline" ]; then
+              echo "Stack did not become healthy in time."
+              docker compose -f compose.prod.yaml ps
+              exit 1
+            fi
+            sleep 5
+          done
           docker compose -f compose.prod.yaml ps
