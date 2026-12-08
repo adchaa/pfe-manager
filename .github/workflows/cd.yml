@@ -21,7 +21,7 @@ name: CD
 
 on:
   push:
-    branches: [feature/cd]
+    branches: [main]
   workflow_dispatch:
 
 # Never cancel a deployment halfway through: the next one waits.
