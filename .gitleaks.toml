@@ -1,0 +1,22 @@
+# Configuration Gitleaks — voir docs/securite/devsecops.md.
+#
+# Un fichier .gitleaks.toml REMPLACE la configuration par défaut : sans
+# `useDefault = true`, plus aucune règle ne serait chargée et SE-01 passerait
+# à tort. On garde donc les règles par défaut et on ajoute une seule exception.
+title = "pfe-manager"
+
+[extend]
+useDefault = true
+
+# `generic-api-key` signale measurement/sonarqube_scan.py parce que le script
+# nomme un jeton SonarQube généré à l'exécution :
+#
+#   token_name = "iso5055-measurement-" + uuid.uuid4().hex
+#
+# C'est un faux positif : aucune valeur secrète n'est présente. L'exception est
+# limitée à ce préfixe pour qu'un vrai secret ajouté dans le même fichier soit
+# toujours détecté.
+[[allowlists]]
+description = "Nom de jeton SonarQube généré à l'exécution (faux positif generic-api-key)"
+regexTarget = "line"
+regexes = ['''iso5055-measurement-''']

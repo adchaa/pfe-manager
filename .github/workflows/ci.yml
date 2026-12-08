@@ -1,10 +1,11 @@
 # Continuous integration — cahier des charges §4.3.
 #
-# The pipeline is split into four stages expressed through `needs`:
+# The pipeline is split into five stages expressed through `needs`:
 #   1. Build            — backend compilation and frontend packaging
 #   2. Tests            — unit tests, then integration tests, then coverage
 #   3. Static analysis  — the automated phase 2 measurement suite
-#   4. Publish          — the versioned build artifact
+#   4. Security gate    — blocking DevSecOps controls (action 10 / 4.7)
+#   5. Publish          — the versioned build artifact
 #
 # Required status checks for `develop` and `main` must reference these job
 # names. Renaming a job changes the branch-protection configuration.
@@ -225,13 +226,31 @@ jobs:
             docs/mesures/v0/measurements.json
             docs/mesures/v0/security/
           if-no-files-found: warn
-
   # ---------------------------------------------------------------------------
-  # Stage 4 — Publish
+  # Stage 4 — Security gate (action 10 / 4.7)
+  # ---------------------------------------------------------------------------
+  security-gate:
+    name: Security gate — DevSecOps
+    needs: [static-analysis]
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out the gate script
+        uses: actions/checkout@v7
+      - name: Download the phase 2 report
+        uses: actions/download-artifact@v8
+        with:
+          name: phase2-measurements
+          path: phase2
+      - name: Enforce the security controls
+        run: python3 measurement/gate.py phase2/measurements.json
+  # ---------------------------------------------------------------------------
+  # Stage 5 — Publish
   # ---------------------------------------------------------------------------
   publish-build:
     name: Publish — build artifacts
-    needs: [build-backend, build-frontend, coverage, static-analysis]
+    needs: [build-backend, build-frontend, coverage, static-analysis, security-gate]
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
