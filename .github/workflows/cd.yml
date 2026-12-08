@@ -1,0 +1,144 @@
+# Continuous delivery.
+#
+# On every push to the deployment branch this workflow:
+#   1. builds the backend and frontend images and pushes them to GHCR;
+#   2. uploads `compose.prod.yaml` to the server, pulls the new images and
+#      restarts the stack with `docker compose up -d --wait`.
+#
+# TEMPORARY: the deployment branch is `feature/cd` so the pipeline can be
+# tested. Switch DEPLOY_BRANCH (and the trigger below) back to `main` once the
+# test is done. On `main`, a merge already went through a pull request whose
+# CI run was green. The images are tagged with the full commit SHA (for
+# rollback) and `latest`.
+#
+# Required repository secrets:
+#   DEPLOY_HOST      server hostname or IP
+#   DEPLOY_USER      SSH user (member of the docker group)
+#   DEPLOY_SSH_KEY   private SSH key (ed25519) allowed on the server
+# Optional:
+#   DEPLOY_PORT      SSH port (default 22)
+#   DEPLOY_PATH      directory on the server (default /opt/pfe-manager)
+name: CD
+
+on:
+  push:
+    branches: [feature/cd]
+  workflow_dispatch:
+
+# Never cancel a deployment halfway through: the next one waits.
+concurrency:
+  group: cd-${{ github.ref }}
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+  packages: write
+
+env:
+  REGISTRY: ghcr.io
+  IMAGE_PREFIX: pfe-manager
+
+jobs:
+  # ---------------------------------------------------------------------------
+  # Build and publish the two application images to the GitHub registry
+  # ---------------------------------------------------------------------------
+  build-and-push:
+    name: Build and push ${{ matrix.image }}
+    # TEMPORARY: `feature/cd` for the test. Put `main` back afterwards.
+    if: github.ref_name == 'feature/cd'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - image: backend
+            dockerfile: backend/Dockerfile
+          - image: frontend
+            dockerfile: frontend/Dockerfile
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v7
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v3
+      - name: Log in to the container registry
+        uses: docker/login-action@v3
+        with:
+          registry: ${{ env.REGISTRY }}
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      # GHCR image names must be lowercase; the account name is not.
+      - name: Compute the lowercase image name
+        id: image
+        run: |
+          owner="$(echo '${{ github.repository_owner }}' | tr '[:upper:]' '[:lower:]')"
+          echo "name=${REGISTRY}/${owner}/${IMAGE_PREFIX}-${{ matrix.image }}" >> "$GITHUB_OUTPUT"
+      - name: Extract image metadata
+        id: meta
+        uses: docker/metadata-action@v5
+        with:
+          images: ${{ steps.image.outputs.name }}
+          tags: |
+            type=raw,value=${{ github.sha }}
+            type=raw,value=latest
+      - name: Build and push
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: ${{ matrix.dockerfile }}
+          push: true
+          tags: ${{ steps.meta.outputs.tags }}
+          labels: ${{ steps.meta.outputs.labels }}
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+
+  # ---------------------------------------------------------------------------
+  # Pull the published images on the server and restart the stack
+  # ---------------------------------------------------------------------------
+  deploy:
+    name: Deploy to the server
+    needs: build-and-push
+    # TEMPORARY: `feature/cd` for the test. Put `main` back afterwards.
+    if: github.ref_name == 'feature/cd'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    # Configure the `production` environment with required reviewers if you
+    # want a manual approval before every deployment.
+    environment: production
+    env:
+      DEPLOY_HOST: ${{ secrets.DEPLOY_HOST }}
+      DEPLOY_USER: ${{ secrets.DEPLOY_USER }}
+      DEPLOY_PORT: ${{ secrets.DEPLOY_PORT || '22' }}
+      DEPLOY_PATH: ${{ secrets.DEPLOY_PATH || '/opt/pfe-manager' }}
+      IMAGE_TAG: ${{ github.sha }}
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v7
+      - name: Configure SSH
+        env:
+          DEPLOY_SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
+        run: |
+          set -euo pipefail
+          install -m 700 -d ~/.ssh
+          printf '%s\n' "$DEPLOY_SSH_KEY" > ~/.ssh/id_ed25519
+          chmod 600 ~/.ssh/id_ed25519
+          ssh-keyscan -p "$DEPLOY_PORT" -H "$DEPLOY_HOST" >> ~/.ssh/known_hosts 2>/dev/null
+      - name: Compute the lowercase image owner
+        run: echo "IMAGE_OWNER=$(echo '${{ github.repository_owner }}' | tr '[:upper:]' '[:lower:]')" >> "$GITHUB_ENV"
+      - name: Upload the production compose file
+        run: |
+          set -euo pipefail
+          scp -i ~/.ssh/id_ed25519 -P "$DEPLOY_PORT" \
+            compose.prod.yaml "$DEPLOY_USER@$DEPLOY_HOST:$DEPLOY_PATH/compose.prod.yaml"
+      - name: Pull the new images and restart the stack
+        run: |
+          set -euo pipefail
+          ssh -i ~/.ssh/id_ed25519 -p "$DEPLOY_PORT" "$DEPLOY_USER@$DEPLOY_HOST" \
+            bash -s -- "$DEPLOY_PATH" "$IMAGE_TAG" "$IMAGE_OWNER" <<'REMOTE'
+          set -euo pipefail
+          cd "$1"
+          export IMAGE_TAG="$2" IMAGE_OWNER="$3"
+          docker compose -f compose.prod.yaml pull backend frontend
+          docker compose -f compose.prod.yaml up -d --wait --wait-timeout 180 --remove-orphans
+          docker compose -f compose.prod.yaml ps
+          REMOTE
