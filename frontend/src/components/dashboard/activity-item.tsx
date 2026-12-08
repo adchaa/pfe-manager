@@ -57,14 +57,14 @@ export function ActivityItem({ event }: ActivityItemProps) {
       <div className="flex-1 min-w-0">
         <p className="text-sm text-gray-900">{message}</p>
         <div className="flex items-center gap-2 mt-0.5">
-          <span className="text-xs text-gray-400">by {actor}</span>
+          <span className="text-xs text-muted-foreground">by {actor}</span>
           <span className="text-xs text-gray-300">•</span>
-          <time className="text-xs text-gray-400">
+          <time className="text-xs text-muted-foreground">
             {formatDistanceToNow(new Date(event.date), { addSuffix: true })}
           </time>
         </div>
         {event.notes && (
-          <p className="text-xs text-gray-400 italic mt-1">"{event.notes}"</p>
+          <p className="text-xs text-muted-foreground italic mt-1">"{event.notes}"</p>
         )}
       </div>
     </div>

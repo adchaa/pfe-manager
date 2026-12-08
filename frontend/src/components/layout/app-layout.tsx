@@ -93,7 +93,12 @@ export function AppLayout({
 
       {/* Sidebar */}
       {isSidebarOpen && (
-        <div className="fixed inset-0 z-40 bg-black/30 backdrop-blur-sm" onClick={() => setIsSidebarOpen(false)} />
+        <button
+          type="button"
+          aria-label="Close menu"
+          className="fixed inset-0 z-40 bg-black/30 backdrop-blur-sm cursor-default"
+          onClick={() => setIsSidebarOpen(false)}
+        />
       )}
       <aside
         className={`fixed top-0 right-0 z-50 h-full w-72 bg-white shadow-2xl flex flex-col transition-transform duration-300 ease-in-out ${
@@ -102,7 +107,7 @@ export function AppLayout({
       >
         <div className="flex items-center justify-between px-5 py-4 border-b border-gray-100">
           <span className="font-semibold text-gray-900">Menu</span>
-          <button onClick={() => setIsSidebarOpen(false)} className="p-1.5 rounded-lg hover:bg-gray-100">
+            <button type="button" aria-label="Close menu" onClick={() => setIsSidebarOpen(false)} className="p-1.5 rounded-lg hover:bg-gray-100">
             <X className="w-4 h-4 text-gray-500" />
           </button>
         </div>
@@ -115,7 +120,7 @@ export function AppLayout({
             <p className="text-sm font-semibold text-gray-900 truncate">
               {currentUser?.firstName} {currentUser?.lastName}
             </p>
-            <p className="text-xs text-gray-400 truncate">{currentUser?.email}</p>
+            <p className="text-xs text-muted-foreground truncate">{currentUser?.email}</p>
             <span className="inline-block mt-0.5 text-xs font-medium text-indigo-600 bg-indigo-50 px-2 py-0.5 rounded-full">
               {currentUser?.role}
             </span>
@@ -140,7 +145,7 @@ export function AppLayout({
                 <Icon className="w-4 h-4" />
                 {label}
               </div>
-              <ChevronRight className={`w-3.5 h-3.5 ${isActive(path) ? "text-white/60" : "text-gray-400"}`} />
+              <ChevronRight className={`w-3.5 h-3.5 ${isActive(path) ? "text-white/60" : "text-muted-foreground"}`} />
             </button>
           ))}
         </nav>
@@ -158,8 +163,8 @@ export function AppLayout({
       <main className="pt-16">
 
         {(title || showBackButton || action) && (
-          <div className="border-b border-gray-200 bg-white px-6 py-4">
-            <div className="container mx-auto max-w-7xl flex items-center justify-between">
+          <div className="border-b border-gray-200 bg-white px-4 sm:px-6 py-4">
+            <div className="container mx-auto max-w-7xl flex flex-wrap items-center justify-between gap-3">
               <div className="flex items-center gap-4">
                 {showBackButton && (
                   <Button

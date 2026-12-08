@@ -237,7 +237,20 @@ export default function TasksPage() {
     tasks?.filter((t) => t.status === TaskStatus.DONE).length || 0
   const inProgressTasks =
     tasks?.filter((t) => t.status === TaskStatus.IN_PROGRESS).length || 0
-
+    const filterCards = [
+    { value: "ALL", label: "Total", count: totalTasks, Icon: Target,
+      active: "bg-slate-900 border-slate-900", idle: "border-slate-200 text-slate-900 hover:border-slate-400",
+      iconBgActive: "bg-slate-700", iconBgIdle: "bg-slate-50", iconIdle: "text-slate-600", labelIdle: "text-slate-500" },
+    { value: TaskStatus.TO_DO, label: "To Do", count: todoTasks, Icon: Clock,
+      active: "bg-blue-600 border-blue-600", idle: "border-blue-100 text-blue-900 hover:border-blue-300",
+      iconBgActive: "bg-blue-500", iconBgIdle: "bg-blue-50", iconIdle: "text-blue-600", labelIdle: "text-blue-600" },
+    { value: TaskStatus.IN_PROGRESS, label: "In Progress", count: inProgressTasks, Icon: Loader2,
+      active: "bg-amber-700 border-amber-700", idle: "border-amber-100 text-amber-900 hover:border-amber-300",
+      iconBgActive: "bg-amber-600", iconBgIdle: "bg-amber-50", iconIdle: "text-amber-700", labelIdle: "text-amber-700" },
+    { value: TaskStatus.DONE, label: "Done", count: doneTasks, Icon: Plus,
+      active: "bg-green-700 border-green-700", idle: "border-green-100 text-green-900 hover:border-green-300",
+      iconBgActive: "bg-green-600", iconBgIdle: "bg-green-50", iconIdle: "text-green-700", labelIdle: "text-green-700" },
+  ]
   const filteredByStatus =
     tasks?.filter((task) => {
       if (activeFilter === "ALL") return true
@@ -280,113 +293,32 @@ export default function TasksPage() {
       <div className="mb-8 bg-slate-50/50 p-4 rounded-3xl border border-slate-100">
         <div className="flex items-center justify-between gap-4">
           <div className="flex items-center gap-3 overflow-x-auto no-scrollbar">
-            {/* Carte Total */}
-            <div
-              onClick={() => setActiveFilter("ALL")}
-              className={`flex items-center gap-3 px-4 py-2.5 rounded-2xl min-w-[110px] cursor-pointer transition-all border ${
-                activeFilter === "ALL"
-                  ? "bg-slate-900 text-white border-slate-900 shadow-md"
-                  : "bg-white border-slate-200 text-slate-900 hover:border-slate-400"
-              }`}
-            >
-              <div
-                className={`p-1.5 rounded-lg ${activeFilter === "ALL" ? "bg-slate-700" : "bg-slate-50"}`}
-              >
-                <Target
-                  className={`h-4 w-4 ${activeFilter === "ALL" ? "text-white" : "text-slate-600"}`}
-                />
-              </div>
-              <div>
-                <p
-                  className={`text-[9px] font-bold uppercase leading-none mb-1 ${activeFilter === "ALL" ? "text-slate-300" : "text-slate-500"}`}
+            {filterCards.map((card) => {
+              const isActive = activeFilter === card.value
+              return (
+                <button
+                  key={card.value}
+                  type="button"
+                  aria-pressed={isActive}
+                  onClick={() => setActiveFilter(card.value)}
+                  className={`flex items-center gap-3 px-4 py-2.5 rounded-2xl min-w-[110px] text-left transition-all border ${
+                    isActive ? `${card.active} text-white shadow-md` : `bg-white ${card.idle}`
+                  }`}
                 >
-                  Total
-                </p>
-                <p className="text-base font-black leading-none">
-                  {totalTasks}
-                </p>
-              </div>
-            </div>
-
-            {/* Carte To Do  */}
-            <div
-              onClick={() => setActiveFilter("TODO")}
-              className={`flex items-center gap-3 px-4 py-2.5 rounded-2xl min-w-[110px] cursor-pointer transition-all border ${
-                activeFilter === "TODO"
-                  ? "bg-blue-600 text-white border-blue-600 shadow-md"
-                  : "bg-white border-blue-100 text-blue-900 hover:border-blue-300"
-              }`}
-            >
-              <div
-                className={`p-1.5 rounded-lg ${activeFilter === "TODO" ? "bg-blue-500" : "bg-blue-50"}`}
-              >
-                <Clock
-                  className={`h-4 w-4 ${activeFilter === "TODO" ? "text-white" : "text-blue-600"}`}
-                />
-              </div>
-              <div>
-                <p
-                  className={`text-[9px] font-bold uppercase leading-none mb-1 ${activeFilter === "TO_DO" ? "text-blue-100" : "text-blue-600"}`}
-                >
-                  To Do
-                </p>
-                <p className="text-base font-black leading-none">{todoTasks}</p>
-              </div>
-            </div>
-
-            {/* Carte In Progress */}
-            <div
-              onClick={() => setActiveFilter("INPROGRESS")}
-              className={`flex items-center gap-3 px-4 py-2.5 rounded-2xl min-w-[110px] cursor-pointer transition-all border ${
-                activeFilter === "INPROGRESS"
-                  ? "bg-amber-500 text-white border-amber-500 shadow-md"
-                  : "bg-white border-amber-100 text-amber-900 hover:border-amber-300"
-              }`}
-            >
-              <div
-                className={`p-1.5 rounded-lg ${activeFilter === "INPROGRESS" ? "bg-amber-400" : "bg-amber-50"}`}
-              >
-                <Loader2
-                  className={`h-4 w-4 ${activeFilter === "INPROGRESS" ? "text-white" : "text-amber-600"}`}
-                />
-              </div>
-              <div>
-                <p
-                  className={`text-[9px] font-bold uppercase leading-none mb-1 ${activeFilter === "INPROGRESS" ? "text-amber-50" : "text-amber-600"}`}
-                >
-                  In Progress
-                </p>
-                <p className="text-base font-black leading-none">
-                  {inProgressTasks}
-                </p>
-              </div>
-            </div>
-
-            {/* Carte Done */}
-            <div
-              onClick={() => setActiveFilter("DONE")}
-              className={`flex items-center gap-3 px-4 py-2.5 rounded-2xl min-w-[110px] cursor-pointer transition-all border ${
-                activeFilter === "DONE"
-                  ? "bg-green-600 text-white border-green-600 shadow-md"
-                  : "bg-white border-green-100 text-green-900 hover:border-green-300"
-              }`}
-            >
-              <div
-                className={`p-1.5 rounded-lg ${activeFilter === "DONE" ? "bg-green-500" : "bg-green-50"}`}
-              >
-                <Plus
-                  className={`h-4 w-4 rotate-45 ${activeFilter === "DONE" ? "text-white" : "text-green-600"}`}
-                />
-              </div>
-              <div>
-                <p
-                  className={`text-[9px] font-bold uppercase leading-none mb-1 ${activeFilter === "DONE" ? "text-green-100" : "text-green-600"}`}
-                >
-                  Done
-                </p>
-                <p className="text-base font-black leading-none">{doneTasks}</p>
-              </div>
-            </div>
+                  <span className={`p-1.5 rounded-lg ${isActive ? card.iconBgActive : card.iconBgIdle}`}>
+                    <card.Icon
+                      className={`h-4 w-4 ${card.value === TaskStatus.DONE ? "rotate-45" : ""} ${isActive ? "text-white" : card.iconIdle}`}
+                    />
+                  </span>
+                  <span>
+                    <span className={`block text-[9px] font-bold uppercase leading-none mb-1 ${isActive ? "text-white" : card.labelIdle}`}>
+                      {card.label}
+                    </span>
+                    <span className="block text-base font-black leading-none">{card.count}</span>
+                  </span>
+                </button>
+              )
+            })}
           </div>
 
           {/* Bouton Add New Task */}
@@ -421,7 +353,7 @@ export default function TasksPage() {
               <p className="text-gray-500 font-medium">
                 No tasks found for this story.
               </p>
-              <p className="text-sm text-gray-400">
+              <p className="text-sm text-muted-foreground">
                 Click "Add New Task" to get started.
               </p>
             </div>

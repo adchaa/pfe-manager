@@ -217,6 +217,12 @@ jobs:
         run: |
           jq '{status: .run.status, total: .progress.total, counts: .progress.counts}' \
             docs/mesures/v0/measurements.json
+      - name: Accessibility gate (axe - IN-1, IN-4)
+        run: |
+          jq '.measurements[] | select(.id=="IN-1" or .id=="IN-4") | {id, status, message}' \
+            docs/mesures/v0/measurements.json
+          jq -e '[.measurements[] | select((.id=="IN-1" or .id=="IN-4") and .status=="failed")] | length == 0' \
+            docs/mesures/v0/measurements.json
       - name: Upload the measurement report
         if: always()
         uses: actions/upload-artifact@v7

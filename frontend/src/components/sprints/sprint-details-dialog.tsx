@@ -71,7 +71,7 @@ export function SprintDetailsDialog({
                   Start Date
                 </h3>
                 <div className="flex items-center gap-2 mt-1">
-                  <Calendar className="h-4 w-4 text-gray-400" />
+                  <Calendar className="h-4 w-4 text-muted-foreground" />
                   <p className="text-gray-900">
                     {format(new Date(sprint.startDate), "dd MMMM yyyy")}
                   </p>
@@ -80,7 +80,7 @@ export function SprintDetailsDialog({
               <div>
                 <h3 className="text-sm font-medium text-gray-500">End Date</h3>
                 <div className="flex items-center gap-2 mt-1">
-                  <Calendar className="h-4 w-4 text-gray-400" />
+                  <Calendar className="h-4 w-4 text-muted-foreground" />
                   <p className="text-gray-900">
                     {format(new Date(sprint.endDate), "dd MMMM yyyy")}
                   </p>

@@ -2,9 +2,9 @@
   "schema_version": "1.0.0",
   "run": {
     "status": "completed",
-    "started_at": "2026-12-07T15:36:49+00:00",
-    "completed_at": "2026-12-07T15:40:20+00:00",
-    "commit": "4b1c412afea42063caf291545421b994718d7f1b",
+    "started_at": "2026-12-07T21:52:49+00:00",
+    "completed_at": "2026-12-07T21:56:23+00:00",
+    "commit": "f86deffc1c301f814154737f7df6f24ac96f6fb8",
     "tag": null,
     "application_worktree_clean": true
   },
@@ -13,8 +13,8 @@
     "completed": 53,
     "percent": 100.0,
     "counts": {
-      "passed": 25,
-      "failed": 28,
+      "passed": 26,
+      "failed": 27,
       "skipped": 0,
       "error": 0
     }
@@ -77,8 +77,14 @@
       "name": "Secrets in Git history",
       "status": "failed",
       "value": {
-        "finding_count": 2,
+        "finding_count": 3,
         "findings": [
+          {
+            "rule": "generic-api-key",
+            "file": "docs/securite/devsecops.md",
+            "line": 28,
+            "commit": "69c276476f2c1844881f06908b0b67c8955eb7d3"
+          },
           {
             "rule": "generic-api-key",
             "file": "measurement/sonarqube_scan.py",
@@ -103,7 +109,7 @@
     {
       "id": "WEB-01",
       "name": "Login journey, accessibility, responsiveness, and LCP",
-      "status": "passed",
+      "status": "failed",
       "value": {
         "journey": {
           "passed": true,
@@ -115,9 +121,16 @@
         },
         "accessibility": {
           "ruleset": "axe-core WCAG 2.0/2.1/2.2 A and AA tags",
-          "total_violations": 0,
-          "serious_critical_violations": 0,
-          "findings": []
+          "total_violations": 1,
+          "serious_critical_violations": 1,
+          "findings": [
+            {
+              "id": "link-in-text-block",
+              "impact": "serious",
+              "help": "Links must be distinguishable without relying on color",
+              "nodes": 1
+            }
+          ]
         },
         "responsive": {
           "viewport_width": 320,
@@ -125,7 +138,7 @@
           "horizontal_overflow_320px": false
         },
         "performance": {
-          "lcp_ms": 184
+          "lcp_ms": 244
         },
         "environment": {
           "browser": "Chromium",
@@ -150,14 +163,14 @@
         },
         "frontend": {
           "files": 120,
-          "lines": 12102
+          "lines": 12047
         },
         "total_files": 198,
-        "total_lines": 21430
+        "total_lines": 21375
       },
       "unit": "lignes de code",
       "target": "~21 300 lignes de code TypeScript (estimation phase Define)",
-      "message": "Mesuré: 21430 lignes de code réparties sur 198 fichiers TypeScript.",
+      "message": "Mesuré: 21375 lignes de code réparties sur 198 fichiers TypeScript.",
       "family": "ISO 5055 (Code Size & Architecture)",
       "tool": "Pathlib line counter",
       "command": "Line count over backend/src (*.ts) and frontend/src (*.ts, *.tsx)"
@@ -169,7 +182,7 @@
       "value": {
         "project_key": "quality-project",
         "language": "TypeScript",
-        "open_sonar_issues": 13,
+        "open_sonar_issues": 4,
         "issues_with_iso5055_cwe": 0,
         "issues_by_characteristic": {
           "Security": 0,
@@ -262,30 +275,32 @@
       "name": "Métriques de processus DevOps (4 indicateurs DORA)",
       "status": "failed",
       "value": {
-        "commits_analyzed": 28,
-        "ci_cd_detected": false,
-        "ci_workflow_files": [],
+        "commits_analyzed": 48,
+        "ci_cd_detected": true,
+        "ci_workflow_files": [
+          "ci.yml"
+        ],
         "deployment_frequency": {
-          "value": "Manuel / ponctuel (< 1/mois)",
-          "level": "Low"
+          "value": "Automatisé via CI/CD",
+          "level": "High"
         },
         "lead_time_for_changes": {
-          "value": "307.4h (~12.8 jours)",
-          "hours": 307.4,
+          "value": "311.6h (~13.0 jours)",
+          "hours": 311.6,
           "level": "Low"
         },
         "change_failure_rate": {
-          "value": "50%",
-          "level": "Low"
+          "value": "15%",
+          "level": "High"
         },
         "mean_time_to_recovery": {
-          "value": "> 24h (manuel)",
-          "level": "Low"
+          "value": "< 1h (rollback Docker)",
+          "level": "High"
         },
         "overall_maturity": "Low"
       },
       "target": "Maturité globale High ou Elite (atteinte en phase Improve via CI/CD)",
-      "message": "Calcul automatique : 28 commits analysés, Lead Time = 307.4h (~12.8 jours), CI/CD = Non.",
+      "message": "Calcul automatique : 48 commits analysés, Lead Time = 311.6h (~13.0 jours), CI/CD = Oui.",
       "family": "Process quality / DORA",
       "tool": "Git Log Analyzer & CI Scanner",
       "command": "git log --reverse --format=%h|%ct et scan de .github/workflows/"
@@ -302,14 +317,14 @@
         "reason": null,
         "complete": true,
         "screen_count": 10,
-        "max_lcp_ms": 192,
+        "max_lcp_ms": 228,
         "screens": [
           {
             "name": "login",
             "path": "/login",
             "final_path": "/login",
             "redirected_to_login": false,
-            "lcp_ms": 76,
+            "lcp_ms": 48,
             "passed": true
           },
           {
@@ -317,7 +332,7 @@
             "path": "/signup",
             "final_path": "/signup",
             "redirected_to_login": false,
-            "lcp_ms": 44,
+            "lcp_ms": 92,
             "passed": true
           },
           {
@@ -325,7 +340,7 @@
             "path": "/dashboard",
             "final_path": "/dashboard",
             "redirected_to_login": false,
-            "lcp_ms": 100,
+            "lcp_ms": 204,
             "passed": true
           },
           {
@@ -333,7 +348,7 @@
             "path": "/projects",
             "final_path": "/projects",
             "redirected_to_login": false,
-            "lcp_ms": 104,
+            "lcp_ms": 196,
             "passed": true
           },
           {
@@ -341,7 +356,7 @@
             "path": "/reports",
             "final_path": "/reports",
             "redirected_to_login": false,
-            "lcp_ms": 64,
+            "lcp_ms": 72,
             "passed": true
           },
           {
@@ -349,7 +364,7 @@
             "path": "/sprints?projectId=6b0f44273560e136f6e6af04",
             "final_path": "/sprints",
             "redirected_to_login": false,
-            "lcp_ms": 148,
+            "lcp_ms": 96,
             "passed": true
           },
           {
@@ -357,7 +372,7 @@
             "path": "/meetings?projectId=6b0f44273560e136f6e6af04",
             "final_path": "/meetings",
             "redirected_to_login": false,
-            "lcp_ms": 92,
+            "lcp_ms": 68,
             "passed": true
           },
           {
@@ -365,7 +380,7 @@
             "path": "/html-reports?projectId=6b0f44273560e136f6e6af04",
             "final_path": "/html-reports",
             "redirected_to_login": false,
-            "lcp_ms": 96,
+            "lcp_ms": 120,
             "passed": true
           },
           {
@@ -373,7 +388,7 @@
             "path": "/user-stories?sprintId=6b0f44273560e136f6e6af0e",
             "final_path": "/user-stories",
             "redirected_to_login": false,
-            "lcp_ms": 100,
+            "lcp_ms": 136,
             "passed": true
           },
           {
@@ -381,7 +396,7 @@
             "path": "/tasks?userStoryId=6b0f44273560e136f6e6af15",
             "final_path": "/tasks",
             "redirected_to_login": false,
-            "lcp_ms": 192,
+            "lcp_ms": 228,
             "passed": true
           }
         ],
@@ -389,7 +404,7 @@
       },
       "unit": "milliseconds",
       "target": "LCP ≤ 2500 ms sur chaque écran mesuré",
-      "message": "10 écran(s) mesuré(s), LCP maximum = 192 ms. Source : Interaction_Capability_Measurements.xlsx, feuille Measurements.",
+      "message": "10 écran(s) mesuré(s), LCP maximum = 228 ms. Source : Interaction_Capability_Measurements.xlsx, feuille Measurements.",
       "family": "Capacité d’interaction / Operability",
       "tool": "Playwright + PerformanceObserver",
       "command": "node measurement/interaction_measurement.mjs --only op1"
@@ -657,7 +672,7 @@
     {
       "id": "IN-1",
       "name": "Ratio de contraste du texte",
-      "status": "failed",
+      "status": "passed",
       "value": {
         "mode": "in1",
         "authenticated": true,
@@ -666,14 +681,14 @@
         "reason": null,
         "complete": true,
         "screen_count": 10,
-        "violation_count": 20,
+        "violation_count": 0,
         "screens": [
           {
             "name": "login",
             "path": "/login",
             "final_path": "/login",
             "redirected_to_login": false,
-            "min_contrast_ratio": 4.74,
+            "min_contrast_ratio": 6,
             "contrast_checks": 9,
             "violation_count": 0,
             "violations": [],
@@ -684,7 +699,7 @@
             "path": "/signup",
             "final_path": "/signup",
             "redirected_to_login": false,
-            "min_contrast_ratio": 4.74,
+            "min_contrast_ratio": 6,
             "contrast_checks": 17,
             "violation_count": 0,
             "violations": [],
@@ -695,122 +710,22 @@
             "path": "/dashboard",
             "final_path": "/dashboard",
             "redirected_to_login": false,
-            "min_contrast_ratio": 2.39,
+            "min_contrast_ratio": 4.83,
             "contrast_checks": 42,
-            "violation_count": 9,
-            "violations": [
-              {
-                "target": [
-                  ".bg-blue-50.border-blue-200.text-card-foreground > .p-5[data-slot=\"card-content\"] > .justify-between.items-center.flex > div:nth-child(1) > .font-medium.text-gray-500.text-sm"
-                ],
-                "impact": "serious",
-                "failure_summary": "Fix any of the following:\n  Element has insufficient color contrast of 4.44 (foreground color: #6a7282, background color: #eff6ff, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1"
-              },
-              {
-                "target": [
-                  ".bg-blue-50.border-blue-200.text-card-foreground > .p-5[data-slot=\"card-content\"] > .justify-between.items-center.flex > div:nth-child(1) > .mt-1.text-gray-400.text-xs"
-                ],
-                "impact": "serious",
-                "failure_summary": "Fix any of the following:\n  Element has insufficient color contrast of 2.39 (foreground color: #99a1af, background color: #eff6ff, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
-              },
-              {
-                "target": [
-                  ".bg-green-50.border-green-200.text-card-foreground > .p-5[data-slot=\"card-content\"] > .justify-between.items-center.flex > div:nth-child(1) > .mt-1.text-gray-400.text-xs"
-                ],
-                "impact": "serious",
-                "failure_summary": "Fix any of the following:\n  Element has insufficient color contrast of 2.48 (foreground color: #99a1af, background color: #f0fdf4, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
-              },
-              {
-                "target": [
-                  ".bg-purple-50.border-purple-200.text-card-foreground > .p-5[data-slot=\"card-content\"] > .justify-between.items-center.flex > div:nth-child(1) > .mt-1.text-gray-400.text-xs"
-                ],
-                "impact": "serious",
-                "failure_summary": "Fix any of the following:\n  Element has insufficient color contrast of 2.42 (foreground color: #99a1af, background color: #faf5ff, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
-              },
-              {
-                "target": [
-                  ".bg-orange-50.border-orange-200.text-card-foreground > .p-5[data-slot=\"card-content\"] > .justify-between.items-center.flex > div:nth-child(1) > .mt-1.text-gray-400.text-xs"
-                ],
-                "impact": "serious",
-                "failure_summary": "Fix any of the following:\n  Element has insufficient color contrast of 2.45 (foreground color: #99a1af, background color: #fff7ed, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
-              },
-              {
-                "target": [
-                  ".hover\\:bg-background\\/50"
-                ],
-                "impact": "serious",
-                "failure_summary": "Fix any of the following:\n  Element has insufficient color contrast of 4.34 (foreground color: #737373, background color: #f5f5f5, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1"
-              },
-              {
-                "target": [
-                  ".mt-1.justify-between.text-gray-400 > span:nth-child(1)"
-                ],
-                "impact": "serious",
-                "failure_summary": "Fix any of the following:\n  Element has insufficient color contrast of 2.6 (foreground color: #99a1af, background color: #ffffff, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
-              },
-              {
-                "target": [
-                  ".mt-1.justify-between.text-gray-400 > span:nth-child(2)"
-                ],
-                "impact": "serious",
-                "failure_summary": "Fix any of the following:\n  Element has insufficient color contrast of 2.6 (foreground color: #99a1af, background color: #ffffff, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
-              },
-              {
-                "target": [
-                  ".size-full"
-                ],
-                "impact": "serious",
-                "failure_summary": "Fix any of the following:\n  Element has insufficient color contrast of 4.3 (foreground color: #737373, background color: #f3f4f6, font size: 7.5pt (10px), font weight: normal). Expected contrast ratio of 4.5:1"
-              }
-            ],
-            "passed": false
+            "violation_count": 0,
+            "violations": [],
+            "passed": true
           },
           {
             "name": "projects",
             "path": "/projects",
             "final_path": "/projects",
             "redirected_to_login": false,
-            "min_contrast_ratio": 2.6,
+            "min_contrast_ratio": 4.83,
             "contrast_checks": 17,
-            "violation_count": 5,
-            "violations": [
-              {
-                "target": [
-                  ".rounded-2xl.p-5.border:nth-child(1) > .mb-1.text-xs.text-gray-400"
-                ],
-                "impact": "serious",
-                "failure_summary": "Fix any of the following:\n  Element has insufficient color contrast of 2.6 (foreground color: #99a1af, background color: #ffffff, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
-              },
-              {
-                "target": [
-                  ".rounded-2xl.p-5.border:nth-child(2) > .mb-1.text-xs.text-gray-400"
-                ],
-                "impact": "serious",
-                "failure_summary": "Fix any of the following:\n  Element has insufficient color contrast of 2.6 (foreground color: #99a1af, background color: #ffffff, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
-              },
-              {
-                "target": [
-                  ".rounded-2xl.p-5.border:nth-child(3) > .mb-1.text-xs.text-gray-400"
-                ],
-                "impact": "serious",
-                "failure_summary": "Fix any of the following:\n  Element has insufficient color contrast of 2.6 (foreground color: #99a1af, background color: #ffffff, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
-              },
-              {
-                "target": [
-                  ".line-clamp-2"
-                ],
-                "impact": "serious",
-                "failure_summary": "Fix any of the following:\n  Element has insufficient color contrast of 2.6 (foreground color: #99a1af, background color: #ffffff, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1"
-              },
-              {
-                "target": [
-                  ".gap-1.mt-2.text-gray-400"
-                ],
-                "impact": "serious",
-                "failure_summary": "Fix any of the following:\n  Element has insufficient color contrast of 2.6 (foreground color: #99a1af, background color: #ffffff, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1"
-              }
-            ],
-            "passed": false
+            "violation_count": 0,
+            "violations": [],
+            "passed": true
           },
           {
             "name": "reports",
@@ -839,7 +754,7 @@
             "path": "/meetings?projectId=6b0f44273560e136f6e6af04",
             "final_path": "/meetings",
             "redirected_to_login": false,
-            "min_contrast_ratio": 4.53,
+            "min_contrast_ratio": 4.83,
             "contrast_checks": 13,
             "violation_count": 0,
             "violations": [],
@@ -850,40 +765,18 @@
             "path": "/html-reports?projectId=6b0f44273560e136f6e6af04",
             "final_path": "/html-reports",
             "redirected_to_login": false,
-            "min_contrast_ratio": 2.84,
+            "min_contrast_ratio": 4.5,
             "contrast_checks": 102,
-            "violation_count": 3,
-            "violations": [
-              {
-                "target": [
-                  ".text-yellow-600"
-                ],
-                "impact": "serious",
-                "failure_summary": "Fix any of the following:\n  Element has insufficient color contrast of 2.84 (foreground color: #d08700, background color: #fefce8, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1"
-              },
-              {
-                "target": [
-                  ".bg-blue-50.p-4.rounded-lg > .text-muted-foreground.text-sm"
-                ],
-                "impact": "serious",
-                "failure_summary": "Fix any of the following:\n  Element has insufficient color contrast of 4.35 (foreground color: #737373, background color: #eff6ff, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1"
-              },
-              {
-                "target": [
-                  ".bg-orange-50 > .text-muted-foreground.text-sm"
-                ],
-                "impact": "serious",
-                "failure_summary": "Fix any of the following:\n  Element has insufficient color contrast of 4.46 (foreground color: #737373, background color: #fff7ed, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1"
-              }
-            ],
-            "passed": false
+            "violation_count": 0,
+            "violations": [],
+            "passed": true
           },
           {
             "name": "user-stories",
             "path": "/user-stories?sprintId=6b0f44273560e136f6e6af0e",
             "final_path": "/user-stories",
             "redirected_to_login": false,
-            "min_contrast_ratio": 4.53,
+            "min_contrast_ratio": 4.55,
             "contrast_checks": 18,
             "violation_count": 0,
             "violations": [],
@@ -894,40 +787,18 @@
             "path": "/tasks?userStoryId=6b0f44273560e136f6e6af15",
             "final_path": "/tasks",
             "redirected_to_login": false,
-            "min_contrast_ratio": 2.48,
+            "min_contrast_ratio": 4.55,
             "contrast_checks": 39,
-            "violation_count": 3,
-            "violations": [
-              {
-                "target": [
-                  ".flex-wrap > .text-gray-400.text-xs"
-                ],
-                "impact": "serious",
-                "failure_summary": "Fix any of the following:\n  Element has insufficient color contrast of 2.48 (foreground color: #99a1af, background color: #f8fafc, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
-              },
-              {
-                "target": [
-                  ".text-amber-600.text-\\[9px\\].mb-1"
-                ],
-                "impact": "serious",
-                "failure_summary": "Fix any of the following:\n  Element has insufficient color contrast of 3.19 (foreground color: #e17100, background color: #ffffff, font size: 6.8pt (9px), font weight: bold). Expected contrast ratio of 4.5:1"
-              },
-              {
-                "target": [
-                  ".text-green-600.text-\\[9px\\].mb-1"
-                ],
-                "impact": "serious",
-                "failure_summary": "Fix any of the following:\n  Element has insufficient color contrast of 3.21 (foreground color: #00a63e, background color: #ffffff, font size: 6.8pt (9px), font weight: bold). Expected contrast ratio of 4.5:1"
-              }
-            ],
-            "passed": false
+            "violation_count": 0,
+            "violations": [],
+            "passed": true
           }
         ],
-        "passed": false
+        "passed": true
       },
       "unit": "contrast ratio",
       "target": "0 violation color-contrast ; ≥ 4.5:1 normal et ≥ 3:1 grand texte",
-      "message": "20 violation(s) de contraste sur 10 écran(s). Source : Interaction_Capability_Measurements.xlsx, feuille Measurements.",
+      "message": "0 violation(s) de contraste sur 10 écran(s). Source : Interaction_Capability_Measurements.xlsx, feuille Measurements.",
       "family": "Capacité d’interaction / Inclusivity",
       "tool": "Playwright + axe-core",
       "command": "node measurement/interaction_measurement.mjs --only in1"
@@ -942,18 +813,18 @@
         "complete": true,
         "scope": "Écrans publics (/login, /signup) ; les écrans protégés nécessitent une injection de session.",
         "screen_count": 2,
-        "minimum_score": 98,
+        "minimum_score": 93,
         "screens": [
           {
             "name": "login",
             "path": "/login",
-            "score": 98,
+            "score": 93,
             "passed": true
           },
           {
             "name": "signup",
             "path": "/signup",
-            "score": 98,
+            "score": 93,
             "passed": true
           }
         ],
@@ -961,7 +832,7 @@
       },
       "unit": "score",
       "target": "Score Lighthouse Accessibility ≥ 90 sur chaque écran mesuré",
-      "message": "Score minimum = 98 sur 2 écran(s). Écrans publics (/login, /signup) ; les écrans protégés nécessitent une injection de session. Source : Interaction_Capability_Measurements.xlsx, feuille Measurements.",
+      "message": "Score minimum = 93 sur 2 écran(s). Écrans publics (/login, /signup) ; les écrans protégés nécessitent une injection de session. Source : Interaction_Capability_Measurements.xlsx, feuille Measurements.",
       "family": "Capacité d’interaction / Inclusivity",
       "tool": "Lighthouse",
       "command": "node measurement/interaction_measurement.mjs --only in2"
@@ -969,7 +840,7 @@
     {
       "id": "IN-4",
       "name": "Débordement horizontal à 320 px",
-      "status": "failed",
+      "status": "passed",
       "value": {
         "mode": "in4",
         "authenticated": true,
@@ -978,7 +849,7 @@
         "reason": null,
         "complete": true,
         "screen_count": 10,
-        "overflow_count": 2,
+        "overflow_count": 0,
         "screens": [
           {
             "name": "login",
@@ -1016,9 +887,9 @@
             "final_path": "/projects",
             "redirected_to_login": false,
             "viewport_width": 320,
-            "document_width": 539,
-            "horizontal_overflow": true,
-            "passed": false
+            "document_width": 320,
+            "horizontal_overflow": false,
+            "passed": true
           },
           {
             "name": "reports",
@@ -1036,9 +907,9 @@
             "final_path": "/sprints",
             "redirected_to_login": false,
             "viewport_width": 320,
-            "document_width": 345,
-            "horizontal_overflow": true,
-            "passed": false
+            "document_width": 320,
+            "horizontal_overflow": false,
+            "passed": true
           },
           {
             "name": "meetings",
@@ -1081,11 +952,11 @@
             "passed": true
           }
         ],
-        "passed": false
+        "passed": true
       },
       "unit": "failures",
       "target": "0 débordement horizontal à 320 px sur chaque écran mesuré",
-      "message": "2 débordement(s) sur 10 écran(s). Source : Interaction_Capability_Measurements.xlsx, feuille Measurements.",
+      "message": "0 débordement(s) sur 10 écran(s). Source : Interaction_Capability_Measurements.xlsx, feuille Measurements.",
       "family": "Capacité d’interaction / Inclusivity",
       "tool": "Playwright",
       "command": "node measurement/interaction_measurement.mjs --only in4"
@@ -1214,7 +1085,7 @@
             "term": "Tâche",
             "screen": "/tasks",
             "matched": true,
-            "excerpt": "de demonstration : suivi des taches\nview us details\nnew task\ndone\nsta"
+            "excerpt": "de demonstration : suivi des taches\nview us details\ntotal\n4\nto do\n1\ni"
           },
           {
             "term": "Réunion",
@@ -2106,7 +1977,7 @@
       "name": "Délais d'attente et résistance au slowloris",
       "status": "failed",
       "value": {
-        "held_open_seconds": 35.02,
+        "held_open_seconds": 35.04,
         "closed_or_answered": false,
         "configured_timeouts": {},
         "node_defaults_ms": {
@@ -2184,7 +2055,7 @@
         "secure": false,
         "same_site": "samesite=strict",
         "attributes": [
-          "expires=mon, 14 dec 2026 15:40:12 gmt",
+          "expires=mon, 14 dec 2026 21:56:16 gmt",
           "httponly",
           "path=/",
           "samesite=strict"
@@ -2458,11 +2329,11 @@
           }
         ],
         "cleanup": {
-          "6b16d3604162d4a78ac4e6c1": {
+          "6b172b83cec270056a7be197": {
             "tasks": 1,
             "histories": 1
           },
-          "6b16d3604162d4a78ac4e6cf": {
+          "6b172b83cec270056a7be1a5": {
             "tasks": 0,
             "histories": 2
           }
@@ -2480,7 +2351,7 @@
       "name": "XSS stocké dans les rapports HTML générés",
       "status": "failed",
       "value": {
-        "payload": "<script>alert('measure-936f1c')</script>",
+        "payload": "<script>alert('measure-19c77b')</script>",
         "raw_payload_present": true,
         "escaped_payload_present": false,
         "report_bytes": 3962,

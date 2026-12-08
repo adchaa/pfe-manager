@@ -140,10 +140,7 @@ function UserStoryItem({
 
   return (
     <div className="border rounded-lg overflow-hidden">
-      <div
-        className="p-4 cursor-pointer hover:bg-muted/50 transition-colors"
-        onClick={() => setIsExpanded(!isExpanded)}
-      >
+        <div className="p-4 hover:bg-muted/50 transition-colors">
         <div className="flex items-start justify-between gap-4">
           <div className="flex-1">
             <div className="flex items-center gap-2 flex-wrap mb-2">
@@ -185,7 +182,13 @@ function UserStoryItem({
               </div>
             </div>
           </div>
-          <Button variant="ghost" size="sm">
+          <Button
+            variant="ghost"
+            size="sm"
+            onClick={() => setIsExpanded(!isExpanded)}
+            aria-expanded={isExpanded}
+            aria-label={isExpanded ? "Collapse tasks" : "Expand tasks"}
+          >
             {isExpanded ? (
               <ChevronUp className="h-4 w-4" />
             ) : (

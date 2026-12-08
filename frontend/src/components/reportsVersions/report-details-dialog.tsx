@@ -71,10 +71,10 @@ export function ReportDetailsDialog({ report, open, onOpenChange }: ReportDetail
             <div>
               <h3 className="text-sm font-medium text-gray-500 mb-1">Uploaded By</h3>
               <div className="flex items-center gap-2 text-sm text-gray-800">
-                <User className="h-4 w-4 text-gray-400" />
+                <User className="h-4 w-4 text-muted-foreground" />
                 <span className="font-medium">{report.uploadedBy.firstName}</span>
                 <span className="font-medium">{report.uploadedBy.lastName}</span>
-                <span className="text-gray-400">·</span>
+                <span className="text-muted-foreground">·</span>
                 <span className="text-gray-500">{report.uploadedBy.email}</span>
               </div>
             </div>

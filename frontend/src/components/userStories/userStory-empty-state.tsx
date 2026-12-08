@@ -11,7 +11,7 @@ export function UserStoryEmptyState({ isStudent, onCreate }: UserStoryEmptyState
   return (
     <Card>
       <CardContent className="flex flex-col items-center justify-center py-12">
-        <Calendar className="h-12 w-12 text-gray-400 mb-4" />
+        <Calendar className="h-12 w-12 text-muted-foreground mb-4" />
         <p className="text-gray-500 mb-4">No user stories in this sprint yet</p>
         {/* Seul un etudiant peut creer une user story (roleGuard ETUDIANT cote backend) */}
         {isStudent && (
