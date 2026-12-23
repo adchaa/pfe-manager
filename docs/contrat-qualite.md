@@ -81,13 +81,13 @@ La mesure est un aperçu partiel fondé sur les CWE : SonarQube n'est pas un ana
 
 ## Testabilité — filet de sécurité
 
-Mesure, méthode, seuil et source de la feuille `securite-iso25010` (ligne `TEST-01`).
 
-| Characteristic | ID | Measurement name | Tool / method | Goal | Source |
-| --- | --- | --- | --- | --- | --- |
-| Testability | TEST-01 | Couverture de ligne globale et des services critiques | Vitest + `@vitest/coverage-v8` ; seuils dans `vitest.config.mts` ; artefact CI | ≥ 30 % global ; ≥ 70 % `task.service` et `meeting.service` ; ≥ 55 % `htmlReport.service` | Cahier §4.2 ; ISO/IEC 25010 §Testability |
 
-La couverture globale de lignes mesurée après la première campagne est de 33,22 %. La cible est fixée à 30 %, soit un plancher de non-régression : les contrôleurs et plusieurs services restent non testés et sont comptés dans le dénominateur, ce qui assume une couverture globale faible mais honnête. Les trois services critiques identifiés en 3.3 sont protégés par des seuils plus élevés : 70 % pour `task.service` (autorisations, transitions de statut) et `meeting.service` (planification, validation), 55 % pour `htmlReport.service` (statistiques et agrégations). Seuls le bootstrap (`server.ts`), les types, le Swagger généré et le seed sont exclus ; aucun service métier n'est exclu. La cible est un plancher destiné à être relevé en phase Improve.
+| Characteristic | ID | Measurement name | Tool / method | Goal |
+| --- | --- | --- | --- | --- | 
+| Testability | TEST-01 | Couverture de ligne globale et des services critiques | Vitest + `@vitest/coverage-v8` ; seuils dans `vitest.config.mts` ; artefact CI | ≥ 30 % global ; ≥ 70 % `task.service` et `meeting.service` ; ≥ 55 % `htmlReport.service` | 
+
+
 
 ## Règles de mesure
 
