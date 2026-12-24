@@ -20,6 +20,19 @@ feuille `securite-iso25010` de `docs/contrat-qualite.md`.
   quand sa mesure est verte.
 - Un identifiant absent du rapport fait échouer le gate : un rapport tronqué ne
   vaut pas un feu vert.
+- **Non-régression (phase Control)** : le rapport courant est comparé à la
+  meilleure mesure déjà enregistrée pour chaque identifiant (en CI, la
+  référence committée `docs/mesures/best/measurements.json` passée via
+  `--reference` ; sans option, tous les `docs/mesures/*/measurements.json`). Un
+  statut qui se dégrade ou une métrique qui va dans le mauvais sens passe le
+  gate au **rouge** et bloque `Publish` ; un résultat identique ou meilleur
+  maintient le **vert**. Un nouvel identifiant sans référence est signalé
+  `new` sans bloquer. Les mesures `skipped` (prérequis indisponible, par
+  exemple secrets de test absents) sont signalées et exclues de la
+  comparaison : une absence de prérequis n'est pas une régression. Les métriques
+  dépendantes de l'environnement (latences, score Lighthouse, base Trivy,
+  règles Semgrep/ZAP) portent une tolérance de bruit explicite dans
+  `METRIC_SPECS`.
 
 ## Exceptions documentées
 

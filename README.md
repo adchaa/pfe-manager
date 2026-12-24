@@ -43,7 +43,10 @@ Unit tests cover the hotspots `task.service`, `meeting.service`, and `htmlReport
 | 1. Build | `Build — backend (TypeScript compilation)`, `Build — frontend (Vite packaging)` | `npm ci`, `tsc` for the backend, `vite build` for the frontend |
 | 2. Tests | `Test — unit (backend)`, `Test — integration (backend)`, `Test — coverage report (backend)` | unit tests first, then integration tests, then the same suite with coverage and the `TEST-01` thresholds |
 | 3. Static analysis | `Static analysis — phase 2 measurements` | `docker compose --profile measure run --build --rm analyse`, the same command as the local measurement run |
-| 4. Publish | `Publish — build artifacts` | bundles `backend/dist` and `frontend/dist` into `pfe-manager-<sha>.tar.gz` |
+| 4. Quality gate | `Security gate — DevSecOps` | `python3 measurement/gate.py phase2/measurements.json`: blocking security controls plus regression check against the best previous measurement |
+| 5. Publish | `Publish — build artifacts` | bundles `backend/dist` and `frontend/dist` into `pfe-manager-<sha>.tar.gz` |
+
+The quality gate is blocking. The pipeline is **green** only when every blocking security control passes and no measurement degrades compared with the committed CI baseline `docs/mesures/best/measurements.json` (CI passes it with `--reference`): the same result keeps it green, an improvement keeps it green, and any worse status or metric turns it **red** and stops `Publish`. Skipped measurements (missing prerequisites such as test credentials) are reported and excluded from the comparison, and noisy environment-dependent metrics carry explicit tolerances in `METRIC_SPECS`. To check a report locally against a chosen reference run `python3 measurement/gate.py <report.json> --reference <best.json>`; without `--reference` the gate compares against all `docs/mesures/*/measurements.json`, and `--history <dir>` points that lookup at another directory.
 
 Published artefacts: `build-artifacts` (release bundle, 14 days), `backend-coverage` (`coverage-summary.json`, `lcov`), and `phase2-measurements` (`docs/mesures/v0/measurements.json` plus the security tool outputs).
 

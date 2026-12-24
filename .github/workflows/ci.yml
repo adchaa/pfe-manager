@@ -4,7 +4,8 @@
 #   1. Build            — backend compilation and frontend packaging
 #   2. Tests            — unit tests, then integration tests, then coverage
 #   3. Static analysis  — the automated phase 2 measurement suite
-#   4. Security gate    — blocking DevSecOps controls (action 10 / 4.7)
+#   4. Quality gate     — blocking DevSecOps controls and no measurement
+#                          regression against the best previous report (phase 5)
 #   5. Publish          — the versioned build artifact
 #
 # Required status checks for `develop` and `main` must reference these job
@@ -233,7 +234,7 @@ jobs:
             docs/mesures/v0/security/
           if-no-files-found: warn
   # ---------------------------------------------------------------------------
-  # Stage 4 — Security gate (action 10 / 4.7)
+  # Stage 4 — Quality gate (action 10 / 4.7 + phase 5 Control)
   # ---------------------------------------------------------------------------
   security-gate:
     name: Security gate — DevSecOps
@@ -242,15 +243,18 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      - name: Check out the gate script
+      - name: Check out the gate script and historical measurements
         uses: actions/checkout@v7
       - name: Download the phase 2 report
         uses: actions/download-artifact@v8
         with:
           name: phase2-measurements
           path: phase2
-      - name: Enforce the security controls
-        run: python3 measurement/gate.py phase2/measurements.json
+      # Blocks when a blocking security control is not passed or when any
+      # measurement degrades against the committed CI baseline. Same or
+      # improved keeps the gate green; skipped prerequisites are not compared.
+      - name: Enforce the quality gate (security and no regression)
+        run: python3 measurement/gate.py phase2/measurements.json --reference docs/mesures/best/measurements.json
   # ---------------------------------------------------------------------------
   # Stage 5 — Publish
   # ---------------------------------------------------------------------------
