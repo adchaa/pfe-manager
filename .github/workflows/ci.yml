@@ -175,7 +175,7 @@ jobs:
   # ---------------------------------------------------------------------------
   static-analysis:
     name: Static analysis — phase 2 measurements
-    needs: coverage
+    needs: [coverage, build-frontend]
     runs-on: ubuntu-latest
     timeout-minutes: 90
     steps:
