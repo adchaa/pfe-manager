@@ -260,7 +260,7 @@ jobs:
   # ---------------------------------------------------------------------------
   publish-build:
     name: Publish — build artifacts
-    needs: [build-backend, build-frontend, coverage, static-analysis, security-gate]
+    needs: [build-backend, coverage, static-analysis, security-gate]
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
