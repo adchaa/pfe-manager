@@ -10,6 +10,7 @@ const router = Router()
 router.post(
   "/",
   roleGuard(UserRole.ENCADRANT_ENTREPRISE, UserRole.ENCADRANT_UNIVERSITAIRE),
+  validateRequest(createValidationSchema, "body"),
   validationController.createValidation,
 )
 router.get("/task/:taskId", validationController.getValidationsByTaskId)
