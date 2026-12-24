@@ -239,7 +239,6 @@ jobs:
   security-gate:
     name: Security gate — DevSecOps
     needs: [static-analysis]
-    if: always()
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
