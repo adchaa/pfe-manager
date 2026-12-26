@@ -1,5 +1,102 @@
 # Quality project
 
+## Règles qualité et contribution 
+
+En bref : on ne pousse jamais directement sur `develop` ni `main`, on passe par une pull request relue, et la CI doit être verte.
+
+### Branches
+
+| Branche | Rôle |
+| --- | --- |
+| `main` | référence de production |
+| `develop` | intégration ; cible des PR de travail et de Dependabot |
+| `feature/*`, `refactor/*` | une branche par action, créée depuis `develop` |
+
+Règles attendues sur `main` et `develop` (elles se configurent dans GitHub, **Settings → Branches**, et ne sont pas versionnées dans ce dépôt) :
+
+- pull request obligatoire, aucun push direct ;
+- au moins une relecture approuvée, avec commentaire, par un autre membre ;
+- contrôles requis : `Build — backend (TypeScript compilation)`, `Build — frontend (Vite packaging)`, `Test — unit (backend)`, `Test — integration (backend)`, `Test — coverage report (backend)`, `Static analysis — phase 2 measurements`, `Security gate — DevSecOps`.
+
+Renommer un job de la CI oblige à mettre à jour ces contrôles requis.
+
+### Ce qui fait échouer la CI
+
+La CI s'exécute sur chaque PR et sur chaque push vers `main` ou `develop`.
+
+| Contrôle | Seuil bloquant |
+| --- | --- |
+| Compilation backend (`tsc`), packaging frontend (Vite) | aucune erreur |
+| Tests unitaires et d'intégration (backend) | tous passent |
+| Couverture globale | lignes, instructions, fonctions ≥ 30 % ; branches ≥ 20 % |
+| Couverture des lignes par service | `task.service` ≥ 70 %, `meeting.service` ≥ 70 %, `htmlReport.service` ≥ 55 % |
+| Suite de mesures | aucune mesure ne plante (`error`) |
+| Accessibilité `IN-1` (contraste), `IN-4` (320 px) | pas de statut `failed` |
+| Quality Gate : `SE-14` (`npm audit`) | 0 vulnérabilité `high` ou `critical` |
+| Quality Gate : non-régression | aucune mesure moins bonne que la référence |
+
+Les seuils de couverture sont dans [`backend/vitest.config.mts`](backend/vitest.config.mts).
+
+### Le Quality Gate
+
+C'est le script [`measurement/gate.py`](measurement/gate.py), et non le Quality Gate de SonarQube. Il compare le rapport de la CI à la référence [`docs/mesures/best/measurements.json`](docs/mesures/best/measurements.json). Il passe au rouge si :
+
+- `SE-14` n'est pas `passed` ;
+- le statut d'une mesure se dégrade (`passed` → `failed`, ou → `error`) ;
+- une métrique recule (plus de vulnérabilités, moins de conformité, etc.) ;
+- une mesure présente dans la référence disparaît du rapport.
+
+Tolérances pour le bruit de mesure : LCP 500 ms, score Lighthouse 5 points, CVE des images (`SE-15`) 50, Semgrep (`SE-29`) 5, ZAP (`SE-30`) 2, slowloris (`SE-31`) 10 s. Le détail est dans `METRIC_SPECS`.
+
+### Contrôles de sécurité
+
+| ID | Contrôle | Effet |
+| --- | --- | --- |
+| `SE-14` | dépendances npm (`npm audit`) | **bloquant** |
+| `SE-01` | secrets dans l'historique Git (Gitleaks) | avertissement + non-régression |
+| `SE-15` | CVE des images Docker (Trivy) | avertissement + non-régression |
+| `SE-29` | analyse statique (Semgrep) | avertissement + non-régression |
+| `SE-30` | scan dynamique (OWASP ZAP) | non-régression |
+
+Dependabot propose chaque lundi des mises à jour npm (backend et frontend) vers `develop`. Exceptions et conditions de passage en bloquant : [`docs/securite/devsecops.md`](docs/securite/devsecops.md). Liste des exigences : [`docs/contrat-qualite.md`](docs/contrat-qualite.md).
+
+### Ce que la CI ne protège pas encore
+
+Ces points restent à la charge de l'auteur et du relecteur :
+
+- **Mesures absentes de la référence.** La référence actuelle a été produite sans comptes de test : 24 mesures y sont `skipped`, dont `IN-1`, `IN-4` et les contrôles d'accès (`SE-07`). La non-régression ne les couvre pas tant qu'elle n'est pas régénérée.
+- **Mesures `skipped` dans un run.** Elles ne bloquent pas : une CI verte ne prouve pas qu'elles ont été exécutées.
+- **Vérifications hors CI.** Lint frontend, vérification TypeScript stricte du frontend (erreurs préexistantes), formatage Prettier, tests frontend (il n'y en a pas).
+- **Failles connues et ouvertes.** Voir le [tableau de bord](docs/tableau-de-bord.md), notamment `SE-23` (rôle choisi à l'inscription) et `SE-20` (XSS dans les rapports).
+- **Déploiement.** `cd.yml` se déclenche sur `main`, mais ses jobs ne s'exécutent que pour `feature/cd` (réglage temporaire) : une fusion dans `main` ne déploie rien.
+
+### Contribuer
+
+1. Créer la branche depuis `develop` à jour :
+   ```sh
+   git switch develop && git pull
+   git switch -c feature/ma-modification
+   ```
+2. Coder en suivant les conventions [backend](backend/CONTRIBUTING.md) ou [frontend](frontend/CONTRIBUTING.md). Ajouter les tests avec le code.
+3. Vérifier avant de pousser (Node 24, comme la CI) :
+   ```sh
+   (cd backend && npm ci && npm run build && npm run test:coverage && npm audit --audit-level=high)
+   (cd frontend && npm ci && npm exec -- vite build && npm run lint && npm audit --audit-level=high)
+   ```
+   Le lint peut signaler des erreurs déjà présentes : ne pas en ajouter.
+4. Pour une modification sensible (sécurité, Docker, dépendances, interface), lancer aussi la suite complète et le gate :
+   ```sh
+   docker compose --profile measure run --build --rm analyse
+   python3 measurement/gate.py docs/mesures/v0/measurements.json --reference docs/mesures/best/measurements.json
+   ```
+   La suite réécrit des fichiers dans `docs/mesures/v0/` : ne pas les commiter avec votre modification.
+5. Commiter avec un préfixe : `feat:`, `fix:`, `refactor:`, `test:`, `ci:`, `docs:` ou `chore:`.
+6. Ouvrir une PR **courte** vers `develop`, obtenir une relecture, fusionner quand la CI est verte.
+
+À ne jamais faire : commiter un secret, un `.env` ou une réponse HTTP brute (un jeton reste dans l'historique) ; baisser un seuil ou modifier la référence à la main pour obtenir du vert.
+
+**Si le gate est rouge,** les lignes `::error::` du job `Security gate — DevSecOps` nomment la mesure et la valeur en cause : corriger la régression. Si le recul est légitime, ou après une amélioration à verrouiller, remplacer la référence par le rapport d'un run CI (artefact `phase2-measurements`) dans une PR dédiée et justifiée.
+
 ## Run the application and quality measurements
 
 Prerequisite: Docker with the Compose plugin. From the repository root run:
