@@ -1,7 +1,7 @@
 # Tableau de bord avant / après
 
-- **v0-baseline** : commit `a13eb81`, 2026-12-05
-- **v1-final** : commit `9a9f120`, 2026-12-26
+- **v0-baseline** : commit, 2026-12-05
+- **v1-final** : commit , 2026-12-26
 - Mêmes outils et mêmes paramètres que v0 (services du profil `measure`). En v1, les scanners ont été lancés l'un après l'autre, puis `analyse`, car Semgrep et SonarQube en parallèle faisaient planter Docker Desktop (WSL).
 
 | Caractéristique ISO | Métrique | v0-baseline | v1-final | Cible | Cible atteinte ? | Justification |
