@@ -18,6 +18,9 @@ python3 -m measurement
 | `core.py` | `MeasurementContext`, `MeasurementResult`, `@measurement`, `result()` | Contract. Additive changes only. |
 | `checks.py` | Built-in checks; each is one `@measurement` function | Add new functions here. |
 | `runner.py` | Report envelope, git metadata, error isolation, exit code | Touch only to import a new check module. |
+| `gate.py` | Blocking CI quality gate: security policy plus no-regression comparison against the best previous report | Keep the CLI usable with a single report path; add `METRIC_SPECS` entries for new measurement IDs. |
+| `test_gate.py` | Stdlib unit tests for the gate (green/red, skipped prerequisites, noise tolerances, best-of-history) | Add a case when the gate policy changes. |
+| `../docs/mesures/best/measurements.json` | Committed CI baseline the workflow compares against | Refresh from a green CI run when the accepted baseline legitimately changes; never hand-edit metrics. |
 | `report.schema.json` | Output contract | Update only when a field is genuinely new; never change `schema_version` casually. |
 | `browser_measurement.mjs` | Playwright/axe helper used by `WEB-01` | Keep its stdout a single JSON object. |
 | `Dockerfile`, `package.json`, `package-lock.json` | Pinned analyzer image and JS deps | Any dependency change must be exact-pinned and rebuilt. |
