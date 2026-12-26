@@ -1,6 +1,6 @@
 {
   "SchemaVersion": 2,
-  "CreatedAt": "2026-12-26T01:34:20.529599271Z",
+  "CreatedAt": "2026-12-26T10:37:02.437640857Z",
   "ArtifactName": "pfe-manager-frontend:latest",
   "ArtifactType": "container_image",
   "Metadata": {
@@ -8,7 +8,7 @@
       "Family": "alpine",
       "Name": "3.23.4"
     },
-    "ImageID": "sha256:5d545154562d38cef4822633eece46e267832b6e9a4aa201c1ff7d8ee4eb6121",
+    "ImageID": "sha256:00ac985562ed9178a30a2a32061972b0e535314808c103f0a502da7dcbabf9a6",
     "DiffIDs": [
       "sha256:29df493baa13de438d6d2ece3a8333032e0b7b9b9d8cce4ee82194da255f61e1",
       "sha256:e6082cdc2516c48531390c6f369268148ed5189748b4cdbcb30d8de04d4ef146",
@@ -26,7 +26,7 @@
       "pfe-manager-frontend:latest"
     ],
     "RepoDigests": [
-      "pfe-manager-frontend@sha256:5d545154562d38cef4822633eece46e267832b6e9a4aa201c1ff7d8ee4eb6121"
+      "pfe-manager-frontend@sha256:00ac985562ed9178a30a2a32061972b0e535314808c103f0a502da7dcbabf9a6"
     ],
     "ImageConfig": {
       "architecture": "amd64",

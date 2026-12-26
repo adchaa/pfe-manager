@@ -2,9 +2,9 @@
   "schema_version": "1.0.0",
   "run": {
     "status": "completed",
-    "started_at": "2026-12-26T01:35:17+00:00",
-    "completed_at": "2026-12-26T01:39:41+00:00",
-    "commit": "9a9f12054befc5d72d42e6b5093d468a71d4fef8",
+    "started_at": "2026-12-26T10:37:47+00:00",
+    "completed_at": "2026-12-26T10:41:30+00:00",
+    "commit": "0af0b23aeb410e216bd41756341956b043c3a3f0",
     "tag": null,
     "application_worktree_clean": true
   },
@@ -13,8 +13,8 @@
     "completed": 53,
     "percent": 100.0,
     "counts": {
-      "passed": 25,
-      "failed": 28,
+      "passed": 26,
+      "failed": 27,
       "skipped": 0,
       "error": 0
     }
@@ -48,15 +48,15 @@
     {
       "id": "SE-14",
       "name": "High and critical npm dependency vulnerabilities",
-      "status": "failed",
+      "status": "passed",
       "value": {
         "high": 0,
-        "critical": 2,
+        "critical": 0,
         "projects": {
           "backend": {
             "high": 0,
-            "critical": 2,
-            "status": "failed"
+            "critical": 0,
+            "status": "passed"
           },
           "frontend": {
             "high": 0,
@@ -126,7 +126,7 @@
           "horizontal_overflow_320px": false
         },
         "performance": {
-          "lcp_ms": 288
+          "lcp_ms": 368
         },
         "environment": {
           "browser": "Chromium",
@@ -147,18 +147,18 @@
       "value": {
         "backend": {
           "files": 78,
-          "lines": 9328
+          "lines": 9329
         },
         "frontend": {
           "files": 120,
           "lines": 12047
         },
         "total_files": 198,
-        "total_lines": 21375
+        "total_lines": 21376
       },
       "unit": "lignes de code",
       "target": "~21 300 lignes de code TypeScript (estimation phase Define)",
-      "message": "Mesuré: 21375 lignes de code réparties sur 198 fichiers TypeScript.",
+      "message": "Mesuré: 21376 lignes de code réparties sur 198 fichiers TypeScript.",
       "family": "ISO 5055 (Code Size & Architecture)",
       "tool": "Pathlib line counter",
       "command": "Line count over backend/src (*.ts) and frontend/src (*.ts, *.tsx)"
@@ -263,7 +263,7 @@
       "name": "Métriques de processus DevOps (4 indicateurs DORA)",
       "status": "failed",
       "value": {
-        "commits_analyzed": 64,
+        "commits_analyzed": 68,
         "ci_cd_detected": true,
         "ci_workflow_files": [
           "cd.yml",
@@ -274,8 +274,8 @@
           "level": "High"
         },
         "lead_time_for_changes": {
-          "value": "339.5h (~14.1 jours)",
-          "hours": 339.5,
+          "value": "759.9h (~31.7 jours)",
+          "hours": 759.9,
           "level": "Low"
         },
         "change_failure_rate": {
@@ -289,7 +289,7 @@
         "overall_maturity": "Low"
       },
       "target": "Maturité globale High ou Elite (atteinte en phase Improve via CI/CD)",
-      "message": "Calcul automatique : 64 commits analysés, Lead Time = 339.5h (~14.1 jours), CI/CD = Oui.",
+      "message": "Calcul automatique : 68 commits analysés, Lead Time = 759.9h (~31.7 jours), CI/CD = Oui.",
       "family": "Process quality / DORA",
       "tool": "Git Log Analyzer & CI Scanner",
       "command": "git log --reverse --format=%h|%ct et scan de .github/workflows/"
@@ -306,14 +306,14 @@
         "reason": null,
         "complete": true,
         "screen_count": 10,
-        "max_lcp_ms": 164,
+        "max_lcp_ms": 212,
         "screens": [
           {
             "name": "login",
             "path": "/login",
             "final_path": "/login",
             "redirected_to_login": false,
-            "lcp_ms": 112,
+            "lcp_ms": 84,
             "passed": true
           },
           {
@@ -321,7 +321,7 @@
             "path": "/signup",
             "final_path": "/signup",
             "redirected_to_login": false,
-            "lcp_ms": 96,
+            "lcp_ms": 140,
             "passed": true
           },
           {
@@ -329,7 +329,7 @@
             "path": "/dashboard",
             "final_path": "/dashboard",
             "redirected_to_login": false,
-            "lcp_ms": 124,
+            "lcp_ms": 212,
             "passed": true
           },
           {
@@ -337,7 +337,7 @@
             "path": "/projects",
             "final_path": "/projects",
             "redirected_to_login": false,
-            "lcp_ms": 164,
+            "lcp_ms": 168,
             "passed": true
           },
           {
@@ -345,7 +345,7 @@
             "path": "/reports",
             "final_path": "/reports",
             "redirected_to_login": false,
-            "lcp_ms": 76,
+            "lcp_ms": 120,
             "passed": true
           },
           {
@@ -353,7 +353,7 @@
             "path": "/sprints?projectId=6b0f44273560e136f6e6af04",
             "final_path": "/sprints",
             "redirected_to_login": false,
-            "lcp_ms": 164,
+            "lcp_ms": 104,
             "passed": true
           },
           {
@@ -361,7 +361,7 @@
             "path": "/meetings?projectId=6b0f44273560e136f6e6af04",
             "final_path": "/meetings",
             "redirected_to_login": false,
-            "lcp_ms": 132,
+            "lcp_ms": 176,
             "passed": true
           },
           {
@@ -369,7 +369,7 @@
             "path": "/html-reports?projectId=6b0f44273560e136f6e6af04",
             "final_path": "/html-reports",
             "redirected_to_login": false,
-            "lcp_ms": 144,
+            "lcp_ms": 196,
             "passed": true
           },
           {
@@ -377,7 +377,7 @@
             "path": "/user-stories?sprintId=6b0f44273560e136f6e6af0e",
             "final_path": "/user-stories",
             "redirected_to_login": false,
-            "lcp_ms": 144,
+            "lcp_ms": 120,
             "passed": true
           },
           {
@@ -385,7 +385,7 @@
             "path": "/tasks?userStoryId=6b0f44273560e136f6e6af15",
             "final_path": "/tasks",
             "redirected_to_login": false,
-            "lcp_ms": 108,
+            "lcp_ms": 112,
             "passed": true
           }
         ],
@@ -393,7 +393,7 @@
       },
       "unit": "milliseconds",
       "target": "LCP ≤ 2500 ms sur chaque écran mesuré",
-      "message": "10 écran(s) mesuré(s), LCP maximum = 164 ms. Source : Interaction_Capability_Measurements.xlsx, feuille Measurements.",
+      "message": "10 écran(s) mesuré(s), LCP maximum = 212 ms. Source : Interaction_Capability_Measurements.xlsx, feuille Measurements.",
       "family": "Capacité d’interaction / Operability",
       "tool": "Playwright + PerformanceObserver",
       "command": "node measurement/interaction_measurement.mjs --only op1"
@@ -1966,7 +1966,7 @@
       "name": "Délais d'attente et résistance au slowloris",
       "status": "failed",
       "value": {
-        "held_open_seconds": 35.04,
+        "held_open_seconds": 35.0,
         "closed_or_answered": false,
         "configured_timeouts": {},
         "node_defaults_ms": {
@@ -2044,7 +2044,7 @@
         "secure": false,
         "same_site": "samesite=strict",
         "attributes": [
-          "expires=sat, 02 jan 2027 01:39:32 gmt",
+          "expires=sat, 02 jan 2027 10:41:22 gmt",
           "httponly",
           "path=/",
           "samesite=strict"
@@ -2318,11 +2318,11 @@
           }
         ],
         "cleanup": {
-          "6b2f1ad97078be7b472a8fc4": {
+          "6b2f99d654047a45437e1932": {
             "tasks": 1,
             "histories": 1
           },
-          "6b2f1ad97078be7b472a8fd2": {
+          "6b2f99d654047a45437e1934": {
             "tasks": 0,
             "histories": 2
           }
@@ -2340,7 +2340,7 @@
       "name": "XSS stocké dans les rapports HTML générés",
       "status": "failed",
       "value": {
-        "payload": "<script>alert('measure-8c1d7a')</script>",
+        "payload": "<script>alert('measure-51adf1')</script>",
         "raw_payload_present": true,
         "escaped_payload_present": false,
         "report_bytes": 3962,
@@ -2437,7 +2437,7 @@
           "trivy-backend.json",
           "trivy-frontend.json"
         ],
-        "high_or_critical": 140
+        "high_or_critical": 138
       },
       "unit": "CVE HIGH/CRITICAL",
       "target": "0.0",

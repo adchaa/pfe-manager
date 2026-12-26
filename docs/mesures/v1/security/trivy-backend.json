@@ -1,6 +1,6 @@
 {
   "SchemaVersion": 2,
-  "CreatedAt": "2026-12-26T01:34:17.609738141Z",
+  "CreatedAt": "2026-12-26T10:37:00.648254473Z",
   "ArtifactName": "pfe-manager-backend:latest",
   "ArtifactType": "container_image",
   "Metadata": {
@@ -8,7 +8,7 @@
       "Family": "debian",
       "Name": "12.15"
     },
-    "ImageID": "sha256:13a0c44353798ac365bc4de4c439c57dc7e88fb49c68843007ba0723058a1c94",
+    "ImageID": "sha256:0f95eef3f8e8c5807a78890e63faa7351a906ba773906bf805bee7b778cdd717",
     "DiffIDs": [
       "sha256:606229031e76a82c486df00d2565c45a89bb848a4df0fb315d9c4c47b3682530",
       "sha256:544f881af7a2a9f25338bb275a0f3b7e09b06ea587fb113aba521928e43121bb",
@@ -16,20 +16,20 @@
       "sha256:9e31f09af6d6091655a6a92970818690f5c6b3c5e47b0b483aae53f205b9d1a4",
       "sha256:79bcef9c2df5526dc963107a5878aa25ea492e88ae626c8c2e615b394bb3a469",
       "sha256:3e0577bae6a5a446cbd0b342d9e6da0e2e37243bb0474e909c68bb850e1bc81b",
-      "sha256:0cd72556d3cbfbab587f91ad8b4af6c1bd7f4a59e5bbfd291bea110e1941f653",
-      "sha256:80eaeebb5cd60c0368e9271eb8caf3ededf6daf319b3229e767c196324742fcb",
-      "sha256:8715f7320cf262b5875f15f16b645d50a2b43a92e96c7c44065deca1af1b575b",
-      "sha256:574a30e3e9d96ef8921f077646fbcc220289704bd291f51c8771a11a5a8270ca"
+      "sha256:b7fd09ee9a663394cd22bf8127b79efc8c503529dfb820fa994bf8b2772197d1",
+      "sha256:08dd2d0e467f3dac897107a6d30f3cd0260e63e6529009fa60da2f1620a13658",
+      "sha256:a07af2e043193f89dc23cb32076c8836367fec7c9432f0c88da48e9b40b009b2",
+      "sha256:a7970f8d563df6cbce9de62357ca839c11ca0fa085af71fb55e52c5a78346420"
     ],
     "RepoTags": [
       "pfe-manager-backend:latest"
     ],
     "RepoDigests": [
-      "pfe-manager-backend@sha256:13a0c44353798ac365bc4de4c439c57dc7e88fb49c68843007ba0723058a1c94"
+      "pfe-manager-backend@sha256:0f95eef3f8e8c5807a78890e63faa7351a906ba773906bf805bee7b778cdd717"
     ],
     "ImageConfig": {
       "architecture": "amd64",
-      "created": "2026-12-25T22:46:40.214246065Z",
+      "created": "2026-12-26T10:30:17.369131857Z",
       "history": [
         {
           "created": "2026-11-23T00:00:00Z",
@@ -92,39 +92,39 @@
           "comment": "buildkit.dockerfile.v0"
         },
         {
-          "created": "2026-12-07T17:07:45Z",
+          "created": "2026-12-26T10:29:41Z",
           "created_by": "COPY backend/package*.json ./ # buildkit",
           "comment": "buildkit.dockerfile.v0"
         },
         {
-          "created": "2026-12-07T17:08:04Z",
+          "created": "2026-12-26T10:30:03Z",
           "created_by": "RUN /bin/sh -c npm ci --omit=dev --no-audit --no-fund     \u0026\u0026 npm rebuild bcrypt --foreground-scripts     \u0026\u0026 npm cache clean --force # buildkit",
           "comment": "buildkit.dockerfile.v0"
         },
         {
-          "created": "2026-12-07T17:08:04Z",
+          "created": "2026-12-26T10:30:09Z",
           "created_by": "COPY /app/dist ./dist # buildkit",
           "comment": "buildkit.dockerfile.v0"
         },
         {
-          "created": "2026-12-25T22:46:40Z",
+          "created": "2026-12-26T10:30:17Z",
           "created_by": "RUN /bin/sh -c mkdir -p /app/uploads \u0026\u0026 chown -R node:node /app # buildkit",
           "comment": "buildkit.dockerfile.v0"
         },
         {
-          "created": "2026-12-25T22:46:40Z",
+          "created": "2026-12-26T10:30:17Z",
           "created_by": "USER node",
           "comment": "buildkit.dockerfile.v0",
           "empty_layer": true
         },
         {
-          "created": "2026-12-25T22:46:40Z",
+          "created": "2026-12-26T10:30:17Z",
           "created_by": "EXPOSE [3000/tcp]",
           "comment": "buildkit.dockerfile.v0",
           "empty_layer": true
         },
         {
-          "created": "2026-12-25T22:46:40Z",
+          "created": "2026-12-26T10:30:17Z",
           "created_by": "CMD [\"node\" \"dist/server.js\"]",
           "comment": "buildkit.dockerfile.v0",
           "empty_layer": true
@@ -140,10 +140,10 @@
           "sha256:9e31f09af6d6091655a6a92970818690f5c6b3c5e47b0b483aae53f205b9d1a4",
           "sha256:79bcef9c2df5526dc963107a5878aa25ea492e88ae626c8c2e615b394bb3a469",
           "sha256:3e0577bae6a5a446cbd0b342d9e6da0e2e37243bb0474e909c68bb850e1bc81b",
-          "sha256:0cd72556d3cbfbab587f91ad8b4af6c1bd7f4a59e5bbfd291bea110e1941f653",
-          "sha256:80eaeebb5cd60c0368e9271eb8caf3ededf6daf319b3229e767c196324742fcb",
-          "sha256:8715f7320cf262b5875f15f16b645d50a2b43a92e96c7c44065deca1af1b575b",
-          "sha256:574a30e3e9d96ef8921f077646fbcc220289704bd291f51c8771a11a5a8270ca"
+          "sha256:b7fd09ee9a663394cd22bf8127b79efc8c503529dfb820fa994bf8b2772197d1",
+          "sha256:08dd2d0e467f3dac897107a6d30f3cd0260e63e6529009fa60da2f1620a13658",
+          "sha256:a07af2e043193f89dc23cb32076c8836367fec7c9432f0c88da48e9b40b009b2",
+          "sha256:a7970f8d563df6cbce9de62357ca839c11ca0fa085af71fb55e52c5a78346420"
         ]
       },
       "config": {
@@ -2812,123 +2812,6 @@
           ],
           "PublishedDate": "2026-09-18T18:18:33.633Z",
           "LastModifiedDate": "2026-09-23T17:17:49.997Z"
-        },
-        {
-          "VulnerabilityID": "CVE-2026-126837",
-          "PkgID": "mongodb@6.20.0",
-          "PkgName": "mongodb",
-          "PkgPath": "app/node_modules/mongodb/package.json",
-          "PkgIdentifier": {
-            "PURL": "pkg:npm/mongodb@6.20.0",
-            "UID": "348b389ec701e787"
-          },
-          "InstalledVersion": "6.20.0",
-          "FixedVersion": "7.8.0",
-          "Status": "fixed",
-          "Layer": {
-            "Digest": "sha256:b2f9ed171fb528345be1e0a37e8837699ecbfd1f1f8a883d9ca2fd55f1bc500c",
-            "DiffID": "sha256:80eaeebb5cd60c0368e9271eb8caf3ededf6daf319b3229e767c196324742fcb"
-          },
-          "SeveritySource": "ghsa",
-          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-126837",
-          "DataSource": {
-            "ID": "ghsa",
-            "Name": "GitHub Security Advisory npm",
-            "URL": "https://github.com/advisories?query=type%3Areviewed+ecosystem%3Anpm"
-          },
-          "Title": "MongoDB Node.js driver SRV validation can redirect database traffic outside the expected domain",
-          "Description": "A validation flaw in the DNS SRV host discovery of the MongoDB Node.js driver may cause the driver to connect to a host outside the expected domain. For a mongodb+srv:// connection string, the driver checks each host name in the DNS SRV response against the domain of the connection string. The driver then builds the connection address from the original name, in which certain characters end the host name early. An unauthenticated party who can forge or change the DNS SRV response may redirect the connection to a host of their choice. TLS does not prevent this, because the driver verifies the server certificate against the redirected host name. This may result in unintended disclosure of application data and authentication credentials, and in altered query results. Applications that use mongodb:// connection strings are not affected.",
-          "Severity": "CRITICAL",
-          "CweIDs": [
-            "CWE-180"
-          ],
-          "VendorSeverity": {
-            "ghsa": 4
-          },
-          "CVSS": {
-            "ghsa": {
-              "V40Vector": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:H/VI:H/VA:N/SC:N/SI:N/SA:N",
-              "V40Score": 9.1
-            }
-          },
-          "References": [
-            "https://github.com/mongodb/node-mongodb-native",
-            "https://github.com/mongodb/node-mongodb-native/commit/19e2d3b83768d78754de6332345303c95b9f67eb",
-            "https://github.com/mongodb/node-mongodb-native/pull/5065",
-            "https://github.com/mongodb/node-mongodb-native/releases/tag/v7.8.0",
-            "https://github.com/mongodb/node-mongodb-native/security/advisories/GHSA-qmhq-mh7j-xr7c",
-            "https://jira.mongodb.org/browse/NODE-7830",
-            "https://nvd.nist.gov/vuln/detail/cve-2026-126837"
-          ],
-          "PublishedDate": "2026-11-12T17:17:33.32Z",
-          "LastModifiedDate": "2026-12-09T17:42:46.343Z"
-        },
-        {
-          "VulnerabilityID": "CVE-2026-119179",
-          "PkgID": "mongodb@6.20.0",
-          "PkgName": "mongodb",
-          "PkgPath": "app/node_modules/mongodb/package.json",
-          "PkgIdentifier": {
-            "PURL": "pkg:npm/mongodb@6.20.0",
-            "UID": "348b389ec701e787"
-          },
-          "InstalledVersion": "6.20.0",
-          "FixedVersion": "6.22.0, 7.8.0",
-          "Status": "fixed",
-          "Layer": {
-            "Digest": "sha256:b2f9ed171fb528345be1e0a37e8837699ecbfd1f1f8a883d9ca2fd55f1bc500c",
-            "DiffID": "sha256:80eaeebb5cd60c0368e9271eb8caf3ededf6daf319b3229e767c196324742fcb"
-          },
-          "SeveritySource": "ghsa",
-          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-119179",
-          "DataSource": {
-            "ID": "ghsa",
-            "Name": "GitHub Security Advisory npm",
-            "URL": "https://github.com/advisories?query=type%3Areviewed+ecosystem%3Anpm"
-          },
-          "Title": "mongodb: MongoDB Node.js driver: Information disclosure via premature connection pool reuse",
-          "Description": "A flaw in the connection management layer of the MongoDB Node.js driver can leave a pooled network connection in the pool for reuse while data from an earlier operation is still outstanding on it. In applications that enable an optional client-side operation timeout, an unauthenticated party that can send ordinary requests to the application may cause database replies to be paired with the wrong requests. This may result in unintended disclosure of other users' records, incorrect operation results being returned, and failures of legitimate requests.",
-          "Severity": "HIGH",
-          "CweIDs": [
-            "CWE-226"
-          ],
-          "VendorSeverity": {
-            "ghsa": 3,
-            "nvd": 3,
-            "redhat": 2
-          },
-          "CVSS": {
-            "ghsa": {
-              "V40Vector": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:H/VI:L/VA:L/SC:N/SI:N/SA:N",
-              "V40Score": 8.3
-            },
-            "nvd": {
-              "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:L/A:L",
-              "V3Score": 8.6
-            },
-            "redhat": {
-              "V3Vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:L/A:L",
-              "V3Score": 7
-            }
-          },
-          "References": [
-            "https://access.redhat.com/security/cve/CVE-2026-119179",
-            "https://github.com/mongodb/node-mongodb-native",
-            "https://github.com/mongodb/node-mongodb-native/commit/389fb72694bf8407b41ee153a3a9f3554d7e0e0b",
-            "https://github.com/mongodb/node-mongodb-native/commit/8345fe18cc7a22028e662c590ce49b1c48ded9bc",
-            "https://github.com/mongodb/node-mongodb-native/pull/5085",
-            "https://github.com/mongodb/node-mongodb-native/pull/5091",
-            "https://github.com/mongodb/node-mongodb-native/releases/tag/v6.22.0",
-            "https://github.com/mongodb/node-mongodb-native/releases/tag/v7.8.0",
-            "https://github.com/mongodb/node-mongodb-native/security/advisories/GHSA-77w5-j825-v4qm",
-            "https://jira.mongodb.org/browse/NODE-7929",
-            "https://jira.mongodb.org/browse/NODE-7958",
-            "https://nvd.nist.gov/vuln/detail/CVE-2026-119179",
-            "https://nvd.nist.gov/vuln/detail/cve-2026-119179",
-            "https://www.cve.org/CVERecord?id=CVE-2026-119179"
-          ],
-          "PublishedDate": "2026-11-03T14:17:33.617Z",
-          "LastModifiedDate": "2026-12-09T19:31:49.08Z"
         },
         {
           "VulnerabilityID": "CVE-2026-127109",

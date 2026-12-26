@@ -1,17 +1,17 @@
 # Tableau de bord avant / après
 
-- **v0-baseline** : commit, 2026-12-05
+- **v0-baseline** : commit , 2026-12-05
 - **v1-final** : commit , 2026-12-26
-- Mêmes outils et mêmes paramètres que v0 (services du profil `measure`). En v1, les scanners ont été lancés l'un après l'autre, puis `analyse`, car Semgrep et SonarQube en parallèle faisaient planter Docker Desktop (WSL).
+
 
 | Caractéristique ISO | Métrique | v0-baseline | v1-final | Cible | Cible atteinte ? | Justification |
 |---|---|---|---|---|---|---|
-| Toutes | Mesures conformes | 23 / 53 | 25 / 53 | Hausse | Conforme | |
+| Toutes | Mesures conformes | 23 / 53 | 26 / 53 | Hausse | Conforme | |
 | Maintenabilité | Dette technique : problèmes SonarQube ouverts | 56 | 4 | Baisse | Conforme |  |
 | Maintenabilité | LCOM moyen | Non mesuré | Non mesuré | – | – | Famille orientée objet non retenue : code surtout fonctionnel, CK ignorerait 81 % des lignes |
-| Fiabilité | Couverture de tests (Vitest) | 0 % (aucun test) | Non mesurée | ≥ 30 % | – | |
-| Sécurité | Dépendances HIGH/CRITICAL (npm audit) | 36 | 2 | 0 | Non conforme | La mise à jour des dépendances a ramené les 36 failles à 0 (mesure intermédiaire du 7 décembre). Les 2 restantes sont des failles CRITICAL du pilote mongodb (GHSA-qmhq-mh7j-xr7c, GHSA-77w5-j825-v4qm) publiées ensuite. Correction : passer à mongoose 9, version majeure à valider par les tests. |
-| Sécurité | CVE HIGH/CRITICAL des images (Trivy) | 147 | 140 | 0 | Non conforme | Utilisateur non root et build multi-stage faits, mais image de base Node inchangée : le non-root ne retire aucune CVE et de nouvelles CVE ont été publiées. Il aurait fallu passer à une image de base minimale à jour et reconstruire. |
+| Fiabilité | Couverture de tests (Vitest) | 0 % (aucun test) | 33,06 % | ≥ 30 % | Conforme | |
+| Sécurité | Dépendances HIGH/CRITICAL (npm audit) | 36 | 0 | 0 | Conforme |  |
+| Sécurité | CVE HIGH/CRITICAL des images (Trivy) | 147 | 138 | 0 | Non conforme | Utilisateur non root et build multi-stage faits, mais image de base Node inchangée : le non-root ne retire aucune CVE et de nouvelles CVE ont été publiées. Il aurait fallu passer à une image de base minimale à jour et reconstruire. |
 | Sécurité | Analyse statique ERROR/HIGH (Semgrep) | 3 | 1 | 0 | Non conforme | Les Dockerfiles de l'application sont corrigés. La dernière alerte porte sur measurement/Dockerfile (outil de mesure), laissé en root car il écrit dans le dépôt monté. |
 | Sécurité | Secrets dans l'historique Git (Gitleaks) | 7 | 1 | 0 | Non conforme | 7 secrets ramenés à 1 : il reste un refreshToken de test dans un ancien rapport de mesure commité (docs/mesures/dev, commit 7d7f529), issu d'une base locale jetable et expiré. Il aurait fallu ne jamais commiter de réponse HTTP brute ; correction : l'ignorer dans .gitleaksignore après vérification. |
 | Sécurité | Rôle choisi par le client (SE-23) | Non conforme | Non conforme | Refusé | Non conforme | Faille critique identifiée hors Pareto, correction non livrée faute de temps : imposer le rôle ETUDIANT côté serveur et créer les comptes encadrants par un administrateur. |
@@ -23,7 +23,7 @@
 | Capacité d'interaction | Violations axe graves sur la page de connexion (WEB-01) | 0 | 1 | 0 | Non conforme | Effet de bord de la correction du contraste (IN-1) : la couleur des liens « Sign up » / « Login » est maintenant trop proche du texte voisin (règle axe link-in-text-block). Correction : souligner ces liens en permanence (underline au lieu de hover:underline). |
 | Capacité d'interaction | Score d'accessibilité Lighthouse (IN-2) | 98 | 93 | ≥ 90 | Conforme |  |
 | (processus) | Fréquence de déploiement (DORA) | Manuel / ponctuel (< 1/mois) | Automatisé via CI/CD | ≥ 1 par semaine | Conforme |  |
-| (processus) | Délai de mise en production (DORA) | 175.8h (~7.3 jours) | 339.5h (~14.1 jours) | < 24 h | Non conforme | Mesuré sur tout l'historique Git, y compris les grosses branches des phases 1 à 3. Il aurait fallu des PR courtes dès le début ; la mesure ne distingue pas les PR récentes. |
+| (processus) | Délai de mise en production (DORA) | 175.8h (~7.3 jours) | 759.9h (~31.7 jours) | < 24 h | Non conforme | Mesuré sur tout l'historique Git, y compris les grosses branches des phases 1 à 3. Il aurait fallu des PR courtes dès le début ; la mesure ne distingue pas les PR récentes. |
 | (processus) | Taux d'échec des changements (DORA) | 50% | 15% | ≤ 15 % | Conforme |  |
 
 Une cible non atteinte est justifiée dans la colonne de droite : cause, et ce qu'il aurait fallu faire.
@@ -33,7 +33,7 @@ Une cible non atteinte est justifiée dans la colonne de droite : cause, et ce q
 | ID | Mesure | Famille | Cible | v0-baseline | v1-final | Évolution |
 |---|---|---|---|---|---|---|
 | STACK-01 | Running frontend, backend API, and API proxy | Product quality / integration | Frontend 200; backend rejects invalid login payload; same rejection through frontend proxy | Conforme | Conforme | = |
-| SE-14 | High and critical npm dependency vulnerabilities | Security (ISO/IEC 25010 integrity) | 0 high and 0 critical | Non conforme |  conforme | = |
+| SE-14 | High and critical npm dependency vulnerabilities | Security (ISO/IEC 25010 integrity) | 0 high and 0 critical | Non conforme | Conforme | Corrigée |
 | SE-01 | Secrets in Git history | Security (ISO/IEC 25010 confidentiality) | 0 findings across all refs | Non conforme | Non conforme | = |
 | WEB-01 | Login journey, accessibility, responsiveness, and LCP | Interaction capability / web quality | Journey passes; 0 serious/critical axe violations; no overflow at 320px; LCP <= 2500ms | Conforme | Non conforme | Recul |
 | CODE-01 | Taille du code source TypeScript (ISO 5055) | ISO 5055 (Code Size & Architecture) | ~21 300 lignes de code TypeScript (estimation phase Define) | Conforme | Conforme | = |
