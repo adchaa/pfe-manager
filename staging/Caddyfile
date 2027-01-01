@@ -7,6 +7,6 @@
 # ZAP ne valide pas la chaîne TLS des cibles qu'il scanne (CVE-2022-27820),
 # le certificat auto-signé est donc accepté sans configuration supplémentaire.
 staging.local:8443 {
-	reverse_proxy frontend:80
+	reverse_proxy frontend:8080
 	tls internal
 }

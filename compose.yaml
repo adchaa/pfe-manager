@@ -46,9 +46,9 @@ services:
       backend:
         condition: service_healthy
     ports:
-      - "${FRONTEND_PORT:-8080}:80"
+      - "${FRONTEND_PORT:-8080}:8080"
     healthcheck:
-      test: ["CMD", "wget", "-q", "--spider", "http://127.0.0.1/"]
+      test: ["CMD", "wget", "-q", "--spider", "http://127.0.0.1:8080/"]
       interval: 5s
       timeout: 5s
       retries: 20
@@ -64,7 +64,7 @@ services:
     working_dir: /opt/quality-measurement
     environment:
       PYTHONPATH: /opt/quality-measurement
-      MEASUREMENT_FRONTEND_URL: http://frontend
+      MEASUREMENT_FRONTEND_URL: http://frontend:8080
       MEASUREMENT_BACKEND_URL: http://backend:3000
       MEASUREMENT_TEST_EMAIL: ${MEASUREMENT_TEST_EMAIL:-}
       MEASUREMENT_TEST_PASSWORD: ${MEASUREMENT_TEST_PASSWORD:-}
