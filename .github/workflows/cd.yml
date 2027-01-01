@@ -10,10 +10,9 @@
 # self-hosted runner opens outbound HTTPS to GitHub and polls for jobs.
 # No inbound port and no SSH key are needed.
 #
-# TEMPORARY: the deployment branch is `feature/cd` so the pipeline can be
-# tested. Switch it back to `main` once the test is done. On `main`, a merge
-# already went through a pull request whose CI run was green. The images are
-# tagged with the full commit SHA (for rollback) and `latest`.
+# The deployment branch is `main`: a merge already went through a pull request
+# whose CI run was green. The images are tagged with the full commit SHA (for
+# rollback) and `latest`.
 #
 # Optional repository variable:
 #   DEPLOY_PATH   directory on the server (default /opt/pfe-manager)
@@ -43,8 +42,7 @@ jobs:
   # ---------------------------------------------------------------------------
   build-and-push:
     name: Build and push ${{ matrix.image }}
-    # TEMPORARY: `feature/cd` for the test. Put `main` back afterwards.
-    if: github.ref_name == 'feature/cd'
+    if: github.ref_name == 'main'
     runs-on: ubuntu-latest
     timeout-minutes: 30
     strategy:
@@ -97,8 +95,7 @@ jobs:
   deploy:
     name: Deploy to the server
     needs: build-and-push
-    # TEMPORARY: `feature/cd` for the test. Put `main` back afterwards.
-    if: github.ref_name == 'feature/cd'
+    if: github.ref_name == 'main'
     # The runner is installed on the server itself, so the deployment runs
     # there. The server only makes outbound connections to GitHub.
     runs-on: [self-hosted, linux, pfe-manager]
