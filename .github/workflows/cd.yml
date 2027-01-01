@@ -42,7 +42,6 @@ jobs:
   # ---------------------------------------------------------------------------
   build-and-push:
     name: Build and push ${{ matrix.image }}
-    if: github.ref_name == 'main'
     runs-on: ubuntu-latest
     timeout-minutes: 30
     strategy:
@@ -95,7 +94,6 @@ jobs:
   deploy:
     name: Deploy to the server
     needs: build-and-push
-    if: github.ref_name == 'main'
     # The runner is installed on the server itself, so the deployment runs
     # there. The server only makes outbound connections to GitHub.
     runs-on: [self-hosted, linux, pfe-manager]
