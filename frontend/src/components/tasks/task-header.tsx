@@ -46,7 +46,7 @@ export function TaskHeader({ userStory, onViewDetails }: TaskHeaderProps) {
             <div className="h-4 w-[1px] bg-gray-300 hidden md:block" />
 
             {userStory.updatedAt && (
-              <span className="text-gray-400 text-xs">
+              <span className="text-muted-foreground text-xs">
                 Last updated:{" "}
                 {new Date(userStory.updatedAt).toLocaleDateString()}
               </span>

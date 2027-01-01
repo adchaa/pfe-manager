@@ -1,5 +1,11 @@
 import api from "./api"
-import type { DashboardOverview, TimelineResponse, DashboardStats } from "@/types/dashboard.types"
+import type {
+  DashboardOverview,
+  DashboardProject,
+  DashboardStats,
+  SprintStats,
+  TimelineResponse,
+} from "@/types/dashboard.types"
 
 class DashboardService {
   async getOverview(): Promise<DashboardOverview> {
@@ -12,12 +18,12 @@ class DashboardService {
     return response.data.data
   }
 
-  async getProjectStats(projectId: string): Promise<any> {
+  async getProjectStats(projectId: string): Promise<unknown> {
     const response = await api.get(`/dashboard/project/${projectId}`)
     return response.data.data
   }
 
-  async getSprintsStats(): Promise<any> {
+  async getSprintsStats(): Promise<SprintStats[]> {
     const response = await api.get("/dashboard/sprints/stats")
     return response.data.data
   }
@@ -27,7 +33,7 @@ class DashboardService {
     return response.data.data
   }
 
-  async getActiveProjects(): Promise<any> {
+  async getActiveProjects(): Promise<DashboardProject[]> {
     const response = await api.get("/dashboard/active-projects")
     return response.data.data
   }

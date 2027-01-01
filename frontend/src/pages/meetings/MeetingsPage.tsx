@@ -1,7 +1,7 @@
 import { useMemo, useState } from "react"
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query"
 import { useNavigate, useSearchParams } from "react-router-dom"
-import { AlertCircle, ArrowLeft, Loader2, LogOut } from "lucide-react"
+import { AlertCircle, Loader2 } from "lucide-react"
 
 import authService from "@/services/auth.service"
 import meetingService from "@/services/meeting.service"
@@ -14,7 +14,6 @@ import { UserRole } from "@/types/enums"
 import type { Meeting } from "@/types/meeting.types"
 import type { TscheduleMeetingSchema, TupdateMeetingSchema } from "@/schemas/meeting.schema"
 
-import { Button } from "@/components/ui/button"
 import {
   Dialog,
   DialogContent,
@@ -39,7 +38,6 @@ import { MeetingForm } from "@/components/meetings/meeting-form"
 import { MeetingDetailsDialog } from "@/components/meetings/meeting-details-dialog"
 import { RefModel } from "@/types/enums"
 import { AppLayout } from "@/components/layout/app-layout"
-import { extractErrorMessage } from "@/lib/error"
 
 export default function MeetingsPage() {
   const navigate = useNavigate()
@@ -130,7 +128,7 @@ export default function MeetingsPage() {
         refs: (data.refs ?? []).filter((ref) => ref.referredToId.trim().length > 0),
       }),
     onSuccess: () => {
-      queryClient.invalidateQueries({
+      void queryClient.invalidateQueries({
         queryKey: ["meetings", projectIdFromUrl ?? "all"],
       })
       setIsCreateDialogOpen(false)
@@ -145,7 +143,7 @@ export default function MeetingsPage() {
         refs: data.refs?.filter((ref) => ref.referredToId.trim().length > 0),
       }),
     onSuccess: () => {
-      queryClient.invalidateQueries({
+      void queryClient.invalidateQueries({
         queryKey: ["meetings", projectIdFromUrl ?? "all"],
       })
       setEditingMeeting(null)
@@ -155,7 +153,7 @@ export default function MeetingsPage() {
   const deleteMeeting = useMutation({
     mutationFn: (id: string) => meetingService.delete(id),
     onSuccess: () => {
-      queryClient.invalidateQueries({
+      void queryClient.invalidateQueries({
         queryKey: ["meetings", projectIdFromUrl ?? "all"],
       })
       setDeletingMeeting(null)
@@ -165,7 +163,7 @@ export default function MeetingsPage() {
   const validateMeeting = useMutation({
     mutationFn: (id: string) => meetingService.validate(id),
     onSuccess: () => {
-      queryClient.invalidateQueries({
+      void queryClient.invalidateQueries({
         queryKey: ["meetings", projectIdFromUrl ?? "all"],
       })
     },
@@ -184,7 +182,7 @@ export default function MeetingsPage() {
   //   return (
   //     <div className="container mx-auto py-8 px-4 max-w-5xl">
   //       <div className="flex items-center justify-center h-64">
-  //         <Loader2 className="h-8 w-8 animate-spin text-gray-400" />
+  //         <Loader2 className="h-8 w-8 animate-spin text-muted-foreground" />
   //       </div>
   //     </div>
   //   )
@@ -194,8 +192,8 @@ export default function MeetingsPage() {
     return (
       <AppLayout title="Meetings" subtitle="Loading your data...">
         <div className="flex items-center justify-center h-96">
-          <Loader2 className="h-8 w-8 animate-spin text-gray-400" />
-          <span className="ml-2 text-gray-400">Loading Meetings...</span>
+          <Loader2 className="h-8 w-8 animate-spin text-muted-foreground" />
+          <span className="ml-2 text-muted-foreground">Loading Meetings...</span>
         </div>
       </AppLayout>
     )

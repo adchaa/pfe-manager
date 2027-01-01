@@ -9,6 +9,8 @@ import { Progress } from "@/components/ui/progress";
 import { useNavigate } from "react-router-dom";
 import authService from "@/services/auth.service";
 import type { SprintReport } from "@/types/htmlreport.types";
+import type { Project } from "@/types/project.types";
+import type { Sprint } from "@/types/sprint.types";
 import { StatusDistribution } from "./status-distribution";
 import { UserStoryList } from "./user-story-list";
 import { TaskHistory } from "./task-history";
@@ -17,8 +19,8 @@ interface SprintReportViewProps {
   report?: SprintReport;
   isLoading: boolean;
   error: Error | null;
-  project?: any;
-  selectedSprint?: any;
+  project?: Pick<Project, "_id">;
+  selectedSprint?: Pick<Sprint, "title" | "order">;
 }
 
 export function SprintReportView({ report, isLoading, error, project, selectedSprint }: SprintReportViewProps) {
@@ -26,11 +28,11 @@ export function SprintReportView({ report, isLoading, error, project, selectedSp
 
   const handleLogout = () => {
     authService.logout();
-    navigate("/login");
+    void navigate("/login");
   };
 
   const handleBack = () => {
-    navigate(`/sprints?projectId=${project?._id}`);
+    void navigate(`/sprints?projectId=${project?._id}`);
   };
 
   if (isLoading) {
@@ -232,7 +234,7 @@ function SprintValidationStats({ statistics }: { statistics: SprintReport['stati
       <div className="bg-yellow-50 p-4 rounded-lg">
         <div className="flex items-center gap-2">
           <AlertCircle className="h-5 w-5 text-yellow-600" />
-          <p className="text-sm text-yellow-600 font-medium">Pending Validations</p>
+          <p className="text-sm text-yellow-800 font-medium">Pending Validations</p>
         </div>
         <p className="text-2xl font-bold mt-2">{statistics.pendingValidations}</p>
       </div>

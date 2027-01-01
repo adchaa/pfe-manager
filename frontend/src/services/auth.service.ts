@@ -32,7 +32,7 @@ class AuthService {
         return response.data.token
       }
       return null
-    } catch (error) {
+    } catch {
       this.logout()
       return null
     }

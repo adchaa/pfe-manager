@@ -1,5 +1,12 @@
 import { TaskStatus, SprintStatus, ProjectState, MeetingStatus, ValidationStatus } from "./enums"
 
+/** Données complémentaires d'un événement de la chronologie (validation, version de rapport). */
+export interface TimelineEventData {
+  validator?: { firstName: string; lastName: string } | null
+  versionNumber?: number
+  uploadedBy?: { firstName: string; lastName: string } | null
+}
+
 export interface UserInfo {
   id: string
   firstName: string
@@ -226,7 +233,7 @@ export interface GlobalReport {
       date: string
       title: string
       description: string
-      data?: any
+      data?: TimelineEventData
     }>
   }
   sprints: SprintSummary[]

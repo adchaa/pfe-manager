@@ -9,5 +9,11 @@ RUN npm exec -- vite build
 FROM nginx:1.29-alpine@sha256:5616878291a2eed594aee8db4dade5878cf7edcb475e59193904b198d9b830de AS runtime
 COPY frontend/nginx.conf /etc/nginx/conf.d/default.conf
 COPY --from=build /app/dist /usr/share/nginx/html
+# Run as the unprivileged `nginx` user shipped with the image (uid 101).
+# The pid file and temp paths must be writable for the master process.
+RUN chown -R nginx:nginx /var/cache/nginx /etc/nginx/conf.d \
+    && touch /run/nginx.pid \
+    && chown nginx:nginx /run/nginx.pid
+USER nginx
 EXPOSE 80
 CMD ["nginx", "-g", "daemon off;"]

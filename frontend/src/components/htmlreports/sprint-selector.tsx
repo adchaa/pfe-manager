@@ -6,6 +6,7 @@ import {
   SelectValue,
 } from "@/components/ui/select"
 import type { Sprint } from "@/types/sprint.types"
+import { Label } from "@/components/ui/label"
 
 interface SprintSelectorProps {
   sprints: Sprint[]
@@ -20,11 +21,11 @@ export function SprintSelector({
 }: SprintSelectorProps) {
   return (
     <div className="bg-card p-4 rounded-lg border">
-      <label className="text-sm font-medium text-foreground mb-2 block">
+      <Label htmlFor="sprint-select" className="mb-2 block">
         Select Sprint
-      </label>
+      </Label>
       <Select value={selectedSprintId} onValueChange={onSelect}>
-        <SelectTrigger className="w-[300px]">
+        <SelectTrigger id="sprint-select" className="w-full sm:w-[300px]">
           <SelectValue placeholder="Choose a sprint" />
         </SelectTrigger>
         <SelectContent>

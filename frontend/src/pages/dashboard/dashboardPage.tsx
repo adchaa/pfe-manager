@@ -43,8 +43,8 @@ export default function DashboardPage() {
     return (
       <AppLayout title="Dashboard" subtitle="Loading your data...">
         <div className="flex items-center justify-center h-96">
-          <Loader2 className="h-8 w-8 animate-spin text-gray-400" />
-          <span className="ml-2 text-gray-400">Loading dashboard...</span>
+          <Loader2 className="h-8 w-8 animate-spin text-muted-foreground" />
+          <span className="ml-2 text-muted-foreground">Loading dashboard...</span>
         </div>
       </AppLayout>
     );
@@ -130,7 +130,7 @@ export default function DashboardPage() {
           </Card>
           <Card>
             <CardContent className="p-4 text-center">
-              <Clock className="h-8 w-8 text-gray-400 mx-auto mb-2" />
+              <Clock className="h-8 w-8 text-muted-foreground mx-auto mb-2" />
               <p className="text-2xl font-bold text-gray-900">{stats?.tasksTodo || 0}</p>
               <p className="text-xs text-gray-500">To Do</p>
             </CardContent>
@@ -169,7 +169,7 @@ export default function DashboardPage() {
             </CardHeader>
             <CardContent>
               {timelineEvents.length === 0 ? (
-                <div className="text-center py-8 text-gray-400 text-sm">
+                <div className="text-center py-8 text-muted-foreground text-sm">
                   No recent activity
                 </div>
               ) : (

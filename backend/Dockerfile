@@ -13,5 +13,9 @@ RUN npm ci --omit=dev --no-audit --no-fund \
     && npm rebuild bcrypt --foreground-scripts \
     && npm cache clean --force
 COPY --from=build /app/dist ./dist
+# Run as the unprivileged `node` user shipped with the image (uid 1000).
+# /app/uploads is created here so the named volume inherits its ownership.
+RUN mkdir -p /app/uploads && chown -R node:node /app
+USER node
 EXPOSE 3000
 CMD ["node", "dist/server.js"]

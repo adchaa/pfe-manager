@@ -1,4 +1,3 @@
-import { useState, useEffect } from "react";
 import { useSearchParams, useNavigate } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
 import { AlertCircle, Loader2 } from "lucide-react";
@@ -20,11 +19,8 @@ export default function HtmlReportsPage() {
   const projectIdFromUrl = searchParams.get("projectId");
   const sprintIdFromUrl = searchParams.get("sprintId");
 
-  const [isSprintReport, setIsSprintReport] = useState<boolean>(false);
-
-  useEffect(() => {
-    setIsSprintReport(!!sprintIdFromUrl);
-  }, [sprintIdFromUrl]);
+  // Valeur derivee de l'URL : pas besoin d'un state synchronise par useEffect
+  const isSprintReport = !!sprintIdFromUrl;
 
   const {
     data: project,
@@ -113,8 +109,8 @@ export default function HtmlReportsPage() {
     return (
       <AppLayout title="Loading..." showBackButton onBack={() => navigate("/projects")}>
         <div className="flex items-center justify-center h-64">
-          <Loader2 className="h-8 w-8 animate-spin text-gray-400" />
-          <span className="ml-2 text-gray-400">Loading project...</span>
+          <Loader2 className="h-8 w-8 animate-spin text-muted-foreground" />
+          <span className="ml-2 text-muted-foreground">Loading project...</span>
         </div>
       </AppLayout>
     );
@@ -141,8 +137,8 @@ export default function HtmlReportsPage() {
     return (
       <AppLayout title="Loading Sprints..." showBackButton onBack={() => navigate(-1)}>
         <div className="flex items-center justify-center h-64">
-          <Loader2 className="h-8 w-8 animate-spin text-gray-400" />
-          <span className="ml-2 text-gray-400">Loading sprints...</span>
+          <Loader2 className="h-8 w-8 animate-spin text-muted-foreground" />
+          <span className="ml-2 text-muted-foreground">Loading sprints...</span>
         </div>
       </AppLayout>
     );
@@ -167,9 +163,9 @@ export default function HtmlReportsPage() {
       showBackButton
       onBack={() => {
         if (!isSprintReport) {
-          navigate("/projects");
+          void navigate("/projects");
         } else {
-          navigate(-1);
+          void navigate(-1);
         }
       }}
     >

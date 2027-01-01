@@ -16,6 +16,7 @@ import {
 import { Input } from "@/components/ui/input"
 import { UpdateReportSchema, type TUpdateReportSchema } from "@/schemas/report.schema"
 import { extractErrorMessage } from "@/lib/error"
+import { Label } from "@/components/ui/label"
 
 interface ReportFormProps {
   onSubmit: (file: File, notes?: string) => void
@@ -79,35 +80,38 @@ export function ReportForm({ onSubmit, onCancel, isPending, error }: ReportFormP
 
         {/* Zone de sélection de fichier */}
         <div className="space-y-2">
-          <label className="text-sm font-medium leading-none">
+                    <Label htmlFor="report-file">
             Report File <span className="text-red-500">*</span>
-          </label>
+          </Label>
+          <input
+            id="report-file"
+            ref={fileInputRef}
+            type="file"
+            accept=".pdf"
+            className="sr-only"
+            onChange={handleFileChange}
+          />
 
           {!selectedFile ? (
-            <div
-              className="border-2 border-dashed rounded-lg p-6 flex flex-col items-center gap-2 cursor-pointer hover:border-primary transition-colors"
+            <button
+              type="button"
               onClick={() => fileInputRef.current?.click()}
+              className="w-full border-2 border-dashed rounded-lg p-6 flex flex-col items-center gap-2 hover:border-primary transition-colors"
             >
-              <Upload className="h-8 w-8 text-gray-400" />
-              <p className="text-sm text-gray-500">Click to select a PDF file</p>
-              <input
-                ref={fileInputRef}
-                type="file"
-                accept=".pdf"
-                className="hidden"
-                onChange={handleFileChange}
-              />
-            </div>
+              <Upload className="h-8 w-8 text-muted-foreground" />
+              <span className="text-sm text-muted-foreground">Click to select a PDF file</span>
+            </button>
           ) : (
-                        <div className="flex items-center justify-between p-3 bg-blue-50 border border-blue-200 rounded-lg">
+              <div className="flex items-center justify-between p-3 bg-blue-50 border border-blue-200 rounded-lg">
               <span className="text-sm text-blue-700 font-medium truncate max-w-[300px]">
                 📄 {selectedFile.name}
               </span>
               <button
                 type="button"
                 onClick={handleRemoveFile}
-                className="ml-2 text-gray-400 hover:text-red-500 transition-colors"
+                className="ml-2 text-muted-foreground hover:text-red-500 transition-colors"
                 title="Remove file"
+                aria-label="Remove file"
               >
                 <X className="h-4 w-4" />
               </button>

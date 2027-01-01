@@ -1,4 +1,6 @@
 import { ProjectState, SprintStatus, TaskStatus } from "./enums"
+import type { Meeting } from "./meeting.types"
+import type { ReportVersion } from "./report.types"
 
 export interface DashboardStats {
   totalProjects: number
@@ -70,8 +72,8 @@ export interface TimelineEvent {
 export interface DashboardOverview {
   projects: DashboardProject[]
   overallStats: DashboardStats
-  upcomingMeetings: any[]
-  recentReportVersions: any[]
+  upcomingMeetings: Meeting[]
+  recentReportVersions: ReportVersion[]
 }
 
 export interface SprintStats {

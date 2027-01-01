@@ -4,7 +4,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Progress } from "@/components/ui/progress";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
-import { GitBranch, CheckCircle2, Calendar, Users } from "lucide-react";
+import { GitBranch, CheckCircle2, Calendar } from "lucide-react";
 import type { DashboardProject } from "@/types/dashboard.types";
 
 interface ProjectSummaryCardProps {
@@ -41,15 +41,15 @@ export function ProjectSummaryCard({ project }: ProjectSummaryCardProps) {
         {/* Stats rapides */}
         <div className="grid grid-cols-3 gap-2 text-sm">
           <div className="flex items-center gap-1">
-            <GitBranch className="h-3 w-3 text-gray-400" />
+            <GitBranch className="h-3 w-3 text-muted-foreground" />
             <span>{project.stats.totalSprints} Sprints</span>
           </div>
           <div className="flex items-center gap-1">
-            <CheckCircle2 className="h-3 w-3 text-gray-400" />
+            <CheckCircle2 className="h-3 w-3 text-muted-foreground" />
             <span>{project.activeSprints} Active</span>
           </div>
           <div className="flex items-center gap-1">
-            <Calendar className="h-3 w-3 text-gray-400" />
+            <Calendar className="h-3 w-3 text-muted-foreground" />
             <span>{project.stats.upcomingMeetings} Meetings</span>
           </div>
         </div>
@@ -61,7 +61,7 @@ export function ProjectSummaryCard({ project }: ProjectSummaryCardProps) {
             <span>{project.stats.completionPercentage}%</span>
           </div>
           <Progress value={project.stats.completionPercentage} className="h-2" />
-          <div className="flex justify-between text-xs text-gray-400 mt-1">
+          <div className="flex justify-between text-xs text-muted-foreground mt-1">
             <span>{project.stats.completedTasks} completed</span>
             <span>{project.stats.totalTasks} total</span>
           </div>

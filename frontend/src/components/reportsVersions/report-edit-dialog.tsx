@@ -56,7 +56,7 @@ export function ReportEditDialog({
   useEffect(() => {
     if (error) {
       const errorMessage = extractErrorMessage(error)
-      form.setError("root" as any, { type: "manual", message: errorMessage })
+      form.setError("root", { type: "manual", message: errorMessage })
     }
   }, [error, form])
 
@@ -76,9 +76,9 @@ export function ReportEditDialog({
 
         <Form {...form}>
           <form onSubmit={form.handleSubmit(handleSubmit)} className="space-y-4">
-            {(form.formState.errors as any).root && (
+            {form.formState.errors.root && (
               <div className="p-3 bg-red-50 text-red-600 text-sm rounded-lg">
-                {(form.formState.errors as any).root.message}
+                {form.formState.errors.root.message}
               </div>
             )}
 

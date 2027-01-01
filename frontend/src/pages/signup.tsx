@@ -46,7 +46,7 @@ export default function SignupPage() {
       return authService.signup(signupData)
     },
     onSuccess: () => {
-      navigate("/login")
+      void navigate("/login")
     },
   })
 

@@ -18,6 +18,9 @@ python3 -m measurement
 | `core.py` | `MeasurementContext`, `MeasurementResult`, `@measurement`, `result()` | Contract. Additive changes only. |
 | `checks.py` | Built-in checks; each is one `@measurement` function | Add new functions here. |
 | `runner.py` | Report envelope, git metadata, error isolation, exit code | Touch only to import a new check module. |
+| `gate.py` | Blocking CI quality gate: security policy plus no-regression comparison against the best previous report | Keep the CLI usable with a single report path; add `METRIC_SPECS` entries for new measurement IDs. |
+| `test_gate.py` | Stdlib unit tests for the gate (green/red, skipped prerequisites, noise tolerances, best-of-history) | Add a case when the gate policy changes. |
+| `../docs/mesures/best/measurements.json` | Committed CI baseline the workflow compares against | Refresh from a green CI run when the accepted baseline legitimately changes; never hand-edit metrics. |
 | `report.schema.json` | Output contract | Update only when a field is genuinely new; never change `schema_version` casually. |
 | `browser_measurement.mjs` | Playwright/axe helper used by `WEB-01` | Keep its stdout a single JSON object. |
 | `Dockerfile`, `package.json`, `package-lock.json` | Pinned analyzer image and JS deps | Any dependency change must be exact-pinned and rebuilt. |
@@ -132,12 +135,15 @@ docker compose --profile measure run --build --rm analyse
 
 This starts MongoDB, backend, and frontend, waits for health checks, runs the analyzer, and writes `docs/mesures/v0/measurements.json`. The stack stays up afterwards; stop it with `docker compose down` (add `-v` to drop MongoDB data).
 
-> The Compose command overwrites the committed `v0` baseline. When iterating on a new check, write somewhere else and leave `docs/mesures/v0/measurements.json` untouched. Arguments after the service name override its `command` while keeping the image entrypoint:
+> The Compose command overwrites the committed `v0` baseline. To measure the current code without touching it, set `MEASURE_RUN`: every tool (runner, Semgrep, Trivy, ZAP, SonarQube) then writes to `docs/mesures/<MEASURE_RUN>/` and the checks read their artefacts from there. Without the variable the run is the `v0` baseline, unchanged.
 >
 > ```sh
-> docker compose --profile measure run --build --rm analyse \
->   --root /workspace --output /workspace/docs/mesures/dev/measurements.json
+> MEASURE_RUN=dev docker compose --profile measure run --build --rm analyse
 > ```
+>
+> PowerShell: `$env:MEASURE_RUN = "dev"; docker compose --profile measure run --build --rm analyse; Remove-Item Env:MEASURE_RUN`
+>
+> `measure_run()` in `core.py` reads the variable at measurement time (never at import) and only accepts `[A-Za-z0-9._-]+`, falling back to `v0`, so no value can escape `docs/mesures/`.
 
 Quick local run (tools must be installed; service-dependent checks will report `error`, which is expected without the stack):
 
@@ -185,6 +191,7 @@ Checklist before declaring done:
 - `SE-10` uploads a minimal PDF through the real multipart endpoint, re-reads the served file with the test user token, checks the `Content-Disposition` / `X-Content-Type-Options` headers, then deletes the report record and the stored file.
 - `SE-19` creates throwaway tasks through the real task endpoints and drives the status transitions (`TODO -> DONE`, `TODO -> INPROGRESS`, `INPROGRESS -> TODO`); illegal transitions must be refused, the legal one is the witness.
 - `SE-20` creates a task whose title carries a `<script>` payload, generates the real global HTML report and looks for the raw or the escaped payload in the response.
+- `SE-03`, `SE-05`, `SE-07`, `SE-08`, `SE-10`, `SE-11`, `SE-18`, `SE-19`, `SE-20`, `SE-22` and `SE-26` report `skipped`, not `error`, when `MEASUREMENT_TEST_*` accounts or the seeded project/sprint/user story are absent. Missing configuration is a prerequisite gap; a supplied account that fails a check stays `failed` or `error`. This keeps the CI static-analysis stage green on a fork without the measurement secrets, while the report states exactly which rows could not run.
 
 ## Human measures and unmeasurable tools
 

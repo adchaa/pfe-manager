@@ -8,13 +8,14 @@ import {
   RefreshCw,
 } from "lucide-react"
 import { format } from "date-fns"
+import type { TimelineEventData } from "@/types/htmlreport.types"
 
 interface TimelineEvent {
   type: string
   date: string
   title: string
   description: string
-  data?: any
+  data?: TimelineEventData
 }
 
 interface TimelineViewProps {

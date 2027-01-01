@@ -1,0 +1,73 @@
+# Production stack used by .github/workflows/cd.yml.
+#
+# Nothing is built on the server: the backend and frontend images are pulled
+# from the container registry. `compose.prod.yaml` is copied to the server by
+# the CD workflow; the `.env` file next to it is managed by hand.
+#
+# Server `.env` (next to this file) must define at least:
+#   MONGO_ROOT_USERNAME=...
+#   MONGO_ROOT_PASSWORD=...
+#   JWT_SECRET=...
+# Optional:
+#   FRONTEND_PORT=80
+#   IMAGE_OWNER=adchaa
+#   IMAGE_REGISTRY=ghcr.io
+#
+# IMAGE_TAG is exported by the CD workflow (the commit SHA), so each deployment
+# is pinned. To roll back, run with an older tag, e.g.:
+#   IMAGE_TAG=<old-sha> docker compose -f compose.prod.yaml up -d --wait
+services:
+  database:
+    image: mongo:8.0@sha256:479e85ced54ffb8a40dade1dcde2da2a9ae858515b9415e9cc54bfb8f0575d01
+    container_name: pfe-manager-database
+    restart: unless-stopped
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: ${MONGO_ROOT_USERNAME:?set MONGO_ROOT_USERNAME in .env}
+      MONGO_INITDB_ROOT_PASSWORD: ${MONGO_ROOT_PASSWORD:?set MONGO_ROOT_PASSWORD in .env}
+      MONGO_INITDB_DATABASE: quality
+    volumes:
+      - mongo_data:/data/db
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--username", "${MONGO_ROOT_USERNAME}", "--password", "${MONGO_ROOT_PASSWORD}", "--authenticationDatabase", "admin", "--eval", "db.adminCommand('ping').ok"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  backend:
+    image: ${IMAGE_REGISTRY:-ghcr.io}/${IMAGE_OWNER:-adchaa}/pfe-manager-backend:${IMAGE_TAG:-latest}
+    container_name: pfe-manager-backend
+    restart: unless-stopped
+    environment:
+      NODE_ENV: production
+      PORT: 3000
+      MONGODB_URI: mongodb://${MONGO_ROOT_USERNAME}:${MONGO_ROOT_PASSWORD}@database:27017/quality?authSource=admin
+      JWT_SECRET: ${JWT_SECRET:?set JWT_SECRET in .env}
+    depends_on:
+      database:
+        condition: service_healthy
+    volumes:
+      - uploads:/app/uploads
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000/api/auth/login',{method:'POST',headers:{'content-type':'application/json'},body:'{}'}).then(r=>process.exit(r.status===400?0:1)).catch(()=>process.exit(1))"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  frontend:
+    image: ${IMAGE_REGISTRY:-ghcr.io}/${IMAGE_OWNER:-adchaa}/pfe-manager-frontend:${IMAGE_TAG:-latest}
+    container_name: pfe-manager-frontend
+    restart: unless-stopped
+    depends_on:
+      backend:
+        condition: service_healthy
+    ports:
+      - "${FRONTEND_PORT:-80}:80"
+    healthcheck:
+      test: ["CMD", "wget", "-q", "--spider", "http://127.0.0.1/"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+volumes:
+  mongo_data:
+  uploads:

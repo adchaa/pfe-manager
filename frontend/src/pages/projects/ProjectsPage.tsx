@@ -29,6 +29,7 @@ import {
   AlertDialogTitle,
 } from "@/components/ui/alert-dialog"
 import { Alert, AlertDescription } from "@/components/ui/alert"
+import { extractErrorMessage } from "@/lib/error"
 import { Plus } from "lucide-react"
 
 import type { TcreateProjectSchema, TupdateProjectSchema } from "@/schemas/project.schema"
@@ -57,66 +58,64 @@ export default function ProjectsList() {
 
   const deleteMutation = useMutation({
     mutationFn: (id: string) => ProjectService.delete(id),
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ["projects"] })
+    onSuccess: async () => {
+       await queryClient.invalidateQueries({ queryKey: ["projects"] })
       setDeletingProject(null)
     },
   })
 
   const archiveMutation = useMutation({
     mutationFn: (id: string) => ProjectService.archive(id),
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ["projects"] })
+    onSuccess: async () => {
+      await queryClient.invalidateQueries({ queryKey: ["projects"] })
       setArchivingProject(null)
     },
   })
 
   const createProject = useMutation({
     mutationFn: async (data: TcreateProjectSchema) => {
-      try {
-        const [academicRes, companyRes] = await Promise.all([
-          ProjectService.getUserByEmail(data.academicSupervisor),
-          ProjectService.getUserByEmail(data.companySupervisor),
-        ])
+      const [academicRes, companyRes] = await Promise.all([
+        ProjectService.getUserByEmail(data.academicSupervisor),
+        ProjectService.getUserByEmail(data.companySupervisor),
+      ])
 
-        return ProjectService.create({
-          title: data.title,
-          description: data.description,
-          academicSupervisor: academicRes._id,
-          companySupervisor: companyRes._id,
-          startDate: new Date(data.startDate).toISOString(),
-          endDate: new Date(data.endDate).toISOString(),
-        })
-      } catch (err: any) {
-        setCreateError(err.response?.data?.message || "Error creating project")
-        throw err
-      }
+      return ProjectService.create({
+        title: data.title,
+        description: data.description,
+        academicSupervisor: academicRes._id,
+        companySupervisor: companyRes._id,
+        startDate: new Date(data.startDate).toISOString(),
+        endDate: new Date(data.endDate).toISOString(),
+      })
     },
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ["projects"] })
+    onSuccess: async () => {
+      await queryClient.invalidateQueries({ queryKey: ["projects"] })
       setIsCreateDialogOpen(false)
       setCreateError(null)
+    },
+    onError: (err) => {
+      setCreateError(extractErrorMessage(err) || "Error creating project")
     },
   })
 
   const updateProject = useMutation({
     mutationFn: ({ id, data }: { id: string; data: TupdateProjectSchema }) =>
       ProjectService.update(id, data),
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ["projects"] })
+    onSuccess: async () => {
+      await queryClient.invalidateQueries({ queryKey: ["projects"] })
       setEditingProject(null)
     },
   })
 
   const handleGenerateGlobalReport = (projectId: string) => {
-    navigate(`/html-reports?projectId=${projectId}`)
+    void navigate(`/html-reports?projectId=${projectId}`)
   }
 
   const handleManageMeetings = (projectId: string) => {
-    navigate(`/meetings?projectId=${projectId}`)
+    void navigate(`/meetings?projectId=${projectId}`)
   }
   const handleViewReports = (projectId: string) => {
-    navigate(`/reports?projectId=${projectId}`)
+    void navigate(`/reports?projectId=${projectId}`)
   }
 
   const total = projects?.length ?? 0
@@ -153,7 +152,7 @@ export default function ProjectsList() {
     return (
       <AppLayout title="Projects" subtitle="Loading projects...">
         <div className="flex items-center justify-center h-64">
-          <div className="text-gray-400">Loading projects...</div>
+          <div className="text-muted-foreground">Loading projects...</div>
         </div>
       </AppLayout>
     )
@@ -178,7 +177,7 @@ export default function ProjectsList() {
       action={actionButton}
     >
       {/* Stats Cards */}
-      <div className="grid grid-cols-3 gap-4 mb-6">
+      <div className="grid grid-cols-3 gap-2 sm:gap-4 mb-6">
         <StatCard label="Total" value={total} />
         <StatCard label="Active" value={active} />
         <StatCard label="Archived" value={archived} />
@@ -187,7 +186,7 @@ export default function ProjectsList() {
       {/* Project Cards */}
       <div className="space-y-3">
         {projects?.length === 0 && (
-          <div className="text-center py-16 text-gray-400 text-sm">
+          <div className="text-center py-16 text-muted-foreground text-sm">
             No projects yet. Create your first project!
           </div>
         )}

@@ -29,7 +29,7 @@ import { SprintHeader } from "@/components/userStories/sprint-header"
 import { SprintDetailsDialog } from "@/components/sprints/sprint-details-dialog"
 
 import type { Sprint } from "@/types/sprint.types"
-import type { UserStory } from "@/types/userStory.types"
+import type { CreateUserStoryDto, UpdateUserStoryDto, UserStory } from "@/types/userStory.types"
 
 import { AppLayout } from "@/components/layout/app-layout"
 import { extractErrorMessage } from "@/lib/error"
@@ -71,16 +71,16 @@ export default function UserStoriesPage() {
   const createMutation = useMutation({
     mutationFn: userStoryService.createUserStory,
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ["userStories", sprintId] })
+      void queryClient.invalidateQueries({ queryKey: ["userStories", sprintId] })
       setIsCreateDialogOpen(false)
     },
   })
 
   const updateMutation = useMutation({
-    mutationFn: ({ id, data }: { id: string; data: any }) =>
+    mutationFn: ({ id, data }: { id: string; data: UpdateUserStoryDto }) =>
       userStoryService.updateUserStory(id, data),
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ["userStories", sprintId] })
+      void queryClient.invalidateQueries({ queryKey: ["userStories", sprintId] })
       setEditingUserStory(null)
     },
   })
@@ -88,7 +88,7 @@ export default function UserStoriesPage() {
   const deleteUserStory = useMutation({
     mutationFn: userStoryService.deleteUserStory,
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ["userStories", sprintId] })
+      void queryClient.invalidateQueries({ queryKey: ["userStories", sprintId] })
       setDeletingUserStory(null)
     },
   })
@@ -174,7 +174,7 @@ export default function UserStoriesPage() {
               </DialogHeader>
               <UserStoryForm
                 sprintId={sprint._id}
-                onSubmit={(data) => createMutation.mutate(data as any)}
+                onSubmit={(data) => createMutation.mutate(data as CreateUserStoryDto)}
                 onCancel={() => setIsCreateDialogOpen(false)}
               />
             </DialogContent>

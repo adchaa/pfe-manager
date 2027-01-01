@@ -8,6 +8,7 @@ import { Progress } from "@/components/ui/progress";
 import { useNavigate } from "react-router-dom";
 import authService from "@/services/auth.service";
 import type { GlobalReport, TeamMember } from "@/types/htmlreport.types";
+import type { Project } from "@/types/project.types";
 import { StatusDistribution } from "./status-distribution";
 import { TimelineView } from "./TimelineDisplay";
 import { SprintsSummary } from "./sprints-summary";
@@ -19,7 +20,7 @@ interface GlobalReportViewProps {
   report?: GlobalReport;
   isLoading: boolean;
   error: Error | null;
-  project?: any;
+  project?: Pick<Project, "title">;
 }
 
 export function GlobalReportView({ report, isLoading, error, project }: GlobalReportViewProps) {
@@ -27,11 +28,11 @@ export function GlobalReportView({ report, isLoading, error, project }: GlobalRe
 
   const handleLogout = () => {
     authService.logout();
-    navigate("/login");
+    void navigate("/login");
   };
 
   const handleBack = () => {
-    navigate("/projects");
+    void navigate("/projects");
   };
 
   if (isLoading) {
@@ -246,17 +247,17 @@ function ProjectInfo({ project }: { project: GlobalReport["project"] }) {
 
 // Team Section
 function TeamMemberCard({
-  role,
+  memberRole,
   member,
 }: {
-  role: string
+  memberRole: string
   member?: TeamMember | null
 }) {
   if (!member) return null
 
   return (
     <div className="bg-muted/50 p-4 rounded-lg">
-      <p className="text-xs text-muted-foreground mb-1">{role}</p>
+      <p className="text-xs text-muted-foreground mb-1">{memberRole}</p>
       <p className="font-medium">
         {member.firstName} {member.lastName}
       </p>
@@ -283,13 +284,13 @@ function TeamSection({ team }: { team: GlobalReport["project"]["team"] }) {
       </CardHeader>
       <CardContent>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-          <TeamMemberCard role="Student" member={team.student} />
+                   <TeamMemberCard memberRole="Student" member={team.student} />
           <TeamMemberCard
-            role="Academic Supervisor"
+            memberRole="Academic Supervisor"
             member={team.academicSupervisor}
           />
           <TeamMemberCard
-            role="Company Supervisor"
+            memberRole="Company Supervisor"
             member={team.companySupervisor}
           />
         </div>
@@ -345,7 +346,7 @@ function GlobalMetricsCards({
         </p>
       </div>
       <div className="bg-yellow-50 p-4 rounded-lg">
-        <p className="text-sm text-yellow-600 font-medium">
+          <p className="text-sm text-yellow-800 font-medium">
           Pending Validations
         </p>
         <p className="text-2xl font-bold">{stats.pendingValidations}</p>

@@ -34,9 +34,9 @@ export function ProjectCard({
 
   return (
     <div className="bg-white rounded-2xl border border-gray-100 p-5 hover:border-gray-200 transition-colors">
-      <div className="flex items-start justify-between">
-        <div className="space-y-2 flex-1">
-          <div className="flex items-center gap-3">
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
+        <div className="space-y-2 flex-1 min-w-0">
+         <div className="flex flex-wrap items-center gap-3">
             <Link
               to={`/sprints?projectId=${project._id}`}
               className="text-lg font-bold text-gray-900 hover:underline"
@@ -47,10 +47,10 @@ export function ProjectCard({
           </div>
 
           {project.description && (
-            <p className="text-sm text-gray-400 line-clamp-2">{project.description}</p>
+            <p className="text-sm text-muted-foreground line-clamp-2">{project.description}</p>
           )}
 
-          <div className="flex items-center gap-1 text-sm text-gray-400 mt-2">
+          <div className="flex flex-wrap items-center gap-1 text-sm text-muted-foreground mt-2">
             <Calendar className="w-4 h-4" />
             {new Date(project.startDate).toLocaleDateString("en-GB", {
               day: "numeric",
@@ -67,7 +67,7 @@ export function ProjectCard({
         </div>
 
         {/* Actions */}
-        <div className="flex items-center gap-2 ml-4">
+        <div className="flex flex-wrap items-center gap-2 sm:ml-4">
           <Button variant="ghost" size="icon" onClick={() => onView(project)} title="View Details">
             <Eye className="h-4 w-4" />
           </Button>

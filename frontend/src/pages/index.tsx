@@ -7,7 +7,7 @@ export default function HomePage() {
 
   const handleLogout = () => {
     authService.logout()
-    navigate("/login")
+    void navigate("/login")
   }
 
   return (

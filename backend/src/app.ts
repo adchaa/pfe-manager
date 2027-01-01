@@ -28,6 +28,7 @@ import { htmlreportsSwagger } from "./swagger/modules/htmlreports.swagger"
 import dashboardRoutes from "./routers/dashboard.routes"
 import { dashboardSwagger } from "./swagger/modules/dashboard.swagger"
 import { meetingSwagger } from "./swagger/modules/meeting.swagger"
+import multer from "multer"
 
 const app = express()
 
@@ -74,7 +75,7 @@ app.use(cors({
   allowedHeaders: ['Content-Type', 'Authorization'],
   methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS']
 }))
-app.use(express.json())
+app.use(express.json({ limit: "100kb" }))
 app.use(cookieParser())
 
 app.use("/api/auth", authRouter)
@@ -92,28 +93,51 @@ app.use("/api/task-history", taskHistoryRouter)
 app.use("/api/html-reports", htmlReportRoutes)
 app.use("/api/dashboard", dashboardRoutes)
 
+type BodyParserError = Error & { type?: string }
+
+function sendError(
+  res: Response,
+  status: number,
+  err: { code: number; message: string },
+  stack?: string,
+) {
+  res.status(status).json({
+    error: {
+      id: randomUUID(),
+      code: err.code,
+      message: err.message,
+      stack: env.NODE_ENV !== "production" ? stack : null,
+    },
+  })
+}
+
+// Gestionnaire global (action 3) : une erreur du client n'est jamais une 500
 app.use((error: Error, req: Request, res: Response, next: NextFunction) => {
   if (error instanceof HttpError) {
-    res.status(error.statusCode)
-    res.json({
-      error: {
-        id: randomUUID(),
-        code: error.code,
-        message: error.message,
-        stack: env.NODE_ENV !== "production" ? error.stack : null,
-      },
-    })
-  } else {
-    res.status(500)
-    res.json({
-      error: {
-        id: randomUUID(),
-        code: errors.INTERNAL_SERVER_ERROR,
-        message: errors.INTERNAL_SERVER_ERROR,
-        stack: env.NODE_ENV !== "production" ? error.stack : null,
-      },
-    })
+    return sendError(res, error.statusCode, error, error.stack)
   }
+
+  const parserError = error as BodyParserError
+
+  // Corps JSON au-delà de la limite, ou fichier au-delà de 5 Mo : 413 (SE-12)
+  if (
+    parserError.type === "entity.too.large" ||
+    (error instanceof multer.MulterError && error.code === "LIMIT_FILE_SIZE")
+  ) {
+    return sendError(res, 413, errors.PAYLOAD_TOO_LARGE, error.stack)
+  }
+
+  // JSON malformé : 400 (SE-32)
+  if (parserError.type === "entity.parse.failed") {
+    return sendError(res, 400, errors.MALFORMED_JSON, error.stack)
+  }
+
+  // Autre erreur d'envoi de fichier (champ inattendu, trop de fichiers) : 400
+  if (error instanceof multer.MulterError) {
+    return sendError(res, 400, errors.BAD_REQUEST, error.stack)
+  }
+
+  sendError(res, 500, errors.INTERNAL_SERVER_ERROR, error.stack)
 })
 
 export default app

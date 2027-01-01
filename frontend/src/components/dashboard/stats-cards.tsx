@@ -34,9 +34,9 @@ export function StatsCard({ title, value, icon: Icon, description, trend, color 
       <CardContent className="p-5">
         <div className="flex items-center justify-between">
           <div>
-            <p className="text-sm font-medium text-gray-500">{title}</p>
+            <p className="text-sm font-medium text-muted-foreground">{title}</p>
             <p className="text-2xl font-bold text-gray-900 mt-1">{value}</p>
-            {description && <p className="text-xs text-gray-400 mt-1">{description}</p>}
+            {description && <p className="text-xs text-muted-foreground mt-1">{description}</p>}
             {trend && (
               <p className={cn("text-xs mt-1", trend.isPositive ? "text-green-600" : "text-red-600")}>
                 {trend.isPositive ? "↑" : "↓"} {trend.value}%

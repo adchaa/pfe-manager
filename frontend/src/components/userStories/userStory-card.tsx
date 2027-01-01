@@ -28,7 +28,7 @@ export function UserStoryCard({
 
   // Navigation vers tasks
   const handleTitleClick = () => {
-    navigate(`/tasks?userStoryId=${userStory._id}`)
+    void navigate(`/tasks?userStoryId=${userStory._id}`)
   }
 
   // 🎨 Couleurs par priorité

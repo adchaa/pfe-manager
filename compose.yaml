@@ -76,10 +76,11 @@ services:
       MONGO_ROOT_USERNAME: ${MONGO_ROOT_USERNAME:-quality}
       MONGO_ROOT_PASSWORD: ${MONGO_ROOT_PASSWORD:-quality-local-only}
       MONGO_DATABASE: quality
+      MEASURE_RUN: ${MEASURE_RUN:-v0}
       GIT_CONFIG_COUNT: "1"
       GIT_CONFIG_KEY_0: safe.directory
       GIT_CONFIG_VALUE_0: /workspace
-    command: ["--root", "/workspace", "--output", "/workspace/docs/mesures/v0/measurements.json"]
+    command: ["--root", "/workspace", "--output", "/workspace/docs/mesures/${MEASURE_RUN:-v0}/measurements.json"]
     depends_on:
       database:
         condition: service_healthy
@@ -102,7 +103,7 @@ services:
   # Même profil que `analyse` et déclarés en dépendances : la seule commande
   #   docker compose --profile measure run --build --rm analyse
   # exécute réellement Semgrep, Trivy et ZAP, écrit leurs artefacts JSON dans
-  # docs/mesures/v0/security/, puis lance la mesure DMAIC.
+  # docs/mesures/${MEASURE_RUN:-v0}/security/, puis lance la mesure DMAIC.
   # Images officielles, aucune dépendance Python, backend/frontend inchangés.
   security-semgrep:
     image: semgrep/semgrep:1.99.0
@@ -114,18 +115,18 @@ services:
       - sh
       - -c
       - >-
-        rm -f /src/docs/mesures/v0/security/semgrep.json;
+        rm -f /src/docs/mesures/${MEASURE_RUN:-v0}/security/semgrep.json;
         semgrep scan --config=p/owasp-top-ten --config=p/nodejs
         --config=p/typescript --json
         --exclude=node_modules --exclude=.git --exclude=docs/mesures
-        --output=/src/docs/mesures/v0/security/semgrep.json /src || true
+        --output=/src/docs/mesures/${MEASURE_RUN:-v0}/security/semgrep.json /src || true
 
   security-trivy-backend:
     image: aquasec/trivy:0.58.0
     profiles: [measure]
     volumes:
       - /var/run/docker.sock:/var/run/docker.sock
-      - ./docs/mesures/v0/security:/reports
+      - ./docs/mesures/${MEASURE_RUN:-v0}/security:/reports
       - trivy_cache:/root/.cache/trivy
     command:
       - image
@@ -143,7 +144,7 @@ services:
     profiles: [measure]
     volumes:
       - /var/run/docker.sock:/var/run/docker.sock
-      - ./docs/mesures/v0/security:/reports
+      - ./docs/mesures/${MEASURE_RUN:-v0}/security:/reports
       - trivy_cache:/root/.cache/trivy
     command:
       - image
@@ -180,7 +181,7 @@ services:
     image: zaproxy/zap-stable:2.15.0
     profiles: [measure]
     volumes:
-      - ./docs/mesures/v0/security:/zap/wrk
+      - ./docs/mesures/${MEASURE_RUN:-v0}/security:/zap/wrk
     working_dir: /zap/wrk
     command:
       - sh
@@ -208,7 +209,7 @@ services:
     profiles: [measure]
     volumes:
       - .:/src:ro
-      - ./docs/mesures/v0/security:/reports
+      - ./docs/mesures/${MEASURE_RUN:-v0}/security:/reports
     working_dir: /src
     entrypoint: ["python3", "/src/measurement/sonarqube_scan.py"]
     environment:

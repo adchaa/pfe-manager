@@ -63,7 +63,8 @@ export function SprintCard({
 }: SprintCardProps) {
   const isThisSprintUpdating = isStatusUpdating && currentUpdatingId === sprint._id
 
-  const SelectedValue = () => (
+  // Element JSX (et non composant) : un composant defini dans le rendu serait recree a chaque rendu
+  const selectedValue = (
     <span
       className={statusStyles[sprint.status].trigger + " px-2 py-1 rounded-md text-xs font-medium"}
     >
@@ -74,8 +75,8 @@ export function SprintCard({
   return (
     <Card className="hover:shadow-md transition-shadow">
       <CardHeader className="pb-2">
-        <div className="flex justify-between items-start">
-          <div className="flex-1">
+        <div className="flex flex-col gap-2 sm:flex-row sm:justify-between sm:items-start">
+           <div className="flex-1 min-w-0">
             <Link
               to={`/user-stories?sprintId=${sprint._id}&projectId=${projectId}`}
               className="hover:underline"
@@ -92,11 +93,11 @@ export function SprintCard({
             >
               <SelectTrigger className="w-[140px] h-8 border-0 shadow-none p-0 hover:bg-transparent">
                 <SelectValue>
-                  <SelectedValue />
+                  {selectedValue}
                 </SelectValue>
               </SelectTrigger>
               <SelectContent>
-                {Object.entries(SprintStatus).map(([key, value]) => (
+                {Object.values(SprintStatus).map((value) => (
                   <SelectItem key={value} value={value} className={statusStyles[value].item}>
                     {statusStyles[value].label}
                   </SelectItem>
@@ -105,7 +106,7 @@ export function SprintCard({
             </Select>
           </div>
 
-          <div className="flex gap-1 ml-2">
+          <div className="flex flex-wrap gap-1 sm:ml-2">
             <Button
               variant="ghost"
               size="icon"

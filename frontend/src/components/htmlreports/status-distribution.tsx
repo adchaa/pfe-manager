@@ -39,7 +39,7 @@ const statusConfig = {
   },
   [TaskStatus.TO_DO]: {
     icon: Circle,
-    color: "text-gray-400",
+    color: "text-muted-foreground",
     bg: "bg-gray-50",
     label: "To Do",
   },

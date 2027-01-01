@@ -9,8 +9,9 @@ import {
 import { Badge } from "@/components/ui/badge"
 import { Clock, User, AlignLeft, Target, Calendar, History } from "lucide-react"
 import type { Task } from "@/types/task.types"
+import { populatedUser } from "@/lib/populated"
 import { TaskStatus } from "@/types/enums"
-import { useEffect, useState } from "react"
+import { useState } from "react"
 import { WorkflowTimeline } from "./workflow-timeline"
 
 interface TaskDetailsDialogProps {
@@ -52,19 +53,20 @@ export function TaskDetailsDialog({
 }: TaskDetailsDialogProps) {
   const [viewWorkflow, setViewWorkflow] = useState(initialViewWorkflow)
 
-  useEffect(() => {
-    if (open) {
-      setViewWorkflow(initialViewWorkflow)
-    }
-  }, [open, initialViewWorkflow])
+  // Reprend la vue demandee a chaque ouverture, pendant le rendu (pas de setState dans un useEffect)
+  const [wasOpen, setWasOpen] = useState(open)
+  if (open !== wasOpen) {
+    setWasOpen(open)
+    if (open) setViewWorkflow(initialViewWorkflow)
+  }
 
   if (!task) return null
 
   const displaySupervisor = () => {
     if (supervisorName) return supervisorName
-    if (typeof task.assignedId === "object" && task.assignedId !== null) {
-      const u = task.assignedId as any
-      return `${u.firstName || ""} ${u.lastName || ""}`.trim() || u.email
+    const u = populatedUser(task.assignedId)
+    if (u) {
+      return `${u.firstName || ""} ${u.lastName || ""}`.trim() || u.email || "Not assigned"
     }
     return task.assignedId || "Not assigned"
   }

@@ -84,7 +84,7 @@ export function ProjectDetailsDialog({ project, open, onOpenChange }: ProjectDet
                       {project.academicSupervisor.firstName}{" "}
                       {project.academicSupervisor.lastName}
                     </p>
-                    <p className="text-xs text-gray-400">
+                    <p className="text-xs text-muted-foreground">
                       {project.academicSupervisor.email}
                     </p>
                   </div>
@@ -105,7 +105,7 @@ export function ProjectDetailsDialog({ project, open, onOpenChange }: ProjectDet
                       {project.companySupervisor.firstName}{" "}
                       {project.companySupervisor.lastName}
                     </p>
-                    <p className="text-xs text-gray-400">
+                    <p className="text-xs text-muted-foreground">
                       {project.companySupervisor.email}
                     </p>
                   </div>
@@ -127,7 +127,7 @@ export function ProjectDetailsDialog({ project, open, onOpenChange }: ProjectDet
                   <p className="text-sm text-gray-600">
                     {project.student.firstName} {project.student.lastName}
                   </p>
-                  <p className="text-xs text-gray-400">
+                  <p className="text-xs text-muted-foreground">
                     {project.student.email}
                   </p>
                 </div>
