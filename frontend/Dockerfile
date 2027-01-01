@@ -15,5 +15,5 @@ RUN chown -R nginx:nginx /var/cache/nginx /etc/nginx/conf.d \
     && touch /run/nginx.pid \
     && chown nginx:nginx /run/nginx.pid
 USER nginx
-EXPOSE 80
+EXPOSE 8080
 CMD ["nginx", "-g", "daemon off;"]
